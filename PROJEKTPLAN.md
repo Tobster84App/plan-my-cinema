@@ -1,7 +1,7 @@
 # Plan My Cinema – Projektplan
 
 Domain: plan-my-cinema.com (gekauft). Schwesterprojekt: rate-my-throne.com.
-Stand: 2026-11-19.
+Stand: 2026-11-22.
 
 ## Ziel
 Zweisprachige Website (DE zuerst, EN zweitrangig) mit Heimkino-Rechnern auf einem **gemeinsamen Raummodell**. Statisch, PWA, später ggf. als App mit Capacitor. Einnahmen später über Affiliate (Amazon, Thomann), eventuell Werbung.
@@ -118,6 +118,8 @@ Hosting: ALL-INKL (Tarif PrivatPlus, Server in Deutschland, AVV vorhanden). Depl
 **Später:** mehrere Raumvarianten, Capacitor-App, ggf. DTS:X.
 
 ## Entscheidungen
+- 2026-11-22: Alle Texte in einfacher Sprache („für 10-Jährige“), DE/EN: Seitentexte mit aufklappbarem Kasten „Für Technik-Fans“ (Formeln, Normen, Quellen unverändert), Rechner-Beschriftungen/Hinweise vereinfacht; Fachwörter aus Datenblättern (Gain, Throw Ratio, Lens Shift, Lumen) bleiben mit Erklärung. Datenschutz/Impressum unverändert.
+- 2026-11-20: Impressum mit Firmenname KernDigit (Inhaber Tobias Kern) und Logo (Konzept 4, Negativversion freigestellt, `public/img/kerndigit-logo.png`)
 - 2026-11-18: Server-Logfiles im KAS (Einstellungen → Logs & Statistiken) auf „Es werden keine Logs erzeugt“ – so in der Datenschutzerklärung eingetragen; Search Console als Domain-Property per DNS-TXT bestätigt, Sitemap eingereicht
 - 2026-11-15: Titelbild der Startseite = SVG aus dem Raummodell (`scripts/make-hero.ts` → `public/img/titelbild.svg`, 7,0 × 4,0 m, 7.1.4, 2 Reihen, Blickwinkel), nur auf der Startseite; Gemini-Entwurf verworfen (fachlich falsche Geometrie)
 - 2026-11-13: Seite „Über das Projekt“ (`/de/ueber-das-projekt/`, `/en/about/`) + Abschnitt auf der Startseite; Kontaktadresse für Fragen in `src/config/site.ts` (`CONTACT_EMAIL`) = info@plan-my-cinema.com (bestehendes Postfach); Text vom Inhaber freigegeben, persönliche Angaben (Name, Kino-Eckdaten, Foto) vorerst nicht
