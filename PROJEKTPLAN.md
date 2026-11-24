@@ -1,7 +1,7 @@
 # Plan My Cinema – Projektplan
 
 Domain: plan-my-cinema.com (gekauft). Schwesterprojekt: rate-my-throne.com.
-Stand: 2026-11-22.
+Stand: 2026-11-24.
 
 ## Ziel
 Zweisprachige Website (DE zuerst, EN zweitrangig) mit Heimkino-Rechnern auf einem **gemeinsamen Raummodell**. Statisch, PWA, später ggf. als App mit Capacitor. Einnahmen später über Affiliate (Amazon, Thomann), eventuell Werbung.
@@ -118,6 +118,7 @@ Hosting: ALL-INKL (Tarif PrivatPlus, Server in Deutschland, AVV vorhanden). Depl
 **Später:** mehrere Raumvarianten, Capacitor-App, ggf. DTS:X.
 
 ## Entscheidungen
+- 2026-11-24: Startadresse `/` leitet der Server (`.htaccess`, 302) direkt nach Browsersprache weiter: erste Sprache Deutsch oder keine Angabe → `/de/`, sonst → `/en/`; `Vary: Accept-Language`. Die noindex-Zwischenseite `index.html` bleibt nur als Rückfall, falls mod_rewrite fehlt. In der Search Console erscheinen die Startadressen danach als „Seite mit Weiterleitung“ statt „noindex“.
 - 2026-11-22: Alle Texte in einfacher Sprache („für 10-Jährige“), DE/EN: Seitentexte mit aufklappbarem Kasten „Für Technik-Fans“ (Formeln, Normen, Quellen unverändert), Rechner-Beschriftungen/Hinweise vereinfacht; Fachwörter aus Datenblättern (Gain, Throw Ratio, Lens Shift, Lumen) bleiben mit Erklärung. Datenschutz/Impressum unverändert.
 - 2026-11-20: Impressum mit Firmenname KernDigit (Inhaber Tobias Kern) und Logo (Konzept 4, Negativversion freigestellt, `public/img/kerndigit-logo.png`)
 - 2026-11-18: Server-Logfiles im KAS (Einstellungen → Logs & Statistiken) auf „Es werden keine Logs erzeugt“ – so in der Datenschutzerklärung eingetragen; Search Console als Domain-Property per DNS-TXT bestätigt, Sitemap eingereicht
