@@ -1,0 +1,37 @@
+---
+/** Liste aller Formeln, Werte und Quellen je Rechner (Inhalt: src/i18n/methods-data.ts). */
+import { METHODS } from '../i18n/methods-data';
+import { path } from '../i18n/routes';
+import type { Lang } from '../lib/format';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = lang === 'de'
+  ? { formula: 'Formel / Wert', example: 'Zum Nachrechnen', source: 'Quelle', own: 'eigene Festlegung', test: 'Abgesichert durch Test', open: 'Zum Rechner' }
+  : { formula: 'Formula / value', example: 'Check it yourself', source: 'Source', own: 'our own choice', test: 'Covered by test', open: 'Open the calculator' };
+---
+{METHODS.map((g) => (
+  <section class="methods">
+    <h2 id={g.page}>{g.title[lang]}</h2>
+    <p class="hint"><a href={path(g.page, lang)}>{L.open} →</a></p>
+    {g.items.map((m) => (
+      <div class="method">
+        <h3>{m.title[lang]}{m.own && <span class="own-tag">{L.own}</span>}</h3>
+        <p><span class="lbl">{L.formula}:</span><code class="f-block">{m.formula[lang]}</code></p>
+        {m.note && <p>{m.note[lang]}</p>}
+        {m.example && <p><span class="lbl">{L.example}:</span> {m.example[lang]}</p>}
+        {!m.own && (
+          <p class="src">
+            <span class="lbl">{L.source}:</span>{' '}
+            {m.sources.map((s, i) => (
+              <>
+                {i > 0 && '; '}
+                {s.href ? <a href={s.href} rel="noopener">{s.label[lang]}</a> : s.label[lang]}
+              </>
+            ))}
+          </p>
+        )}
+        {m.test && <p class="src"><span class="lbl">{L.test}:</span> <code>tests/{m.test}</code></p>}
+      </div>
+    ))}
+  </section>
+))}

@@ -11,6 +11,7 @@ export const ROUTES = {
   speakers: { de: '/de/lautsprecher/', en: '/en/speaker-layout/' },
   levels: { de: '/de/pegel-verstaerker/', en: '/en/spl-amplifier/' },
   about: { de: '/de/ueber-das-projekt/', en: '/en/about/' },
+  methods: { de: '/de/rechenwege-quellen/', en: '/en/methods-sources/' },
   imprint: { de: '/de/impressum/', en: '/en/legal-notice/' },
   privacy: { de: '/de/datenschutz/', en: '/en/privacy/' },
 } as const satisfies Record<string, Record<Lang, string>>;

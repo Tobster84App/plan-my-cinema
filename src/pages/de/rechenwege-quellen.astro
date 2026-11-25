@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import MethodsList from '../../components/MethodsList.astro';
+import { path } from '../../i18n/routes';
+import { CONTACT_EMAIL } from '../../config/site';
+---
+<Base lang="de" page="methods" title="Rechenwege & Quellen" description="Alle Formeln, Werte und Quellen hinter den Heimkino-Rechnern von Plan My Cinema – mit Beispielen zum Nachrechnen und klar markierten eigenen Festlegungen.">
+  <article class="prose">
+    <h1 class="page-head">Rechenwege &amp; Quellen</h1>
+
+    <p>
+      Hier steht, wie jeder Rechner auf dieser Seite rechnet: welche Formel, welcher Wert und woher er kommt. Du musst uns nichts glauben – du kannst
+      alles nachrechnen. Bei fast jeder Formel steht ein Beispiel. Tipp die Zahlen in einen Taschenrechner, dann siehst du, ob dasselbe herauskommt.
+    </p>
+
+    <h2>So prüfen wir</h2>
+    <ul>
+      <li><strong>Jede Formel hat einen Test.</strong> Für jede Rechnung gibt es automatische Tests. Die Sollwerte darin haben wir von Hand ausgerechnet. Ändert sich der Code, laufen alle Tests erneut – rechnet etwas falsch, fällt das sofort auf.</li>
+      <li><strong>Werte aus Normen nur mit Quelle.</strong> Zahlen aus Richtlinien wie den Dolby-Winkeln stehen mit Dokument und Seite da. Haben wir keine Quelle gefunden, schreiben wir das dazu.</li>
+      <li><strong>Eigene Festlegungen sind markiert.</strong> Manche Grenzen haben wir selbst gesetzt, etwa wann eine Ampel gelb wird. Sie tragen das Schild <span class="own-tag">eigene Festlegung</span>.</li>
+      <li><strong>Herstellerdaten von Hand.</strong> Projektordaten tragen wir einzeln aus den Datenblättern und Handbüchern der Hersteller ein.</li>
+    </ul>
+
+    <h2>Was die Rechner nicht können</h2>
+    <p>
+      Die Rechner sind eine Planungshilfe. Sie rechnen mit einem leeren, rechteckigen Raum mit festen Wänden. Möbel, Dachschrägen, Türen, Fenster und
+      nachgiebige Wände ändern das Ergebnis. Beim Ton rechnen wir ohne Rückwürfe von den Wänden – im echten Raum ist es deshalb meist etwas lauter als
+      berechnet. Eine Messung im fertigen Raum ersetzen die Rechner nicht.
+    </p>
+
+    <MethodsList lang="de" />
+
+    <h2>Fehler gefunden?</h2>
+    <p>
+      Wenn dir eine Rechnung falsch vorkommt oder eine Quelle fehlt, schreib bitte an{' '}
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> – am besten mit deinen Eingaben und dem Ergebnis, das du erwartet hast. Wir prüfen das und
+      korrigieren es. Mehr zum Projekt steht unter <a href={path('about', 'de')}>Über das Projekt</a>.
+    </p>
+  </article>
+</Base>

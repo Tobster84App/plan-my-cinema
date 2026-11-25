@@ -199,3 +199,14 @@ table.data td.num { text-align: right; font-family: var(--mono); }
 .btn.small { min-height: 30px; padding: 4px 10px; font-size: 12px; }
 .presets { display: flex; flex-wrap: wrap; gap: 6px; }
 .legend i.swatch { width: 12px; height: 12px; border-radius: 3px; }
+
+/* Rechenwege & Quellen */
+.prose .methods { margin-top: 28px; }
+.prose .method { border-left: 2px solid var(--line-strong); padding: 2px 0 2px 14px; margin: 16px 0; }
+.prose .method h3 { margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.prose .method p { margin: 4px 0; }
+.prose .method code { white-space: normal; overflow-wrap: anywhere; }
+.prose .method .lbl { color: var(--muted); font-size: 13px; }
+.prose .method .src { font-size: 13px; color: var(--muted); }
+.prose .own-tag { font: 500 10px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--warn); border: 1px solid var(--warn); border-radius: 999px; padding: 1px 8px; }
+.prose .method code.f-block { display: block; margin-top: 3px; padding: 6px 9px; line-height: 1.5; }
