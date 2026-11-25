@@ -100,6 +100,14 @@ const jsonLd = [
       Leistung bringt 3 dB mehr, doppelter Abstand kostet 6 dB. Aus der Formel ergibt sich die nötige Leistung für den Zielpegel und der höchste
       Pegel mit deinem Verstärker. Den Abstand nimmt der Rechner aus dem Lautsprecher-Planer.
     </p>
+    <h3>Schnellrechner Lautstärke und Abstand</h3>
+    <p>
+      Der Schnellrechner nutzt nur den Abstandsteil der Formel: <code>Pegel am Platz = Pegel bei d_ref − 20 · log10(Abstand / d_ref)</code>, umgekehrt
+      <code>nötiger Pegel bei d_ref = Wunschpegel + 20 · log10(Abstand / d_ref)</code>. d_ref ist der Abstand, für den der Lautsprecher-Wert gilt (meist 1 m).
+      Das ist das Abstandsgesetz einer Punktschallquelle im Freifeld: 6,02 dB weniger je Abstandsverdopplung
+      (<a href="https://en.wikipedia.org/wiki/Inverse-square_law" rel="noopener">Wikipedia: Inverse-square law</a>, Abschnitt „Sound in a gas“).
+      Beispiel: 85 dB in 1 m ergeben in 3,5 m 85 − 10,9 = 74,1 dB.
+    </p>
     <h3>Subwoofer und LFE</h3>
     <p>
       Der LFE-Kanal wird üblicherweise lauter wiedergegeben als die Hauptkanäle. Der Rechner setzt dafür +10 dB an – ein Erfahrungswert, keine Norm;

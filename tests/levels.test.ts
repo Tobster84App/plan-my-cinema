@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeLevels, levelGroupOf, powerFor, refPower, splAt, subLevels } from '../src/lib/levels';
+import { computeLevels, levelAtDistance, levelGroupOf, levelNeededAt, powerFor, refPower, splAt, subLevels } from '../src/lib/levels';
 import { DEFAULT_ROOM, sanitizeRoom } from '../src/lib/room';
 import { computeSpeakers } from '../src/lib/speakers-calc';
 
@@ -60,5 +60,24 @@ describe('Pegel & Verstärker', () => {
   it('LFE-Anhebung einstellbar, Import begrenzt auf 0–15 dB', () => {
     expect(sanitizeRoom({ ...DEFAULT_ROOM, levels: { ...DEFAULT_ROOM.levels, lfeBoost: 30 } }).levels.lfeBoost).toBe(15);
     expect(sanitizeRoom({ version: 7 }).levels.lfeBoost).toBe(10);
+  });
+});
+
+describe('Abstandsgesetz (Rückrechnung)', () => {
+  it('85 dB in 1 m → am Platz in 3,5 m: 85 − 20·log10(3,5) = 85 − 10,881 = 74,119 dB', () => {
+    expect(levelAtDistance(85, 1, 3.5)).toBeCloseTo(74.119, 3);
+  });
+  it('rückwärts: 85 dB am Platz in 3,5 m → 85 + 10,881 = 95,881 dB in 1 m', () => {
+    expect(levelNeededAt(85, 3.5, 1)).toBeCloseTo(95.881, 3);
+  });
+  it('Abstandsverdopplung 2 m → 4 m: −20·log10(2) = −6,021 dB', () => {
+    expect(levelAtDistance(90, 2, 4)).toBeCloseTo(83.979, 3);
+  });
+  it('gleicher Abstand: kein Unterschied; hin und zurück ergibt den Ausgangswert', () => {
+    expect(levelAtDistance(85, 1, 1)).toBe(85);
+    expect(levelNeededAt(levelAtDistance(92, 1, 4.2), 4.2, 1)).toBeCloseTo(92, 9);
+  });
+  it('näher als Messabstand: lauter (0,5 m bei Bezug 1 m: +6,021 dB)', () => {
+    expect(levelAtDistance(85, 1, 0.5)).toBeCloseTo(91.021, 3);
   });
 });

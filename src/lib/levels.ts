@@ -33,6 +33,15 @@ export function powerFor(level: number, sens: number, basis: SensBasis, impedanc
   return refPower(basis, impedance) * 10 ** ((level - sens + 20 * Math.log10(d)) / 10);
 }
 
+/**
+ * Abstandsgesetz im Freifeld (Punktschallquelle): Pegel sinkt um 20 · log10(d / d_ref), also 6,02 dB je Abstandsverdopplung.
+ * Pegel am Platz aus dem Pegel L_ref, gemessen im Abstand d_ref (Datenblatt: meist 1 m).
+ */
+export const levelAtDistance = (lRef: number, dRef: number, d: number): number => lRef - 20 * Math.log10(d / dRef);
+
+/** Umkehrung: Welchen Pegel im Abstand d_ref braucht der Lautsprecher, damit am Platz (Abstand d) L_ziel ankommt? */
+export const levelNeededAt = (lTarget: number, d: number, dRef: number): number => lTarget + 20 * Math.log10(d / dRef);
+
 export const levelGroupOf = (g: SpeakerGroup): LevelGroup => (g === 'front' ? 'front' : g === 'overhead' ? 'height' : 'surround');
 
 export type LevelStatus = 'ok' | 'warn' | 'bad';

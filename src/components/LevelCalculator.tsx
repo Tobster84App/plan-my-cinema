@@ -1,11 +1,12 @@
 /** Rechner 4: Pegel & Verstärker (Preact-Insel). Nutzt Lautsprecher-Positionen und MLP aus dem gemeinsamen Raummodell. */
-import { useEffect, useMemo } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import { LEVELS_UI } from '../i18n/levels-ui';
 import { SPEAKERS_UI } from '../i18n/speakers-ui';
 import { UI } from '../i18n/ui';
 import { path } from '../i18n/routes';
 import { fmtLength, fmtNum, type Lang } from '../lib/format';
-import { computeLevels, DOLBY_CAL_RANGE, subLevels } from '../lib/levels';
+import type { UnitSystem } from '../lib/units';
+import { computeLevels, DOLBY_CAL_RANGE, levelAtDistance, levelNeededAt, subLevels } from '../lib/levels';
 import { bassSources, seatPoint } from '../lib/modes-calc';
 import { speedOfSound } from '../lib/modes';
 import { LEVEL_GROUPS, LIMITS, type SensBasis, type SpeakerId } from '../lib/room';
@@ -100,6 +101,8 @@ export default function LevelCalculator({ lang }: { lang: Lang }) {
           </p>
         </div>
 
+        <QuickDistance lang={lang} u={u} roomDist={sp.speakers.find((s) => s.id === 'C')?.distance ?? sp.speakers[0]?.distance ?? null} />
+
         <figure class="chart">
           <h2>{t.tableTitle}</h2>
           <div class="tbl-wrap">
@@ -154,6 +157,56 @@ export default function LevelCalculator({ lang }: { lang: Lang }) {
           <p class="sub">{t.subNote}</p>
         </div>
       </section>
+    </div>
+  );
+}
+
+/** Schnellrechner Abstandsgesetz: unabhängig vom gespeicherten Raum, Werte nur in der Seite (nicht gespeichert). */
+function QuickDistance({ lang, u, roomDist }: { lang: Lang; u: UnitSystem; roomDist: number | null }) {
+  const t = LEVELS_UI[lang];
+  const [mode, setMode] = useState<'seat' | 'spk'>('seat');
+  const [level, setLevel] = useState(85);
+  const [ref, setRef] = useState(1);
+  const [dist, setDist] = useState<number | null>(null);
+  const d = dist ?? roomDist ?? 3;
+  const result = mode === 'seat' ? levelAtDistance(level, ref, d) : levelNeededAt(level, d, ref);
+  const loss = 20 * Math.log10(d / ref);
+  const db = (v: number) => `${fmtNum(v, 1, lang)} dB`;
+  return (
+    <div class="card">
+      <h2>{t.qTitle}</h2>
+      <p class="hint" style={{ margin: 0 }}>{t.qIntro}</p>
+      <div class="presets" role="group" aria-label={t.qTitle}>
+        {(['seat', 'spk'] as const).map((k) => (
+          <button type="button" key={k} class="btn small" aria-pressed={mode === k} style={mode === k ? { borderColor: 'var(--info)', color: 'var(--fg)' } : undefined} onClick={() => setMode(k)}>
+            {t.qModes[k]}
+          </button>
+        ))}
+      </div>
+      <div class="row2">
+        <NumberField id="q-level" label={mode === 'seat' ? t.qLevelSpk : t.qLevelSeat} value={level} unit="dB" digits={1} onChange={(v) => setLevel(v!)} lang={lang} min={0} max={150} />
+        <NumberField id="q-ref" label={t.qRef} value={ref} onChange={(v) => setRef(v!)} lang={lang} units={u} kind="m" min={0.1} max={50} />
+      </div>
+      <p class="sub">{t.qRefHint}</p>
+      <NumberField id="q-dist" label={t.qDist} value={d} onChange={(v) => setDist(v!)} lang={lang} units={u} kind="m" min={0.1} max={50} />
+      {roomDist != null && (
+        <p class="sub">
+          {t.qFromRoom(fmtLength(roomDist, u, lang))}
+          {dist != null && Math.abs(dist - roomDist) > 1e-6 && (
+            <>
+              {' '}
+              <button type="button" class="btn small" onClick={() => setDist(null)}>{t.qUseRoom}</button>
+            </>
+          )}
+        </p>
+      )}
+      <dl>
+        <dt>{mode === 'seat' ? t.qResSeat : t.qResSpk(fmtLength(ref, u, lang))}</dt>
+        <dd style={{ fontSize: '22px', color: 'var(--beam)' }}>
+          <b>{db(result)}</b>
+        </dd>
+      </dl>
+      <p class="sub">{loss >= 0 ? t.qLoss(db(loss)) : ''} {t.qNote}</p>
     </div>
   );
 }

@@ -99,6 +99,14 @@ const jsonLd = [
       From this the calculator derives the power needed for the target and the maximum level your amplifier delivers, using distances from the speaker
       planner.
     </p>
+    <h3>Quick check: loudness and distance</h3>
+    <p>
+      The quick check uses only the distance part of the formula: <code>level at seat = level at d_ref − 20 · log10(distance / d_ref)</code>, and the other
+      way round <code>needed level at d_ref = target + 20 · log10(distance / d_ref)</code>. d_ref is the distance the speaker figure applies to (usually 1 m).
+      This is the inverse distance law for a point source in a free field: 6.02 dB less per doubling of distance
+      (<a href="https://en.wikipedia.org/wiki/Inverse-square_law" rel="noopener">Wikipedia: Inverse-square law</a>, section “Sound in a gas”).
+      Example: 85 dB at 1 m becomes 85 − 10.9 = 74.1 dB at 3.5 m.
+    </p>
     <h3>Subwoofers and LFE</h3>
     <p>
       The LFE channel is usually played louder than the main channels. The calculator assumes +10 dB – a rule of thumb, not a standard, to be
