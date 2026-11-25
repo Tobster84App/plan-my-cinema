@@ -9,6 +9,7 @@ Zweisprachige Website (DE zuerst, EN zweitrangig) mit Heimkino-Rechnern auf eine
 ## Abgrenzung zur Konkurrenz
 - theatercalc.com (gesichtet am 2026-11-04): nur Englisch, imperial, jeder Rechner hat eigene Eingaben, Helligkeit als „benötigte Lumen“ mit Ziel-fL, Atmos-Rechner nur für Deckenpositionen .2/.4, viel Amazon-Affiliate und Kaufberatung.
 - cinemaconfig.com: aus der Arbeitsumgebung nicht erreichbar, noch **nicht gesichtet**.
+- The Cinema Designer / TCD (thecinemadesigner.com, gesichtet am 2026-11-25): Profi-Werkzeug für Installateure, gehört seit 2018 zur CEDIA (Quelle: audioxpress.com). Laut eigener Preisseite Abo „Media Room“ £45/Monat oder £425/Jahr, „Cinema Room Pro“ £75/Monat oder £630/Jahr, kein Test-Zugang. Erzeugt CAD-Zeichnungen, Renderings, Angebots-PDFs und Stücklisten aus einer Herstellerdatenbank. Rechnet unter anderem Moden, Nachhall (Sabine), SPL je Platz und Verstärkerleistung, Projektor-Wurfweite und fL. Codecs laut Preisseite: Dolby Digital, Dolby Atmos bis 9.1.6, DTS:X bis 7.1.6; **Auro-3D nicht aufgeführt**. Nur quaderförmige Räume mit flacher Decke, Seite nur auf Englisch/Spanisch. Projektor-Lens-Shift laut Preisseite „Coming Soon“. Abgrenzung: TCD ist ein kostenpflichtiges Angebotswerkzeug für Firmen; wir sind kostenlos, deutsch, ohne Anmeldung und legen die Rechenwege offen.
 - Unser Ansatz: Raum einmal eingeben, alle Rechner nutzen ihn. Deutsch zuerst, metrisch. Tiefe für Enthusiasten: nits/fL, AT-Verlust, Zoom vs. Linse, Lens Shift, Moden mit Sub-Positionen.
 
 ## Technik (Versionen geprüft am 2026-11-04)
