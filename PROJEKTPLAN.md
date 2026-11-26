@@ -1,7 +1,7 @@
 # Plan My Cinema – Projektplan
 
 Domain: plan-my-cinema.com (gekauft). Schwesterprojekt: rate-my-throne.com.
-Stand: 2026-11-25.
+Stand: 2026-11-26.
 
 ## Ziel
 Zweisprachige Website (DE zuerst, EN zweitrangig) mit Heimkino-Rechnern auf einem **gemeinsamen Raummodell**. Statisch, PWA, später ggf. als App mit Capacitor. Einnahmen später über Affiliate (Amazon, Thomann), eventuell Werbung.
@@ -97,6 +97,7 @@ Hosting: ALL-INKL (Tarif PrivatPlus, Server in Deutschland, AVV vorhanden). Depl
 - Planer: je Platz Abstand, Laufzeit, Δ Laufzeit und Δ Pegel gegenüber der Einmessung auf den MLP (Abstandsgesetz, ohne Reflexionen)
 - Rechner 4 (`/de/pegel-verstaerker/`, `/en/spl-amplifier/`), Raummodell v8 `levels`: Kalibrierpegel (Dolby 79–82 dB SPL(C) bei −20 dBFS rosa Rauschen, Dolby Atmos Home Theater Installation Guidelines 12/2018 S. 15) + 20 dB = Ziel bei Vollaussteuerung
 - Je Gruppe (Front / Surround-Rear-Wides / Höhe): Empfindlichkeit (1 W oder 2,83 V), Impedanz, Verstärkerleistung → nötige Leistung, max. Pegel, Reserve je Lautsprecher am MLP; „knapp“ < 3 dB = eigene Festlegung
+- Auro-3D im Lautsprecher-Planer (2026-11-26, Raummodell v11): Layouts Auro 9.1, 10.1, 11.1, 11.1 (7.1), 13.1 aus dem offiziellen Leitfaden Rev. 11 (`data/auro-guidelines.json`, `docs/auro-lautsprecherwinkel.md`); Höhenlautsprecher an der Wand mit echter Elevation, Top über dem MLP; Dolby-Höhenprüfungen bei Auro ausgeblendet
 - Seite „Rechenwege & Quellen“ (`/de/rechenwege-quellen/`, `/en/methods-sources/`, 2026-11-25): alle Formeln, Werte, Quellen und Beispiele je Rechner aus `src/i18n/methods-data.ts`, eigene Festlegungen markiert, Link im Fuß und auf „Über das Projekt“; Anlass: Händler-Einwand „KI macht Fehler“ → Rechenwege offenlegen statt beteuern
 - Schnellrechner „Lautstärke und Abstand“ (2026-11-25, Anfrage eines Händlers): Pegel am Platz ↔ nötiger Pegel am Lautsprecher, Abstandsgesetz L = L_ref − 20·log10(d/d_ref) (Quelle: Wikipedia „Inverse-square law“), Bezugsabstand einstellbar (Standard 1 m), Abstand vorbelegt mit Center → MLP; Werte nicht gespeichert, kein Eingriff ins Raummodell
 - Subwoofer/LFE: Ziel = Kalibrierpegel + 20 dB + LFE-Anhebung (Standard +10 dB = Erfahrungswert des Inhabers, nicht in der Dolby-Richtlinie; im Raum fein abstimmen); Subs aus Rechner 2, phasengleich summiert, DBA nur vorderes Array; Freifeld ohne Raumverstärkung

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { path } from '../../i18n/routes';
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Plan My Cinema', url: 'https://plan-my-cinema.com/de/', inLanguage: 'de' }];
 ---
-<Base lang="de" page="home" title="Start" description="Heimkino-Rechner für Enthusiasten: Leinwand, Projektion, Helligkeit in nits und fL, Raummoden und Dolby-Atmos-Lautsprecher – alles auf Basis deines Raums." jsonLd={jsonLd}>
+<Base lang="de" page="home" title="Start" description="Heimkino-Rechner für Enthusiasten: Leinwand, Projektion, Helligkeit in nits und fL, Raummoden und Lautsprecher für Dolby Atmos und Auro-3D – alles auf Basis deines Raums." jsonLd={jsonLd}>
   <div class="home-head">
     <div class="page-head">
       <h1>Plan <span>My</span> Cinema</h1>
@@ -25,7 +25,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'P
     <a class="tile" href={path('speakers', 'de')}>
       <span class="tag">Rechner 3</span>
       <h2>Lautsprecher</h2>
-      <p>Wo deine Lautsprecher für Dolby Atmos hingehören, wie du sie ausrichtest und wo Absorber hinkommen.</p>
+      <p>Wo deine Lautsprecher für Dolby Atmos oder Auro-3D hingehören, wie du sie ausrichtest und wo Absorber hinkommen.</p>
     </a>
     <a class="tile" href={path('levels', 'de')}>
       <span class="tag">Rechner 4</span>

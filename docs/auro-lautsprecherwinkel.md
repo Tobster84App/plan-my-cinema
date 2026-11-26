@@ -1,6 +1,6 @@
 # Auro-3D – Lautsprecherwinkel (Quellenauswertung)
 
-Stand der Auswertung: 2026-11-25. Status: **ENTWURF, noch nicht freigegeben**, noch nicht im Lautsprecher-Planer.
+Stand der Auswertung: 2026-11-25. Status: **FREIGEGEBEN am 2026-11-26** wie vorgeschlagen. Maschinenlesbar in `data/auro-guidelines.json`, im Lautsprecher-Planer seit 2026-11-26.
 
 ## Quelle
 
@@ -62,9 +62,11 @@ Bei 7.1-Basis: untere Ebene nach ITU-R für 7.1, Höhenebene wie 5.1 (S. 25).
 - Klein: eine Reihe mit bis zu 4 Plätzen, Bild bis 105″.
 - Groß: 2–3 Reihen, Bild über 120″.
 
-## Offene Punkte vor dem Einbau
+## Entscheidungen beim Einbau (2026-11-26)
 
-1. Freigabe dieser Tabelle durch den Inhaber.
-2. Raummodell: Höhenlautsprecher an der Wand (Elevation statt Deckenposition) braucht eine eigene Platzierungsregel. T an die Decke über dem MLP.
-3. Bewertung grün/gelb/rot wie bei Dolby: nom = Ziel, min–max = gelb?
-4. Auro 8.0 weglassen? Kein Center, im Heimkino selten.
+1. Freigegeben wie vorgeschlagen.
+2. Höhenlautsprecher HL/HR/HC/HLs/HRs: an der Wand über dem Lautsprecher darunter (gleicher Azimut), Höhe so, dass die echte Elevation 30° ergibt; reicht die Decke nicht, knapp unter der Decke (Ampel zeigt den kleineren Winkel). T an der Decke über dem MLP.
+3. Bewertung: min–max aus Tabelle 3 = grün, bis 10° daneben = gelb (eigene Festlegung wie bei Dolby), Ziel = Nennwert. Höhenlautsprecher: Elevation und Azimut geprüft, die schlechtere Bewertung zählt.
+4. Auro 8.0 (ohne Center) weggelassen. Layouts: 9.1, 10.1, 11.1 (5.1+5H+T), 11.1 (7.1+4H), 13.1.
+5. Lb/Rb nutzen intern die Kennungen Lrs/Rrs; angezeigt als „Back (Lb/Rb)“.
+6. Nicht automatisch: Verschieben der Höhenlautsprecher an die Decke bei niedriger Decke (S. 27) – nur als Hinweis, manuell per „Verschieben“.

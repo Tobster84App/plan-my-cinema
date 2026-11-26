@@ -2,9 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import SpeakerPlanner from '../../components/SpeakerPlanner.tsx';
 
-const title = 'Dolby Atmos speaker planner';
+const title = 'Atmos & Auro-3D speaker planner';
 const description =
-  'Plan Dolby Atmos speakers from 5.1 to 9.1.6: automatic placement in your room, azimuth and elevation angles from the main listening position, checked against Dolby’s installation guidelines.';
+  'Plan speakers for Dolby Atmos (5.1 to 9.1.6) and Auro-3D (9.1 to 13.1): automatic placement in your room, angles from the main listening position, checked against Dolby’s and Auro’s guidelines.';
 
 const faq = [
   {
@@ -47,7 +47,7 @@ const jsonLd = [
 <Base lang="en" page="speakers" title={title} description={description} jsonLd={jsonLd}>
   <div class="page-head">
     <h1>Speaker <span>layout</span></h1>
-    <p>Where your speakers belong for Dolby Atmos – from 5.1 to 9.1.6 – and whether they sound right from every seat.</p>
+    <p>Where your speakers belong for Dolby Atmos (5.1 to 9.1.6) or Auro-3D (9.1 to 13.1) – and whether they sound right from every seat.</p>
   </div>
 
   <SpeakerPlanner client:load lang="en" />
@@ -64,6 +64,13 @@ const jsonLd = [
     <p>
       The first number is how many speakers stand around you at ear height. The second is the subwoofer for the deep bass. The third is how many
       speakers hang on the ceiling. So 7.1.4 means: 7 speakers around you, 1 subwoofer and 4 on the ceiling.
+    </p>
+
+    <h3>What about Auro-3D?</h3>
+    <p>
+      Auro-3D is a different 3D sound format. The big difference: the speakers for sound from above don’t sit spread across the ceiling – they form a
+      second row on the wall, right above the ear-level speakers and high enough that you look up at them at an angle (about 30°). Auro 10.1, 11.1 and
+      13.1 add one more right above your head on the ceiling. The rules come from Auro’s own setup guidelines.
     </p>
 
     <h3>Green, yellow, red</h3>
@@ -111,7 +118,7 @@ const jsonLd = [
 
     <h3>How exact is this?</h3>
     <p>
-      The angles come from Dolby’s official documents. The other calculations assume an empty room. How it sounds in the end also depends on your
+      The angles come from Dolby’s and Auro’s official documents. The other calculations assume an empty room. How it sounds in the end also depends on your
       speakers and your room – so trust your ears too.
     </p>
 
@@ -141,6 +148,31 @@ const jsonLd = [
     <p>
       Dolby’s documents disagree in places: every layout drawing shows 22–30° for left/right, but figure 3 of the guidelines says 22–40°. For 5.1 the
       surrounds sit at 110–120°, for 5.1.2/5.1.4 at 90–110°. The planner shows the narrower range as green and the wider one as yellow.
+    </p>
+
+    <h3>Based on Auro’s guidelines</h3>
+    <p>
+      The Auro values come from the <a href="https://www.auro-3d.com/wp-content/uploads/2024/05/Auro-3D-Home-Theater-Setup-Guidelines-v11-20240429.pdf" rel="noopener">AURO-3D Home Theater Setup Guidelines</a> (rev. 11, April 2024), table 3
+      on p. 26. Green is the range between the table’s minimum and maximum; automatic placement uses the nominal value.
+    </p>
+    <table>
+      <thead><tr><th>Channel</th><th>Azimuth (min / nom / max)</th><th>Elevation (min / nom / max)</th></tr></thead>
+      <tbody>
+        <tr><td>L / R</td><td>22 / 30 / 40°</td><td>0°, at most 10°</td></tr>
+        <tr><td>Centre</td><td>0°</td><td>0°, at most 10°</td></tr>
+        <tr><td>Surround (Ls / Rs)</td><td>90 / 110 / 135°</td><td>0°, at most 10°</td></tr>
+        <tr><td>Back (Lb / Rb)</td><td>135 / 150 / 155°</td><td>0°, at most 10°</td></tr>
+        <tr><td>Front height (HL / HR / HC)</td><td>as L / R, or 0°</td><td>25 / 30 / 40°</td></tr>
+        <tr><td>Surround height (HLs / HRs)</td><td>as Ls / Rs</td><td>25 / 30 / 40°</td></tr>
+        <tr><td>Top (T)</td><td>above the seat</td><td>65 / 90 / 100°</td></tr>
+      </tbody>
+    </table>
+    <p>
+      For Auro, height-speaker elevation is the true angle above horizontal (not the side-view angle Dolby uses). The planner checks it together with
+      the azimuth and the worse result counts. For HR the guidelines list a maximum of “−40” – clearly meant as +40°, matching HL. Auro calls the rear
+      surrounds Lb/Rb; internally the planner uses the same IDs as for Dolby (Lrs/Rrs). If the room is too low for 25°, the height speaker sits just
+      below the ceiling and the traffic light shows the smaller angle. According to the guidelines (p. 27) it may then move onto the ceiling towards the
+      seat, but no closer than 90 % of the distance of the speaker below – enter that with “Move”.
     </p>
 
     <h3>Angles</h3>

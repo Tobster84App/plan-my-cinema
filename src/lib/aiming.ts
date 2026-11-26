@@ -5,6 +5,7 @@
  *   Rear → Rückwand, Surround/Wides → nächstgelegene Seitenwand.
  *   Eindrehen (Toe-in) = Winkel in der Draufsicht zwischen dieser Normalen und der Richtung zum Ziel.
  *   Neigung = Höhenwinkel der Richtung zum Ziel (negativ = nach unten).
+ * - Auro-3D-Höhenlautsprecher (an der Wand): wie Ohrhöhe, Bezug Stirnwand (vorn) bzw. nächste Wand (Surround-Höhe).
  * - Deckenlautsprecher: Dolby (Installation Guidelines 12/2018, S. 7): Bei breiter Abstrahlung (≈ ±45° von 100 Hz bis
  *   10 kHz oder mehr) dürfen sie senkrecht nach unten zeigen; schwenkbare Modelle mit engerer Abstrahlung sollen zum
  *   Hauptsitzplatz geneigt werden. Der Planer nimmt deshalb ab ±45° die Achse senkrecht nach unten, darunter die Richtung zum Ziel.
@@ -72,7 +73,8 @@ export function computeAiming(m: RoomModel, r: SpeakersResult) {
       // Neigung aus der Senkrechten
       tilt = facesDown ? 0 : angleBetween({ x: 0, y: 0, z: -1 }, toTarget);
     } else {
-      const n = mountNormal(sp.rule.group, sp.pos, m.room);
+      // Auro-Höhenlautsprecher hängen an der Wand: vorn (HL/HR/HC) an der Stirnwand, HLs/HRs an der nächsten Wand
+      const n = sp.rule.measure === 'height' ? (Math.abs(sp.rule.azTarget ?? 0) < 90 ? { x: 1, y: 0, z: 0 } : wallNormal(sp.pos, m.room)) : mountNormal(sp.rule.group, sp.pos, m.room);
       toeIn = angleBetween(n, { x: toTarget.x, y: toTarget.y, z: 0 });
       tilt = deg(Math.atan2(toTarget.z, Math.hypot(toTarget.x, toTarget.y)));
     }

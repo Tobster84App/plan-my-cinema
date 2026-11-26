@@ -120,7 +120,7 @@ export default function LevelCalculator({ lang }: { lang: Lang }) {
               <tbody>
                 {r.rows.map((x) => (
                   <tr key={x.id}>
-                    <td><b>{x.id}</b> <span style={{ color: 'var(--muted)' }}>{ts.names[x.id as SpeakerId]}</span></td>
+                    <td><b>{x.id}</b> <span style={{ color: 'var(--muted)' }}>{(sp.format === 'auro' ? ts.auroNames[x.id as SpeakerId] : undefined) ?? ts.names[x.id as SpeakerId]}</span></td>
                     <td>{t.groups[x.group]}</td>
                     <td class="num">{fmtLength(x.distance, u, lang)}</td>
                     <td class="num">{watts(x.required)}</td>

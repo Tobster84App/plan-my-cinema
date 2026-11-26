@@ -1,0 +1,17 @@
+{
+  "$comment": "Auro-3D Lautsprecherpositionen. Quelle und Auswertung: docs/auro-lautsprecherwinkel.md. Freigegeben vom Inhaber am 2026-11-26.",
+  "source": "AURO-3D Home Theater Setup – Installation Guidelines, Rev. 11, 2024-04-29, Tabelle 3 (S. 26)",
+  "url": "https://www.auro-3d.com/wp-content/uploads/2024/05/Auro-3D-Home-Theater-Setup-Guidelines-v11-20240429.pdf",
+  "conventions": "Azimut gegen Center (0°), Elevation gegen Ohrhöhe (0°, echte Elevation über der Waagerechten). Top: 90° = senkrecht über dem Platz, über 90° = dahinter.",
+  "channels": {
+    "LR": { "azimuth": { "min": 22, "ideal": 30, "max": 40 } },
+    "C": { "azimuth": { "ideal": 0 } },
+    "LsRs": { "azimuth": { "min": 90, "ideal": 110, "max": 135 } },
+    "LbRb": { "azimuth": { "min": 135, "ideal": 150, "max": 155 } },
+    "HLHR": { "azimuth": { "min": 22, "ideal": 30, "max": 40 }, "elevation": { "min": 25, "ideal": 30, "max": 40 }, "note": "PDF nennt bei HR max −40, gemeint +40 (Druckfehler)" },
+    "HC": { "azimuth": { "ideal": 0 }, "elevation": { "min": 25, "ideal": 30, "max": 40 } },
+    "HLsHRs": { "azimuth": { "min": 90, "ideal": 110, "max": 135 }, "elevation": { "min": 25, "ideal": 30, "max": 40 } },
+    "T": { "elevation": { "min": 65, "ideal": 90, "max": 100 } }
+  },
+  "openingAngleMin": { "surround": 25, "screen": 22 }
+}

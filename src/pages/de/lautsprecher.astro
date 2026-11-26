@@ -2,9 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import SpeakerPlanner from '../../components/SpeakerPlanner.tsx';
 
-const title = 'Lautsprecher-Planer Dolby Atmos';
+const title = 'Lautsprecher-Planer Atmos & Auro-3D';
 const description =
-  'Dolby-Atmos-Lautsprecher planen von 5.1 bis 9.1.6: automatische Platzierung in deinem Raum, Azimut- und Elevationswinkel zum Hauptsitzplatz, Prüfung gegen die Dolby-Installationsrichtlinien mit Ampel.';
+  'Lautsprecher planen für Dolby Atmos (5.1 bis 9.1.6) und Auro-3D (9.1 bis 13.1): automatische Platzierung in deinem Raum, Winkel zum Hauptsitzplatz, Prüfung gegen die Richtlinien von Dolby und Auro mit Ampel.';
 
 const faq = [
   {
@@ -47,7 +47,7 @@ const jsonLd = [
 <Base lang="de" page="speakers" title={title} description={description} jsonLd={jsonLd}>
   <div class="page-head">
     <h1>Laut<span>sprecher</span></h1>
-    <p>Wo deine Lautsprecher für Dolby Atmos hingehören – von 5.1 bis 9.1.6 – und ob sie von jedem Platz aus gut klingen.</p>
+    <p>Wo deine Lautsprecher für Dolby Atmos (5.1 bis 9.1.6) oder Auro-3D (9.1 bis 13.1) hingehören – und ob sie von jedem Platz aus gut klingen.</p>
   </div>
 
   <SpeakerPlanner client:load lang="de" />
@@ -64,6 +64,13 @@ const jsonLd = [
     <p>
       Die erste Zahl sagt, wie viele Lautsprecher auf Ohrhöhe um dich herum stehen. Die zweite Zahl ist der Subwoofer für den tiefen Bass. Die dritte
       Zahl sagt, wie viele Lautsprecher an der Decke hängen. 7.1.4 heißt also: 7 Lautsprecher um dich herum, 1 Subwoofer und 4 an der Decke.
+    </p>
+
+    <h3>Und Auro-3D?</h3>
+    <p>
+      Auro-3D ist ein anderes 3D-Tonformat. Der große Unterschied: Die Lautsprecher für oben hängen nicht verteilt an der Decke, sondern als zweite
+      Reihe an der Wand – genau über den Lautsprechern auf Ohrhöhe, so hoch, dass du schräg nach oben schaust (etwa 30°). Bei Auro 10.1, 11.1 und 13.1
+      kommt noch einer genau über deinem Kopf an der Decke dazu. Die Regeln dafür stammen aus dem Aufstellungs-Leitfaden von Auro.
     </p>
 
     <h3>Grün, Gelb, Rot</h3>
@@ -112,7 +119,7 @@ const jsonLd = [
 
     <h3>Wie genau ist das?</h3>
     <p>
-      Die Winkel stammen aus den offiziellen Unterlagen von Dolby. Die übrigen Rechnungen gehen von einem leeren Raum aus. Wie es am Ende klingt,
+      Die Winkel stammen aus den offiziellen Unterlagen von Dolby und Auro. Die übrigen Rechnungen gehen von einem leeren Raum aus. Wie es am Ende klingt,
       hängt auch von deinen Lautsprechern und deinem Raum ab – vertrau am Ende auch deinen Ohren.
     </p>
 
@@ -142,6 +149,31 @@ const jsonLd = [
     <p>
       In einzelnen Punkten widersprechen sich die Dolby-Unterlagen. Bei Links/Rechts zeigen alle Layout-Grafiken 22–30°, Abbildung 3 im Leitfaden aber
       22–40°. Bei 5.1 stehen die Surrounds bei 110–120°, bei 5.1.2/5.1.4 bei 90–110°. Der Planer zeigt den engeren Bereich grün und den weiteren gelb.
+    </p>
+
+    <h3>Grundlage Auro-3D</h3>
+    <p>
+      Die Auro-Werte stammen aus den <a href="https://www.auro-3d.com/wp-content/uploads/2024/05/Auro-3D-Home-Theater-Setup-Guidelines-v11-20240429.pdf" rel="noopener">AURO-3D Home Theater Setup Guidelines</a> (Rev. 11, April 2024),
+      Tabelle 3 auf S. 26. Grün ist der Bereich zwischen Minimum und Maximum der Tabelle, die automatische Platzierung nimmt den Nennwert.
+    </p>
+    <table>
+      <thead><tr><th>Kanal</th><th>Azimut (min / Nenn / max)</th><th>Elevation (min / Nenn / max)</th></tr></thead>
+      <tbody>
+        <tr><td>L / R</td><td>22 / 30 / 40°</td><td>0°, höchstens 10°</td></tr>
+        <tr><td>Center</td><td>0°</td><td>0°, höchstens 10°</td></tr>
+        <tr><td>Surround (Ls / Rs)</td><td>90 / 110 / 135°</td><td>0°, höchstens 10°</td></tr>
+        <tr><td>Back (Lb / Rb)</td><td>135 / 150 / 155°</td><td>0°, höchstens 10°</td></tr>
+        <tr><td>Höhe vorn (HL / HR / HC)</td><td>wie L / R bzw. 0°</td><td>25 / 30 / 40°</td></tr>
+        <tr><td>Höhe Surround (HLs / HRs)</td><td>wie Ls / Rs</td><td>25 / 30 / 40°</td></tr>
+        <tr><td>Top (T)</td><td>über dem Platz</td><td>65 / 90 / 100°</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Die Elevation der Höhenlautsprecher ist bei Auro der echte Winkel über der Waagerechten (nicht die Seitenansicht wie bei Dolby). Der Planer prüft
+      sie zusammen mit dem Azimut; es zählt die schlechtere Bewertung. Bei HR steht im Leitfaden als Maximum „−40“ – gemeint ist offensichtlich +40°
+      wie bei HL. Die hinteren Surrounds heißen bei Auro Lb/Rb; im Planer tragen sie intern dieselbe Kennung wie bei Dolby (Lrs/Rrs). Ist der Raum zu
+      niedrig für 25°, sitzt der Höhenlautsprecher knapp unter der Decke und die Ampel zeigt den kleineren Winkel. Laut Leitfaden (S. 27) darf er dann an
+      die Decke näher zum Platz rücken, aber höchstens bis auf 90 % des Abstands der Lautsprecher darunter – das trägst du mit „Verschieben“ ein.
     </p>
 
     <h3>Winkel</h3>

@@ -3,18 +3,26 @@ import guidelines from '../../data/speaker-guidelines.json';
 import type { RoomModel, SpeakerId, SpeakerPos } from './room';
 import { seatPoint } from './modes-calc';
 import { speedOfSound } from './modes';
-import { LAYOUT_CHANNELS, autoPlace, azimuthDeg, channelRule, distance3d, elevationDeg, rate, type ChannelRule, type Status } from './speakers';
+import { LAYOUT_CHANNELS, autoPlace, azimuthDeg, channelRule, distance3d, elevationDeg, isAuro, rate, trueElevationDeg, type ChannelRule, type Status } from './speakers';
 import { SURFACES, reflectionDelay, reflectionPoint, seatPositions, sightlines, surfaceAxes, surfacePlane, type Seat } from './seating';
+
+const WORST: Record<Status, number> = { ok: 0, warn: 1, bad: 2 };
 
 /** Bewertung eines Lautsprechers von einem bestimmten Platz aus. */
 export function evaluateFrom(rule: ChannelRule, listener: SpeakerPos, pos: SpeakerPos) {
   const azimuth = azimuthDeg(listener, pos);
+  const distance = distance3d(listener, pos);
+  if (rule.measure === 'height') {
+    // Auro-Höhenlautsprecher: echte Elevation und Azimut müssen beide passen, es zählt die schlechtere Bewertung
+    const elevation = trueElevationDeg(listener, pos);
+    const sEl = rate(elevation, rule.range);
+    const sAz = rate(Math.abs(azimuth), rule.azRange!);
+    return { azimuth, elevation, value: elevation, status: WORST[sAz] > WORST[sEl] ? sAz : sEl, distance };
+  }
   const elevation = elevationDeg(listener, pos);
   const value = rule.measure === 'azimuth' ? Math.abs(azimuth) : elevation;
-  return { azimuth, elevation, value, status: rate(value, rule.range, rule.extended), distance: distance3d(listener, pos) };
+  return { azimuth, elevation, value, status: rate(value, rule.range, rule.extended), distance };
 }
-
-const WORST: Record<Status, number> = { ok: 0, warn: 1, bad: 2 };
 
 export const SPEAKER_INSET = 0.15;
 /** Abstand der Lautsprecher zum Bildrand ohne AT-Tuch (eigene Festlegung). */
@@ -132,12 +140,13 @@ export function computeSpeakers(m: RoomModel) {
     worstBySpeaker,
     reflections,
     sightlines: sightlines(m),
+    format: isAuro(layout) ? ('auro' as const) : ('dolby' as const),
     checks: {
       /** Dolby G S. 6: hintere Lautsprecher höchstens 1,25 × Höhe der Front */
-      rearHeightFactor: frontZ > 0 ? rearZ / frontZ : 0,
+      rearHeightFactor: !isAuro(layout) && frontZ > 0 ? rearZ / frontZ : null,
       rearHeightMax: guidelines.listenerLevel.rearMaxHeightFactor,
       /** Dolby G S. 7: Overheads 2–3 × Höhe der Ohrhöhen-Lautsprecher */
-      overheadFactor: overZ != null && frontZ > 0 ? overZ / frontZ : null,
+      overheadFactor: !isAuro(layout) && overZ != null && frontZ > 0 ? overZ / frontZ : null,
       overheadRange: guidelines.overheadMountHeightFactor,
       /** Unterschied der Abstände zum MLP (Ohrhöhe): gleiche Abstände sind Ideal, sonst Laufzeitkorrektur im AVR */
       distanceSpread: dists.length ? Math.max(...dists) - Math.min(...dists) : 0,

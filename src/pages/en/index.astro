@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { path } from '../../i18n/routes';
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Plan My Cinema', url: 'https://plan-my-cinema.com/en/', inLanguage: 'en' }];
 ---
-<Base lang="en" page="home" title="Home" description="Home cinema calculators for enthusiasts: screen, throw, brightness in nits and foot-lamberts, room modes and Dolby Atmos speaker layouts – all built on your room." jsonLd={jsonLd}>
+<Base lang="en" page="home" title="Home" description="Home cinema calculators for enthusiasts: screen, throw, brightness in nits and foot-lamberts, room modes and speaker layouts for Dolby Atmos and Auro-3D – all built on your room." jsonLd={jsonLd}>
   <div class="home-head">
     <div class="page-head">
       <h1>Plan <span>My</span> Cinema</h1>
@@ -25,7 +25,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'P
     <a class="tile" href={path('speakers', 'en')}>
       <span class="tag">Calculator 3</span>
       <h2>Speakers</h2>
-      <p>Where your Dolby Atmos speakers belong, how to aim them and where absorbers go.</p>
+      <p>Where your Dolby Atmos or Auro-3D speakers belong, how to aim them and where absorbers go.</p>
     </a>
     <a class="tile" href={path('levels', 'en')}>
       <span class="tag">Calculator 4</span>

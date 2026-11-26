@@ -1,10 +1,10 @@
-/** Rechner 3: Lautsprecher-Planer Dolby Atmos (Preact-Insel). */
+/** Rechner 3: Lautsprecher-Planer Dolby Atmos und Auro-3D (Preact-Insel). */
 import { Fragment } from 'preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { SPEAKERS_UI } from '../i18n/speakers-ui';
 import { UI } from '../i18n/ui';
 import { fmtLength, fmtNum, fmtSmallLength, type Lang } from '../lib/format';
-import { LIMITS, SPEAKER_LAYOUTS, type SpeakerId, type SpeakerLayout } from '../lib/room';
+import { AURO_LAYOUTS, DOLBY_LAYOUTS, LIMITS, type SpeakerId, type SpeakerLayout } from '../lib/room';
 import { computeSpeakers, seatTiming } from '../lib/speakers-calc';
 import { computeAiming } from '../lib/aiming';
 import { LEVEL_GROUPS } from '../lib/room';
@@ -16,12 +16,15 @@ import { REFL_GROUPS, STATUS_COLOR, STATUS_ICON, SpeakerSideView, SpeakerTopView
 import { seatKey, surfaceAxes } from '../lib/seating';
 
 export default function SpeakerPlanner({ lang }: { lang: Lang }) {
-  const t = SPEAKERS_UI[lang];
+  const t0 = SPEAKERS_UI[lang];
   const tg = UI[lang];
   useEffect(() => initBrowserState(), []);
   const m = room.value;
   const u = units.value;
   const r = useMemo(() => computeSpeakers(m), [m]);
+  // Bei Auro heißen Lrs/Rrs „Back“ (Lb/Rb)
+  const t = r.format === 'auro' ? { ...t0, names: { ...t0.names, ...t0.auroNames } } : t0;
+  const fmtName = t.layoutGroups[r.format];
   const [editing, setEditing] = useState<SpeakerId | null>(null);
   const mlpIndex = Math.max(0, r.seats.findIndex((x) => x.seat.isMlp));
   const [selRaw, setSel] = useState<number | null>(null);
@@ -53,6 +56,7 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
       d.seating.overrides[k] = { ...cur, [key]: v };
     });
   const deg = (v: number) => `${fmtNum(v, 0, lang)}°`;
+  const rangeTxt = (q: { min: number; max: number }) => (q.min === q.max ? deg(q.min) : `${fmtNum(q.min, 0, lang)}–${deg(q.max)}`);
   const n = r.speakers.length;
 
   const setPos = (id: SpeakerId, key: 'x' | 'y' | 'z', v: number) =>
@@ -71,8 +75,12 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
           <div class="f">
             <label for="layout">{t.layout}</label>
             <select id="layout" value={m.speakers.layout} onChange={(e) => updateRoom((d) => void (d.speakers.layout = (e.target as HTMLSelectElement).value as SpeakerLayout))}>
-              {SPEAKER_LAYOUTS.map((l) => (
-                <option key={l} value={l}>{l}</option>
+              {([['dolby', DOLBY_LAYOUTS], ['auro', AURO_LAYOUTS]] as const).map(([g, list]) => (
+                <optgroup key={g} label={t.layoutGroups[g]}>
+                  {list.map((l) => (
+                    <option key={l} value={l}>{l}</option>
+                  ))}
+                </optgroup>
               ))}
             </select>
             <p class="hint">{t.layoutHint}</p>
@@ -142,7 +150,7 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
 
       <section class="results" id="results" aria-live="polite" aria-atomic="false">
         <div class="hero">
-          <span class="k">{m.speakers.layout} · Dolby Atmos{r.seats.length > 1 ? ` · ${seatName}` : ''}</span>
+          <span class="k">{r.format === 'auro' ? m.speakers.layout.replace('Auro', 'Auro-3D') : `${m.speakers.layout} · Dolby Atmos`}{r.seats.length > 1 ? ` · ${seatName}` : ''}</span>
           <div class="big">
             <span class="v">
               {cnt.ok}
@@ -218,7 +226,7 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
                 <tr>
                   <th>{t.thSpk}</th>
                   <th>{t.thAngle}</th>
-                  <th>{t.thRange}</th>
+                  <th>{t.thRange(fmtName)}</th>
                   <th>{t.thStatus}</th>
                   {r.seats.length > 1 && <th>{t.thAll}</th>}
                   <th>{t.thDist}</th>
@@ -233,8 +241,14 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
                       <td>
                         <b>{s.id}</b> <span style={{ color: 'var(--muted)' }}>{t.names[s.id]}</span>
                       </td>
-                      <td class="num">{s.rule.measure === 'azimuth' ? `${t.az} ${deg(resOf(s.id).azimuth)}` : `${t.el} ${deg(resOf(s.id).elevation)}`}</td>
-                      <td class="num">{s.rule.range.min === s.rule.range.max ? deg(s.rule.range.min) : `${fmtNum(s.rule.range.min, 0, lang)}–${deg(s.rule.range.max)}`}</td>
+                      <td class="num">
+                        {s.rule.measure === 'azimuth' ? `${t.az} ${deg(resOf(s.id).azimuth)}` : `${t.el} ${deg(resOf(s.id).elevation)}`}
+                        {s.rule.measure === 'height' && <><br />{`${t.az} ${deg(resOf(s.id).azimuth)}`}</>}
+                      </td>
+                      <td class="num">
+                        {rangeTxt(s.rule.range)}
+                        {s.rule.azRange && <><br />{`${t.az} ${rangeTxt(s.rule.azRange)}`}</>}
+                      </td>
                       <td style={{ color: STATUS_COLOR[resOf(s.id).status] }}>
                         {STATUS_ICON[resOf(s.id).status]} {t[resOf(s.id).status]}
                       </td>
@@ -277,8 +291,8 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
               </tbody>
             </table>
           </div>
-          <p class="sub">{t.tolNote}</p>
-          {r.speakers.some((s) => s.id === 'C' && s.status !== 'ok') && <p class="sub">{t.cNote}</p>}
+          <p class="sub">{t.tolNote[r.format]}</p>
+          {r.speakers.some((s) => s.id === 'C' && s.status !== 'ok') && <p class="sub">{t.cNote(fmtName)}</p>}
         </figure>
 
         <figure class="chart">
@@ -428,9 +442,12 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
         <div class="card">
           <h2>{t.checksTitle}</h2>
           <ul class="hints">
-            <li style={{ color: r.checks.rearHeightFactor <= r.checks.rearHeightMax + 1e-9 ? undefined : 'var(--warn)' }}>
-              {t.rearHeight(fmtNum(r.checks.rearHeightFactor, 2, lang), fmtNum(r.checks.rearHeightMax, 2, lang))}
-            </li>
+            {r.checks.rearHeightFactor != null && (
+              <li style={{ color: r.checks.rearHeightFactor <= r.checks.rearHeightMax + 1e-9 ? undefined : 'var(--warn)' }}>
+                {t.rearHeight(fmtNum(r.checks.rearHeightFactor, 2, lang), fmtNum(r.checks.rearHeightMax, 2, lang))}
+              </li>
+            )}
+            {r.format === 'auro' && <li>{t.auroCheck}</li>}
             {r.checks.overheadFactor != null && (
               <li
                 style={{

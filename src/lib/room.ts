@@ -13,7 +13,7 @@
 import { clamp, finiteOr } from './units';
 import type { ScopeMethod } from './screen';
 
-export const ROOM_MODEL_VERSION = 10;
+export const ROOM_MODEL_VERSION = 11;
 
 export interface Subwoofer {
   /** Abstand Stirnwand (Leinwandwand) */
@@ -33,10 +33,12 @@ export interface LensShift {
   right: number | null;
 }
 
-/** Unterstützte Lautsprecher-Layouts (Dolby Atmos Home). */
-export const SPEAKER_LAYOUTS = ['5.1', '5.1.2', '5.1.4', '7.1', '7.1.2', '7.1.4', '9.1.2', '9.1.4', '9.1.6'] as const;
+/** Unterstützte Lautsprecher-Layouts: Dolby Atmos Home und Auro-3D (ab v11). */
+export const DOLBY_LAYOUTS = ['5.1', '5.1.2', '5.1.4', '7.1', '7.1.2', '7.1.4', '9.1.2', '9.1.4', '9.1.6'] as const;
+export const AURO_LAYOUTS = ['Auro 9.1', 'Auro 10.1', 'Auro 11.1', 'Auro 11.1 (7.1)', 'Auro 13.1'] as const;
+export const SPEAKER_LAYOUTS = [...DOLBY_LAYOUTS, ...AURO_LAYOUTS] as const;
 export type SpeakerLayout = (typeof SPEAKER_LAYOUTS)[number];
-export const SPEAKER_IDS = ['L', 'C', 'R', 'Lw', 'Rw', 'Ls', 'Rs', 'Lrs', 'Rrs', 'Ltf', 'Rtf', 'Ltm', 'Rtm', 'Ltr', 'Rtr'] as const;
+export const SPEAKER_IDS = ['L', 'C', 'R', 'Lw', 'Rw', 'Ls', 'Rs', 'Lrs', 'Rrs', 'Ltf', 'Rtf', 'Ltm', 'Rtm', 'Ltr', 'Rtr', 'HL', 'HR', 'HC', 'HLs', 'HRs', 'T'] as const;
 export type SpeakerId = (typeof SPEAKER_IDS)[number];
 
 /** Position wie bei Subs: ab Stirnwand, ab linker Wand, Höhe. */
@@ -416,6 +418,7 @@ function migrate(i: Record<string, unknown>): Record<string, unknown> {
   if (out.version === 7) out.version = 8; // v7 kannte keine Pegel-/Verstärkerdaten: Beispielwerte
   if (out.version === 8) out.version = 9; // v8 kannte keine Ausrichtung: Ziel MLP, ±45° je Gruppe
   if (out.version === 9) out.version = 10; // v9: L/C/R wie bisher hinter der Leinwand (AT-Tuch)
+  if (out.version === 10) out.version = 11; // v10 kannte kein Auro-3D: Layout und Lautsprecher bleiben unverändert
   return out;
 }
 

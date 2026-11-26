@@ -181,6 +181,17 @@ export const METHODS: MethodGroup[] = [
         sources: [DOLBY_G, { label: { de: 'Dolby Speaker Setup Guides, 03/2020', en: 'Dolby Speaker Setup Guides, 03/2020' }, href: 'https://www.dolby.com/about/support/guide/speaker-setup-guides/' }],
       },
       {
+        title: { de: 'Auro-3D-Winkel', en: 'Auro-3D angles' },
+        formula: {
+          de: 'L/R 22–40° (Nennwert 30°), Surround 90–135° (110°), Back 135–155° (150°); Höhenlautsprecher an der Wand darüber mit echter Elevation 25–40° (30°); Top über dem Platz 65–100° (90°)',
+          en: 'L/R 22–40° (nominal 30°), surround 90–135° (110°), back 135–155° (150°); height speakers on the wall above with true elevation 25–40° (30°); top above the seat 65–100° (90°)',
+        },
+        note: { de: 'Bei Höhenlautsprechern werden Elevation und Azimut geprüft, es zählt die schlechtere Bewertung. Druckfehler im Leitfaden (HR max. „−40“) als +40° gelesen.', en: 'Height speakers are checked on elevation and azimuth, the worse result counts. A misprint in the guidelines (HR max “−40”) is read as +40°.' },
+        example: { de: 'HL bei −30°, Abstand waagerecht 3,7 m, Ohr 1,2 m → Höhe 1,2 + 3,7 × tan 30° = 3,34 m; bei 2,35 m Deckengrenze nur atan(1,15 ÷ 3,7) = 17,3°', en: 'HL at −30°, 3.7 m away horizontally, ear at 1.2 m → height 1.2 + 3.7 × tan 30° = 3.34 m; with a 2.35 m ceiling limit only atan(1.15 ÷ 3.7) = 17.3°' },
+        sources: [{ label: { de: 'AURO-3D Home Theater Setup Guidelines, Rev. 11, 04/2024, Tabelle 3 (S. 26)', en: 'AURO-3D Home Theater Setup Guidelines, rev. 11, 04/2024, table 3 (p. 26)' }, href: 'https://www.auro-3d.com/wp-content/uploads/2024/05/Auro-3D-Home-Theater-Setup-Guidelines-v11-20240429.pdf' }],
+        test: 'auro.test.ts',
+      },
+      {
         title: { de: 'Winkel vom Platz aus', en: 'Angles from the seat' },
         formula: { de: 'Azimut = atan2(seitlicher Versatz, Abstand nach vorn); Elevation = atan2(Höhenunterschied, waagerechter Abstand)', en: 'azimuth = atan2(sideways offset, distance forward); elevation = atan2(height difference, horizontal distance)' },
         example: { de: '1,3 m höher und 1,3 m davor → 45°', en: '1.3 m higher and 1.3 m in front → 45°' },
@@ -189,7 +200,7 @@ export const METHODS: MethodGroup[] = [
       },
       {
         title: { de: 'Ampel und automatische Platzierung', en: 'Traffic light and automatic placement' },
-        formula: { de: 'gelb = bis 10° außerhalb des Dolby-Bereichs; automatisch: Mitte des Bereichs, 15 cm vor der Wand bzw. neben dem Bildrand', en: 'yellow = up to 10° outside Dolby’s range; automatic: middle of the range, 15 cm from the wall or the image edge' },
+        formula: { de: 'gelb = bis 10° außerhalb des Dolby- bzw. Auro-Bereichs; automatisch: Mitte des Bereichs, 15 cm vor der Wand bzw. neben dem Bildrand', en: 'yellow = up to 10° outside Dolby’s or Auro’s range; automatic: middle of the range, 15 cm from the wall or the image edge' },
         sources: [OWN],
         own: true,
       },

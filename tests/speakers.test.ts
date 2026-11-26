@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_ROOM, SPEAKER_LAYOUTS, sanitizeRoom } from '../src/lib/room';
+import { DEFAULT_ROOM, DOLBY_LAYOUTS, sanitizeRoom } from '../src/lib/room';
 import { LAYOUT_CHANNELS, azimuthDeg, channelRule, elevationDeg, placeOnWalls, placeOverhead, rate } from '../src/lib/speakers';
 import { computeSpeakers } from '../src/lib/speakers-calc';
 
@@ -78,8 +78,8 @@ describe('Regeln je Layout (freigegebene Dolby-Werte)', () => {
     expect(channelRule('Ltm', '7.1.2').range).toEqual({ min: 65, max: 100 });
     expect(channelRule('Rtm', '9.1.6').range).toEqual({ min: 70, max: 110 });
   });
-  it('Kanalzahl je Layout = Name (z. B. 9.1.6 → 9 + 6 = 15)', () => {
-    for (const l of SPEAKER_LAYOUTS) {
+  it('Kanalzahl je Layout = Name bei Dolby (z. B. 9.1.6 → 9 + 6 = 15)', () => {
+    for (const l of DOLBY_LAYOUTS) {
       const [a, , c = '0'] = l.split('.');
       expect(LAYOUT_CHANNELS[l]).toHaveLength(Number(a) + Number(c));
     }

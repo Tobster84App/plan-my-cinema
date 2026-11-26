@@ -69,8 +69,9 @@ interface Props {
 const P = { l: 14, r: 14, t: 14, b: 30 };
 
 function Marker({ s, cx, cy, t, lang, side = false }: { s: SpeakerResult; cx: number; cy: number; t: SpeakersDict; lang: Lang; side?: boolean }) {
-  const over = s.rule.measure === 'elevation';
-  const angle = over ? `${t.el} ${fmtNum(s.elevation, 0, lang)}°` : `${t.az} ${fmtNum(s.azimuth, 0, lang)}°`;
+  // Decke (Dolby) und Auro-Höhenlautsprecher an der Wand: als Quadrat
+  const over = s.rule.measure !== 'azimuth';
+  const angle = !over ? `${t.az} ${fmtNum(s.azimuth, 0, lang)}°` : s.rule.measure === 'height' ? `${t.el} ${fmtNum(s.elevation, 0, lang)}° · ${t.az} ${fmtNum(s.azimuth, 0, lang)}°` : `${t.el} ${fmtNum(s.elevation, 0, lang)}°`;
   return (
     <g>
       <title>{`${t.names[s.id]} (${s.id}) · ${angle} · ${t[s.status]}`}</title>
@@ -188,7 +189,7 @@ export function SpeakerSideView({ m, r, selected, refl, lang, units, t }: Props)
   const H = Math.round(P.t + Hr * s + P.b);
   const x = (v: number) => P.l + v * s;
   const z = (v: number) => P.t + (Hr - v) * s;
-  const over = r.speakers.filter((sp) => sp.rule.measure === 'elevation');
+  const over = r.speakers.filter((sp) => sp.rule.measure !== 'azimuth');
   const ear = r.mlp.z;
   return (
     <div ref={ref}>
