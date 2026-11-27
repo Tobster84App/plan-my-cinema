@@ -43,13 +43,17 @@ input,button{font:inherit;padding:9px 12px;border-radius:7px;border:1px solid #3
     if (is_array($d)) foreach ($d as $day => $pages) foreach ($pages as $p => $n) $data[$day][$p] = ($data[$day][$p] ?? 0) + (int) $n;
   }
   $today = date('Y-m-d');
-  $days = []; for ($i = 29; $i >= 0; $i--) $days[] = date('Y-m-d', strtotime("-$i days"));
+  // Erster gezählter Tag: davor gibt es keine Daten, diese Tage werden nicht angezeigt
+  $first = $data ? min(array_keys($data)) : $today;
+  $days = []; for ($i = 29; $i >= 0; $i--) { $day = date('Y-m-d', strtotime("-$i days")); if ($day >= $first) $days[] = $day; }
   $sumDays = function (array $list) use ($data) { $t = []; foreach ($list as $day) foreach ($data[$day] ?? [] as $p => $n) $t[$p] = ($t[$p] ?? 0) + $n; return $t; };
   $t1 = $sumDays([$today]); $t7 = $sumDays(array_slice($days, -7)); $t30 = $sumDays($days); $tAll = $sumDays(array_keys($data));
   arsort($tAll);
   $daily = array_map(fn($day) => array_sum($data[$day] ?? []), $days);
-  $max = max(1, max($daily));
+  $max = max(1, ...$daily);
+  $span = count($days);
 ?>
+  <p class="m"><strong>Gezählt wird seit <?= h(date('d.m.Y', strtotime($first))) ?>.</strong> Davor gibt es keine Daten.</p>
   <p class="m">Gezählt wird jeder Seitenaufruf im Browser; die meisten Bots zählen nicht mit. Keine Personen, keine IP-Adressen. Deine eigenen Aufrufe zählen ab jetzt in diesem Browser nicht mehr mit.</p>
   <h2>Summe</h2>
   <table><tr><th>Heute</th><th>7 Tage</th><th>30 Tage</th><th>Gesamt</th></tr>
@@ -60,7 +64,7 @@ input,button{font:inherit;padding:9px 12px;border-radius:7px;border:1px solid #3
     <tr><td><?= h($p) ?></td><td class="n"><?= $t1[$p] ?? 0 ?></td><td class="n"><?= $t7[$p] ?? 0 ?></td><td class="n"><?= $t30[$p] ?? 0 ?></td><td class="n"><?= $n ?></td></tr>
   <?php endforeach; if (!$tAll): ?><tr><td colspan="5">Noch keine Aufrufe.</td></tr><?php endif; ?>
   </table></div>
-  <h2>Letzte 30 Tage</h2>
+  <h2><?= $span < 30 ? 'Seit Beginn' : 'Letzte 30 Tage' ?></h2>
   <div class="wrap"><table><tr><th>Tag</th><th class="n">Aufrufe</th><th style="width:50%"></th></tr>
   <?php foreach (array_reverse($days, true) as $i => $day): ?>
     <tr><td><?= h(date('d.m.', strtotime($day))) ?></td><td class="n"><?= $daily[$i] ?></td><td><div class="bar" style="width:<?= round($daily[$i] / $max * 100, 1) ?>%"></div></td></tr>
