@@ -1,0 +1,2 @@
+# Zählerdaten: von außen nicht abrufbar (nur PHP auf dem Server liest und schreibt hier)
+Require all denied

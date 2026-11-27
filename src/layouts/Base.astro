@@ -12,8 +12,11 @@ interface Props {
   description: string;
   jsonLd?: object[];
   noindex?: boolean;
+  /** Pfad für den anonymen Seitenzähler (Standard: die Seite selbst; 404-Seite: '/404') */
+  countAs?: string;
 }
-const { lang, page, title, description, jsonLd = [], noindex = false } = Astro.props;
+const { lang, page, title, description, jsonLd = [], noindex = false, countAs } = Astro.props;
+const countPath = countAs ?? path(page, lang);
 const t = UI[lang];
 const site = Astro.site!;
 const abs = (p: string) => new URL(p, site).href;
@@ -52,6 +55,12 @@ const nav: { id: PageId | null; label: string }[] = [
     {import.meta.env.PROD && (
       <script is:inline>
         if ('serviceWorker' in navigator) addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+      </script>
+    )}
+    {import.meta.env.PROD && (
+      /* Anonymer Seitenzähler: schickt nur den Seitenpfad, kein Cookie, keine Kennung. Eigene Aufrufe des Inhabers zählen nicht (Merker von der Statistikseite). */
+      <script is:inline define:vars={{ countPath }}>
+        try { if (location.hostname === 'plan-my-cinema.com' && navigator.sendBeacon && localStorage.getItem('pmc-nocount') !== '1') navigator.sendBeacon('/z.php', countPath); } catch (e) {}
       </script>
     )}
   </head>

@@ -13,7 +13,7 @@ Heimkino-Rechner (DE/EN) auf plan-my-cinema.com. Projektplan: `PROJEKTPLAN.md`.
 - Rechenlogik nur in `src/lib/` als reine Funktionen, jede Formel mit Vitest-Test (Sollwerte von Hand gerechnet, im Testkommentar).
 - Intern alles in SI (m, cd/m²). Anzeige metrisch oder imperial über `src/lib/format.ts`.
 - Raummodell: `src/lib/room.ts` (Typ, Standardwerte, `sanitizeRoom`). Änderungen am Format → `ROOM_MODEL_VERSION` erhöhen und `migrate()` ergänzen.
-- Browser-Speicher nur über `src/lib/storage.ts` (try/catch). Keine Cookies, kein Tracking.
+- Browser-Speicher nur über `src/lib/storage.ts` (try/catch). Keine Cookies, kein Tracking. Einzige Ausnahme: anonymer Seitenzähler (`src/pages/z.php.ts` → `dist/z.php`, Daten in `_stats/` auf dem Server, nur Zahl je Tag und Seite, keine IP). Auswertung `/statistik/` mit Passwort aus Secret `STATS_PASSWORD`.
 - Schriften lokal über @fontsource, keine CDNs, kein Google Fonts.
 - Projektordaten nur von Hand aus Hersteller-Datenblättern (`data/projectors.json`), kein Scraping (§ 87b UrhG).
 

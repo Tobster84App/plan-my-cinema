@@ -18,7 +18,7 @@ RewriteRule ^$ /de/ [R=302,L]
 
 ErrorDocument 404 /404.html
 Options -Indexes
-DirectoryIndex index.html
+DirectoryIndex index.html index.php
 
 AddType application/manifest+json .webmanifest
 AddType font/woff2 .woff2

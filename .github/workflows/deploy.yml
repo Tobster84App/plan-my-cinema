@@ -1,5 +1,6 @@
 # Baut die Seite, führt die Tests aus und lädt dist/ per FTPS zu ALL-INKL hoch.
-# Benötigte Repository-Secrets: FTP_HOST, FTP_USER, FTP_PASSWORD, DRIVE_UPLOAD_KEY
+# Benötigte Repository-Secrets: FTP_HOST, FTP_USER, FTP_PASSWORD, DRIVE_UPLOAD_KEY; optional STATS_PASSWORD (Passwort der Seite /statistik/)
+# Zählerdaten liegen nur auf dem Server (_stats/) und sind in jeder Sicherung server_….zip enthalten.
 # Vor jedem Upload werden Serverstand und neue Version als ZIP im Google Drive gesichert
 # (Ordner „Plan My Cinema/Sicherungen“). Schlägt die Sicherung fehl, wird nicht hochgeladen.
 # FTP_USER sollte ein FTP-Zusatzkonto sein, das nur auf das Verzeichnis der Website zugreifen darf
@@ -35,6 +36,10 @@ jobs:
       - run: npm test
       - run: npm run check
       - run: npm run build
+      - name: Statistik-Passwort als Hash einbauen
+        env:
+          STATS_PASSWORD: ${{ secrets.STATS_PASSWORD }}
+        run: node scripts/stats-config.mjs
       - name: Werkzeuge installieren (lftp)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
