@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /z.php
+Disallow: /statistik/
+Disallow: /_stats/
 
 Sitemap: https://plan-my-cinema.com/sitemap-index.xml
