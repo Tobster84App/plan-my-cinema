@@ -541,6 +541,7 @@ export default function Wizard({ lang }: { lang: Lang }) {
     return (
       <div class="wiz-sum">
         <p class="hint">{tw.s6Intro}</p>
+        {isSample.value && <p class="sample">{tw.sampleNote}</p>}
         <div class="cards">
           {Block(tw.sumRoom, sum.status.room, null, <>
             <p>{tw.roomLine(f(m.room.length), f(m.room.width), f(m.room.height))}</p>

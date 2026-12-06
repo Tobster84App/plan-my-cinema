@@ -57,6 +57,7 @@ const de = {
 
   // Übersicht
   s6Intro: 'Hier siehst du alles auf einen Blick. Gespeichert ist es nur in diesem Browser. Mit „Link kopieren“ kannst du deinen Plan weitergeben, mit „Drucken“ als PDF sichern.',
+  sampleNote: 'Du siehst gerade Beispielwerte. Dass hier auch Gelb und Rot vorkommen, ist Absicht: So siehst du, wie die Ampel warnt. Trag deine eigenen Daten ein, dann gilt die Übersicht für dein Kino.',
   print: 'Drucken / PDF',
   sumRoom: 'Raum & Plätze',
   sumScreen: 'Bild & Beamer',
@@ -132,6 +133,7 @@ const en: WizardDict = {
   reserveTitle: 'Headroom at the loudest moments of a film',
 
   s6Intro: 'Everything at a glance. It’s only saved in this browser. Use “Copy link” to share your plan, or “Print” to keep it as a PDF.',
+  sampleNote: 'You’re looking at sample values. The yellow and red are on purpose – they show you how the traffic lights warn. Enter your own data and the summary is about your cinema.',
   print: 'Print / PDF',
   sumRoom: 'Room & seats',
   sumScreen: 'Picture & projector',
