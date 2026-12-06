@@ -273,4 +273,34 @@ export const METHODS: MethodGroup[] = [
       },
     ],
   },
+  {
+    page: 'wizard',
+    title: { de: 'Kino planen (Assistent)', en: 'Plan your cinema (assistant)' },
+    items: [
+      {
+        title: { de: 'Vorschlag Bildbreite', en: 'Suggested screen width' },
+        formula: { de: 'Breite = 2 × Sitzabstand × tan(36° ÷ 2), höchstens Raumbreite und (Raumhöhe − Bildunterkante) × Seitenverhältnis', en: 'width = 2 × seating distance × tan(36° ÷ 2), at most the room width and (room height − bottom edge) × aspect ratio' },
+        note: { de: '36° nennt THX für Kinos, gemessen vom entferntesten Sitz. Der Assistent misst vom Hauptsitzplatz (eigene Festlegung).', en: 'THX names 36° for cinemas, measured from the farthest seat. The assistant measures from the main seat (our own choice).' },
+        example: { de: 'Sitzabstand 3,8 m → 2 × 3,8 × 0,3249 = 2,469 m', en: 'Seating distance 3.8 m → 2 × 3.8 × 0.3249 = 2.469 m' },
+        sources: [GEOMETRY, OWN],
+        own: true,
+        test: 'wizard.test.ts',
+      },
+      {
+        title: { de: 'Vorschlag Beamer-Abstand', en: 'Suggested projector distance' },
+        formula: { de: 'Mitte von [max(Projektionsverhältnis min × Bildbreite; 0,1 m) … min(Projektionsverhältnis max × Bildbreite; Raumlänge − Abstand Leinwand–Wand)]', en: 'middle of [max(min throw ratio × image width; 0.1 m) … min(max throw ratio × image width; room length − screen-to-wall gap)]' },
+        example: { de: '16:9, 2,4 m breit, Zoom 1,35–2,84, Raum 6 m, Abstand 0,4 m → 3,24 … 5,6 m → 4,42 m', en: '16:9, 2.4 m wide, zoom 1.35–2.84, room 6 m, gap 0.4 m → 3.24 … 5.6 m → 4.42 m' },
+        sources: [OWN],
+        own: true,
+        test: 'wizard.test.ts',
+      },
+      {
+        title: { de: 'Vorschlag Subwoofer-Aufstellung', en: 'Suggested subwoofer layout' },
+        formula: { de: 'Aus der Schnellauswahl (Wandabstand 0,3 m) die Aufstellung mit der gewählten Anzahl und der kleinsten mittleren Spanne zwischen den Plätzen; bei einem Platz die mit der kleinsten mittleren Modenstärke', en: 'From the presets (0.3 m from the wall) the layout with the chosen number and the smallest average spread between seats; with one seat the one with the smallest average mode strength' },
+        sources: [OWN],
+        own: true,
+        test: 'wizard.test.ts',
+      },
+    ],
+  },
 ];

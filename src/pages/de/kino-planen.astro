@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import Wizard from '../../components/Wizard.tsx';
+import { path } from '../../i18n/routes';
+
+const title = 'Heimkino planen – Schritt für Schritt';
+const description =
+  'Heimkino planen für Einsteiger: Raum und Sitzplätze eintragen, Leinwand und Beamer wählen, Subwoofer aufstellen, Lautsprecher für Dolby Atmos oder Auro-3D planen und prüfen, ob der Verstärker reicht – Schritt für Schritt mit Übersicht.';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Plan My Cinema – Kino planen',
+    url: 'https://plan-my-cinema.com/de/kino-planen/',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Web',
+    inLanguage: 'de',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    description,
+  },
+];
+---
+<Base lang="de" page="wizard" title={title} description={description} jsonLd={jsonLd}>
+  <div class="page-head">
+    <h1>Kino <span>planen</span></h1>
+    <p>Dein Heimkino in sechs Schritten: Raum, Bild, Bass, Lautsprecher, Verstärker – und am Ende alles auf einen Blick. Du kannst jederzeit zurückspringen.</p>
+  </div>
+
+  <Wizard client:load lang="de" />
+
+  <article class="prose">
+    <h2>So funktioniert der Assistent</h2>
+    <p>
+      Du trägst Schritt für Schritt ein, was du schon weißt. Wo du unsicher bist, machen wir einen Vorschlag, den du mit einem Tipp übernehmen kannst.
+      Alles wird nur in deinem Browser gespeichert. Die vier Rechner der Seite benutzen dieselben Angaben: Wenn du später mehr einstellen willst,
+      öffne einfach den passenden Rechner – dein Raum ist dort schon eingetragen.
+    </p>
+    <p>
+      Die Ampeln in der Übersicht kommen direkt aus den Rechnern: <a href={path('screen', 'de')}>Leinwand &amp; Projektion</a>,{' '}
+      <a href={path('modes', 'de')}>Raummoden</a>, <a href={path('speakers', 'de')}>Lautsprecher</a> und{' '}
+      <a href={path('levels', 'de')}>Pegel &amp; Verstärker</a>.
+    </p>
+
+    <details class="tech">
+      <summary>Für Technik-Fans: woher die Vorschläge kommen</summary>
+      <h3>Bildbreite</h3>
+      <p>
+        <code>Breite = 2 × Sitzabstand × tan(36° ÷ 2)</code>, begrenzt auf die Raumbreite und auf die Höhe zwischen Bildunterkante und Decke.
+        36° nennt THX für Kinos, gemessen vom entferntesten Sitz. Wir messen vom Hauptsitzplatz (eigene Festlegung), damit die erste Reihe
+        nicht zu nah sitzt. Quellen und Bewertung des Blickwinkels: Rechner Leinwand &amp; Projektion.
+      </p>
+      <h3>Beamer-Abstand</h3>
+      <p>
+        Mitte des Bereichs, in dem der Zoom das Bild genau füllt und der Beamer zwischen Leinwand und Rückwand steht (eigene Festlegung).
+        Der Zoombereich ergibt sich aus Projektionsverhältnis × Bildbreite.
+      </p>
+      <h3>Subwoofer</h3>
+      <p>
+        Zur gewählten Anzahl übernimmt der Assistent die Aufstellung aus der Schnellauswahl von Rechner 2 mit der kleinsten mittleren
+        Spanne zwischen den Plätzen (bei einem Platz: der kleinsten mittleren Modenstärke). Die Aufstellungen an Wandmitten und Ecken folgen
+        den Untersuchungen von Welti (Harman). Für den Bass gibt es keine Ampel, weil Rechner 2 keine Grenze für „gut“ festlegt.
+      </p>
+      <h3>Ampeln</h3>
+      <p>
+        Bild: rot bei unter 12 fL, wenn der Zoom nicht reicht oder der Lens Shift nicht ausreicht; gelb bei einem Blickwinkel unter 30° oder
+        über 40° und wenn der Lens Shift unbekannt ist. Lautsprecher: schlechteste Bewertung aller Winkel am Hauptsitzplatz. Pegel: kleinste
+        Reserve aller Lautsprecher und Subwoofer (unter 3 dB gelb, unter 0 dB rot – eigene Festlegung wie im Rechner).
+        Alle Formeln: <a href={path('methods', 'de')}>Rechenwege &amp; Quellen</a>.
+      </p>
+    </details>
+  </article>
+</Base>

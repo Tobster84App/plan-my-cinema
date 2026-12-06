@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import Wizard from '../../components/Wizard.tsx';
+import { path } from '../../i18n/routes';
+
+const title = 'Plan your home cinema – step by step';
+const description =
+  'Home cinema planning for beginners: enter your room and seats, pick a screen and projector, place subwoofers, plan speakers for Dolby Atmos or Auro-3D and check your amplifier – step by step, with a summary at the end.';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Plan My Cinema – Plan your cinema',
+    url: 'https://plan-my-cinema.com/en/plan-your-cinema/',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Web',
+    inLanguage: 'en',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    description,
+  },
+];
+---
+<Base lang="en" page="wizard" title={title} description={description} jsonLd={jsonLd}>
+  <div class="page-head">
+    <h1>Plan <span>your</span> cinema</h1>
+    <p>Your home cinema in six steps: room, picture, bass, speakers, amplifier – then everything on one page. You can jump back at any time.</p>
+  </div>
+
+  <Wizard client:load lang="en" />
+
+  <article class="prose">
+    <h2>How the assistant works</h2>
+    <p>
+      Fill in what you already know, one step at a time. Where you’re not sure, we suggest a value you can take with one tap.
+      Everything stays in your browser. All four calculators on this site share the same data, so if you want more settings later,
+      just open the matching calculator – your room is already there.
+    </p>
+    <p>
+      The traffic lights in the summary come straight from the calculators: <a href={path('screen', 'en')}>Screen &amp; projection</a>,{' '}
+      <a href={path('modes', 'en')}>Room modes</a>, <a href={path('speakers', 'en')}>Speakers</a> and{' '}
+      <a href={path('levels', 'en')}>SPL &amp; amplifier</a>.
+    </p>
+
+    <details class="tech">
+      <summary>For the technically minded: where the suggestions come from</summary>
+      <h3>Screen width</h3>
+      <p>
+        <code>width = 2 × seating distance × tan(36° ÷ 2)</code>, capped at the room width and at the height between the bottom of the picture
+        and the ceiling. THX names 36° for cinemas, measured from the farthest seat. We measure from the main seat (our own choice) so the
+        front row doesn’t end up too close. Sources and the viewing-angle rating: Screen &amp; projection calculator.
+      </p>
+      <h3>Projector distance</h3>
+      <p>
+        The middle of the range in which the zoom fills the picture exactly and the projector sits between the screen and the back wall
+        (our own choice). The zoom range is throw ratio × picture width.
+      </p>
+      <h3>Subwoofers</h3>
+      <p>
+        For the number you pick, the assistant takes the layout from the room modes presets with the smallest average spread between seats
+        (with a single seat: the smallest average mode strength). The wall-midpoint and corner layouts follow Welti’s research (Harman).
+        Bass gets no traffic light because the room modes calculator sets no limit for “good”.
+      </p>
+      <h3>Traffic lights</h3>
+      <p>
+        Picture: red below 12 fL, when the zoom doesn’t reach or the lens shift isn’t enough; yellow for a viewing angle under 30° or over 40°
+        and when the lens shift is unknown. Speakers: the worst rating of all angles at the main seat. Level: the smallest headroom of all
+        speakers and subwoofers (under 3 dB yellow, under 0 dB red – our own limit, as in the calculator).
+        All formulas: <a href={path('methods', 'en')}>Methods &amp; sources</a>.
+      </p>
+    </details>
+  </article>
+</Base>

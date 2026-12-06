@@ -6,6 +6,7 @@ export const DEFAULT_LANG: Lang = 'de';
 
 export const ROUTES = {
   home: { de: '/de/', en: '/en/' },
+  wizard: { de: '/de/kino-planen/', en: '/en/plan-your-cinema/' },
   screen: { de: '/de/leinwand-projektion/', en: '/en/screen-projection/' },
   modes: { de: '/de/raummoden/', en: '/en/room-modes/' },
   speakers: { de: '/de/lautsprecher/', en: '/en/speaker-layout/' },

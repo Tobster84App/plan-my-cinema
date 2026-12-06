@@ -210,3 +210,41 @@ table.data td.num { text-align: right; font-family: var(--mono); }
 .prose .method .src { font-size: 13px; color: var(--muted); }
 .prose .own-tag { font: 500 10px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--warn); border: 1px solid var(--warn); border-radius: 999px; padding: 1px 8px; }
 .prose .method code.f-block { display: block; margin-top: 3px; padding: 6px 9px; line-height: 1.5; }
+
+/* Assistent „Kino planen“ */
+.wiz { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 12px; }
+.wiz-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.wiz-steps button { width: 100%; display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; color: var(--muted); padding: 8px 10px; font: 500 13px var(--body); cursor: pointer; min-height: 44px; text-align: left; }
+.wiz-steps button:hover { border-color: var(--line-strong); }
+.wiz-steps .n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line-strong); font: 600 12px var(--mono); }
+.wiz-steps [aria-current='step'] { border-color: var(--beam); color: var(--fg); background: var(--beam-soft); }
+.wiz-steps [aria-current='step'] .n { background: var(--beam); border-color: var(--beam); color: #1a1205; }
+@media (max-width: 880px) {
+  .wiz-steps .t { display: none; }
+  .wiz-steps button { justify-content: center; padding: 6px; }
+}
+.wiz-title { font: 800 30px/1 var(--display); text-transform: uppercase; margin: 4px 0 0; letter-spacing: 0.01em; }
+.wiz-title:focus { outline: none; }
+.wiz-title small { display: block; font: 500 11px var(--mono); letter-spacing: 0.14em; color: var(--muted); margin-bottom: 6px; }
+.wiz-nav { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; }
+.btn.primary { background: var(--beam); border-color: var(--beam); color: #1a1205; font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.08); }
+.wiz-big { font: 700 24px/1.1 var(--display); margin: 0; font-variant-numeric: tabular-nums; }
+.wiz-big small { font: 400 13px var(--mono); color: var(--muted); }
+.wiz-list { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.wiz-list li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.wiz-list li span:last-child { font-family: var(--mono); white-space: nowrap; }
+.wiz-sum { display: flex; flex-direction: column; gap: 16px; }
+.wiz-sum .card p { margin: 0; font-size: 14px; }
+.wiz-sum-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+details.more { border-top: 1px dashed var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+details.more > summary { cursor: pointer; font-size: 13px; color: var(--info); }
+details.more[open] > summary { margin-bottom: 8px; }
+details.more > * + * { margin-top: 10px; }
+@media print {
+  .site-head, nav.main, .site-foot, .wiz-steps, .wiz-nav, .no-print, .page-head p, .prose { display: none !important; }
+  body { background: #fff; color: #000; }
+  .card { border-color: #999; break-inside: avoid; }
+  .card h2, .wiz-sum .hint { color: #333; }
+}
+.tile-wide { grid-column: 1 / -1; border-color: var(--beam); background: linear-gradient(90deg, var(--beam-soft), transparent 70%), var(--panel); }

@@ -6,7 +6,8 @@ import { UI } from '../i18n/ui';
 import { fmtLength, fmtNum, type Lang } from '../lib/format';
 import { axialDirection } from '../lib/modes';
 import { SPREAD_WARN_DB, arrayCutoff, computeModes, seatSpread } from '../lib/modes-calc';
-import { BASS_MODES, LIMITS, MAX_SUBS, type BassMode, type Subwoofer } from '../lib/room';
+import { BASS_MODES, LIMITS, MAX_SUBS, type BassMode } from '../lib/room';
+import { SUB_PRESET_IDS, SUB_WALL_GAP, subPreset, type SubPresetId } from '../lib/wizard';
 import { initBrowserState, isSample, room, units, updateRoom } from '../state/room';
 import { AxialProfile, DensityChart, KindLegend, ProfileLegend, SpectrumChart } from './ModeCharts';
 import { NumberField } from './NumberField';
@@ -16,7 +17,6 @@ import { SeatingFields } from './SeatingFields';
 /** Betrag der Modenform → Einordnung. Schwellen 0,3 / 0,7 sind eigene Festlegung. */
 const where = (v: number): 'node' | 'antinode' | 'between' => (Math.abs(v) < 0.3 ? 'node' : Math.abs(v) > 0.7 ? 'antinode' : 'between');
 
-const WALL = 0.3; // typischer Abstand Sub-Membran ↔ Wand für Schnellauswahl
 
 export default function ModesCalculator({ lang }: { lang: Lang }) {
   const t = MODES_UI[lang];
@@ -38,31 +38,9 @@ export default function ModesCalculator({ lang }: { lang: Lang }) {
   const db = (v: number) => `${fmtNum(v, 1, lang)} dB`;
   const f = (v: number) => fmtLength(v, u, lang);
   const hz = (v: number) => `${fmtNum(v, 1, lang)} Hz`;
-  const { length: Lr, width: Wr } = m.room;
 
-  const presets: { label: string; subs: Subwoofer[] }[] = [
-    { label: t.pFrontCorner, subs: [{ x: WALL, y: WALL, z: 0.25 }] },
-    { label: t.pFrontMid, subs: [{ x: WALL, y: Wr / 2, z: 0.25 }] },
-    { label: t.pFrontBack, subs: [{ x: WALL, y: Wr / 2, z: 0.25 }, { x: Lr - WALL, y: Wr / 2, z: 0.25 }] },
-    {
-      label: t.pFourMid,
-      subs: [
-        { x: WALL, y: Wr / 2, z: 0.25 },
-        { x: Lr - WALL, y: Wr / 2, z: 0.25 },
-        { x: Lr / 2, y: WALL, z: 0.25 },
-        { x: Lr / 2, y: Wr - WALL, z: 0.25 },
-      ],
-    },
-    {
-      label: t.pFourCorners,
-      subs: [
-        { x: WALL, y: WALL, z: 0.25 },
-        { x: WALL, y: Wr - WALL, z: 0.25 },
-        { x: Lr - WALL, y: WALL, z: 0.25 },
-        { x: Lr - WALL, y: Wr - WALL, z: 0.25 },
-      ],
-    },
-  ];
+  const presetLabel: Record<SubPresetId, string> = { frontCorner: t.pFrontCorner, frontMid: t.pFrontMid, frontBack: t.pFrontBack, fourMid: t.pFourMid, fourCorners: t.pFourCorners };
+  const presets = SUB_PRESET_IDS.map((id) => ({ label: presetLabel[id], subs: subPreset(id, m.room) }));
 
   const dirName = [t.dirLength, t.dirWidth, t.dirHeight];
   const whereText = { node: t.whereNode, antinode: t.whereAntinode, between: t.whereBetween };
@@ -150,7 +128,7 @@ export default function ModesCalculator({ lang }: { lang: Lang }) {
             </div>
           ))}
           {m.subs.length < MAX_SUBS && (
-            <button type="button" class="btn" onClick={() => updateRoom((d) => void d.subs.push({ x: WALL, y: d.room.width - WALL, z: 0.25 }))}>
+            <button type="button" class="btn" onClick={() => updateRoom((d) => void d.subs.push({ x: SUB_WALL_GAP, y: d.room.width - SUB_WALL_GAP, z: 0.25 }))}>
               + {t.addSub}
             </button>
           )}

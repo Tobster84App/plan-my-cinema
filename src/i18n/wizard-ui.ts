@@ -1,0 +1,158 @@
+/** Texte des Assistenten „Kino planen“. Einfache Sprache; Fachbegriffe aus den Rechnern werden mitbenutzt. */
+import type { Lang } from '../lib/format';
+
+const de = {
+  steps: ['Raum & Plätze', 'Bild & Beamer', 'Subwoofer', 'Lautsprecher', 'Lautsprecher-Daten', 'Übersicht'],
+  stepOf: (i: number, n: number) => `Schritt ${i} von ${n}`,
+  back: 'Zurück',
+  next: 'Weiter',
+  toSummary: 'Zur Übersicht',
+  restart: 'Von vorn beginnen',
+  details: 'Mehr Einstellungen',
+  inDetail: 'Genauer ansehen im Rechner',
+
+  // Schritt 1
+  s1Intro: 'Miss deinen Raum aus: wie lang, wie breit, wie hoch. Lang heißt hier: von der Wand mit der Leinwand bis zur Wand gegenüber.',
+  gSeats: 'Wo sollen die Plätze hin?',
+  seatDistance: 'Abstand vom Kopf (Reihe 1, Mitte) zur Leinwand',
+  seatDistanceHint: 'Das ist dein bester Platz. Alle Rechnungen gehen von hier aus.',
+  sightOk: 'Von allen Reihen sieht man gut über die Köpfe davor.',
+  sightBad: 'Aus einer hinteren Reihe sieht man nicht gut über die Köpfe davor. Abhilfe: höheres Podest oder mehr Abstand zwischen den Reihen.',
+  rowsTooLong: 'Die Reihen passen nicht in den Raum. Weniger Reihen, weniger Abstand oder näher an die Leinwand.',
+
+  // Schritt 2
+  s2Intro: 'Wie groß wird das Bild, und welcher Beamer soll es machen? Du kannst unsere Vorschläge übernehmen und danach anpassen.',
+  gScreen: 'Leinwand',
+  suggestWidth: (w: string) => `Vorschlag übernehmen: ${w} breit`,
+  suggestWidthHint: 'So breit, dass das Bild von deinem besten Platz aus 36° deines Blickfelds füllt. Den Wert 36° nennt THX für Kinos, dort allerdings vom hintersten Platz aus gemessen.',
+  suggestWidthLimited: 'Für 36° wäre die Leinwand größer, als der Raum hergibt. Der Vorschlag ist deshalb so groß wie möglich.',
+  gProjector: 'Beamer',
+  projPick: 'Such deinen Beamer in der Liste. Steht er nicht drin, wähle „selbst eintragen“ und übernimm die Werte aus dem Datenblatt.',
+  suggestDist: (d: string) => `Vorschlag übernehmen: ${d} von der Leinwand`,
+  suggestDistHint: (a: string, b: string) => `Der Beamer kann zwischen ${a} und ${b} stehen. Der Vorschlag liegt in der Mitte.`,
+  suggestDistNone: 'Mit diesem Beamer passt das Bild nicht in den Raum: Der Zoom reicht nicht. Wähle eine andere Bildgröße oder einen anderen Beamer.',
+  lensHeightHint: 'Hängt der Beamer an der Decke, ist das etwa die Raumhöhe minus 20 bis 30 cm.',
+
+  // Schritt 3
+  s3Intro: 'Subwoofer machen den tiefen Bass. Mehrere Subwoofer an guten Stellen sorgen dafür, dass der Bass auf allen Plätzen ähnlich klingt.',
+  howMany: 'Wie viele Subwoofer?',
+  count: (n: number) => (n === 1 ? '1 Subwoofer' : `${n} Subwoofer`),
+  array: 'Bass-Array (SBA/DBA)',
+  arrayHint: 'Ein Bass-Array ist eine ganze Wand voller Subwoofer. Es braucht viele Geräte, macht den Bass aber im ganzen Raum sehr gleichmäßig.',
+  where: 'Wo sollen sie stehen?',
+  compareHint: 'Die Zahlen helfen beim Vergleichen: kleiner ist besser. Der beste Vorschlag ist markiert.',
+  best: 'am besten',
+  arrayCount: (n: number) => `Zusammen ${n} Subwoofer`,
+
+  // Schritt 4
+  s4Intro: 'Wie viele Lautsprecher sollen es werden? Der Planer stellt sie automatisch an die richtigen Stellen und prüft die Winkel.',
+  speakerCount: (n: number) => `${n} Lautsprecher plus Subwoofer`,
+  spkResult: (ok: number, n: number) => `${ok} von ${n} Lautsprechern stehen richtig`,
+  spkHint: 'Grün passt, gelb ist knapp daneben, rot zu weit daneben. Einzelne Lautsprecher verschieben kannst du im Lautsprecher-Planer.',
+
+  // Schritt 5
+  s5Intro: 'Jetzt prüfen wir, ob Lautsprecher und Verstärker laut genug für echtes Kino-Gefühl sind. Die Werte stehen im Datenblatt deiner Lautsprecher und deines Verstärkers (AV-Receiver).',
+  sameForGroup: 'Gilt für alle Lautsprecher dieser Gruppe.',
+  reserveTitle: 'Luft nach oben bei den lautesten Filmstellen',
+
+  // Übersicht
+  s6Intro: 'Hier siehst du alles auf einen Blick. Gespeichert ist es nur in diesem Browser. Mit „Link kopieren“ kannst du deinen Plan weitergeben, mit „Drucken“ als PDF sichern.',
+  print: 'Drucken / PDF',
+  sumRoom: 'Raum & Plätze',
+  sumScreen: 'Bild & Beamer',
+  sumBass: 'Subwoofer',
+  sumSpeakers: 'Lautsprecher',
+  sumLevels: 'Pegel & Verstärker',
+  status: { ok: 'passt', warn: 'prüfen', bad: 'Problem' } as Record<string, string>,
+  roomLine: (l: string, w: string, h: string) => `${l} × ${w} × ${h}`,
+  seatsLine: (rows: number, per: number) => `${rows} ${rows === 1 ? 'Reihe' : 'Reihen'} mit je ${per} ${per === 1 ? 'Platz' : 'Plätzen'}`,
+  screenLine: (w: string, diag: string) => `Bild ${w} breit (${diag})`,
+  projLine: (name: string, d: string) => `${name}, ${d} von der Leinwand`,
+  projManual: 'Beamer selbst eingetragen',
+  angleLine: (a: string) => `Blickwinkel ${a}`,
+  bassLine: (n: number, how: string) => `${n} Subwoofer · ${how}`,
+  bassNote: 'Für den Bass gibt es keine Ampel: Wie gut er klingt, hängt stark von Möbeln und Wänden ab. Vergleichen kannst du im Rechner Raummoden.',
+  modesLine: (spread: string) => `Unterschied zwischen den Plätzen: ${spread} (kleiner ist besser)`,
+  bassHow: { free: 'einzeln aufgestellt', sba: 'als Array an der Leinwandwand (SBA)', dba: 'als Array vorn und hinten (DBA)' } as Record<string, string>,
+  levelsOk: 'Alles laut genug.',
+  levelsWorst: (id: string, d: string) => `Am knappsten: ${id} mit ${d} Luft nach oben`,
+  disclaimer: 'Die Übersicht ist eine Planungshilfe, keine Garantie. Wie wir rechnen und woher die Grenzwerte kommen, steht auf der Seite „Rechenwege & Quellen“.',
+  methods: 'Rechenwege & Quellen',
+};
+
+export type WizardDict = typeof de;
+
+const en: WizardDict = {
+  steps: ['Room & seats', 'Picture & projector', 'Subwoofers', 'Speakers', 'Speaker data', 'Summary'],
+  stepOf: (i, n) => `Step ${i} of ${n}`,
+  back: 'Back',
+  next: 'Next',
+  toSummary: 'See summary',
+  restart: 'Start over',
+  details: 'More settings',
+  inDetail: 'Look closer in the calculator',
+
+  s1Intro: 'Measure your room: how long, how wide, how high. Length means from the wall with the screen to the opposite wall.',
+  gSeats: 'Where will the seats go?',
+  seatDistance: 'Distance from your head (row 1, middle) to the screen',
+  seatDistanceHint: 'This is your best seat. Everything is worked out from here.',
+  sightOk: 'Every row can see well over the heads in front.',
+  sightBad: 'From a back row you can’t see well over the heads in front. Fix: a higher platform or more space between the rows.',
+  rowsTooLong: 'The rows don’t fit in the room. Use fewer rows, less space between them, or sit closer to the screen.',
+
+  s2Intro: 'How big will the picture be, and which projector will make it? Take our suggestions and adjust them afterwards.',
+  gScreen: 'Screen',
+  suggestWidth: (w) => `Use suggestion: ${w} wide`,
+  suggestWidthHint: 'Wide enough that the picture fills 36° of your view from your best seat. THX names 36° for cinemas, although measured from the back seat there.',
+  suggestWidthLimited: 'For 36° the screen would be bigger than the room allows, so the suggestion is as big as it can be.',
+  gProjector: 'Projector',
+  projPick: 'Find your projector in the list. If it’s not there, choose “enter manually” and copy the values from the spec sheet.',
+  suggestDist: (d) => `Use suggestion: ${d} from the screen`,
+  suggestDistHint: (a, b) => `The projector can sit anywhere from ${a} to ${b}. The suggestion is in the middle.`,
+  suggestDistNone: 'With this projector the picture won’t fit in the room: the zoom doesn’t reach. Pick another picture size or another projector.',
+  lensHeightHint: 'If the projector hangs from the ceiling, this is roughly the room height minus 20 to 30 cm.',
+
+  s3Intro: 'Subwoofers make the deep bass. Several subwoofers in good spots make the bass sound similar on every seat.',
+  howMany: 'How many subwoofers?',
+  count: (n) => (n === 1 ? '1 subwoofer' : `${n} subwoofers`),
+  array: 'Bass array (SBA/DBA)',
+  arrayHint: 'A bass array is a whole wall of subwoofers. It needs a lot of them, but the bass becomes very even across the room.',
+  where: 'Where should they go?',
+  compareHint: 'The numbers help you compare: lower is better. The best option is marked.',
+  best: 'best',
+  arrayCount: (n) => `${n} subwoofers in total`,
+
+  s4Intro: 'How many speakers do you want? The planner puts them in the right places for you and checks the angles.',
+  speakerCount: (n) => `${n} speakers plus subwoofer`,
+  spkResult: (ok, n) => `${ok} of ${n} speakers are in the right place`,
+  spkHint: 'Green fits, yellow is just off, red is too far off. You can move single speakers in the speaker planner.',
+
+  s5Intro: 'Now we check whether your speakers and amplifier can play loud enough for a real cinema feel. You’ll find the values in the spec sheets of your speakers and your amplifier (AV receiver).',
+  sameForGroup: 'Applies to every speaker in this group.',
+  reserveTitle: 'Headroom at the loudest moments of a film',
+
+  s6Intro: 'Everything at a glance. It’s only saved in this browser. Use “Copy link” to share your plan, or “Print” to keep it as a PDF.',
+  print: 'Print / PDF',
+  sumRoom: 'Room & seats',
+  sumScreen: 'Picture & projector',
+  sumBass: 'Subwoofers',
+  sumSpeakers: 'Speakers',
+  sumLevels: 'Level & amplifier',
+  status: { ok: 'fine', warn: 'check', bad: 'problem' },
+  roomLine: (l, w, h) => `${l} × ${w} × ${h}`,
+  seatsLine: (rows, per) => `${rows} ${rows === 1 ? 'row' : 'rows'} of ${per} ${per === 1 ? 'seat' : 'seats'}`,
+  screenLine: (w, diag) => `Picture ${w} wide (${diag})`,
+  projLine: (name, d) => `${name}, ${d} from the screen`,
+  projManual: 'Projector entered manually',
+  angleLine: (a) => `Viewing angle ${a}`,
+  bassLine: (n, how) => `${n} subwoofer${n === 1 ? '' : 's'} · ${how}`,
+  bassNote: 'Bass gets no traffic light: how good it sounds depends a lot on furniture and walls. You can compare options in the room modes calculator.',
+  modesLine: (spread) => `Difference between seats: ${spread} (lower is better)`,
+  bassHow: { free: 'placed individually', sba: 'as an array on the screen wall (SBA)', dba: 'as arrays front and back (DBA)' },
+  levelsOk: 'Everything is loud enough.',
+  levelsWorst: (id, d) => `Tightest: ${id} with ${d} of headroom`,
+  disclaimer: 'This summary is a planning aid, not a guarantee. How we calculate and where the limits come from is explained on the “Methods & sources” page.',
+  methods: 'Methods & sources',
+};
+
+export const WIZARD_UI: Record<Lang, WizardDict> = { de, en };

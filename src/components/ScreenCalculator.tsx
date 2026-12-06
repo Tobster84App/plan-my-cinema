@@ -1,9 +1,9 @@
 /** Rechner 1: Leinwand & Projektion (Preact-Insel). */
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import projectorData from '../../data/projectors.json';
 import { UI } from '../i18n/ui';
 import { fmtInches, fmtLength, fmtNum, fmtSmallLength, type Lang } from '../lib/format';
-import { applyProjector, validateProjectors } from '../lib/projectors';
+import { applyProjector } from '../lib/projectors';
+import { ASPECTS, MANUFACTURERS, PROJECTORS } from './screen-options';
 import { LIMITS } from '../lib/room';
 import { computeScreen } from '../lib/screen-calc';
 import { BRIGHTNESS_LIMITS_FL, diagonalFromWidth, widthFromDiagonal } from '../lib/screen';
@@ -12,17 +12,6 @@ import { initBrowserState, isSample, room, units, updateRoom } from '../state/ro
 import { NumberField } from './NumberField';
 import { SideView, TopView } from './RoomViews';
 import { RoomTools } from './RoomTools';
-
-const ASPECTS = [
-  { v: 16 / 9, de: '16:9 (1,78:1)', en: '16:9 (1.78:1)' },
-  { v: 2, de: '2,00:1 (Univisium)', en: '2.00:1 (Univisium)' },
-  { v: 2.35, de: '2,35:1 Cinemascope', en: '2.35:1 CinemaScope' },
-  { v: 2.39, de: '2,39:1', en: '2.39:1' },
-  { v: 2.4, de: '2,40:1', en: '2.40:1' },
-];
-
-const PROJECTORS = validateProjectors(projectorData).valid;
-const MANUFACTURERS = [...new Set(PROJECTORS.map((p) => p.manufacturer))].sort();
 
 type SizeMode = 'width' | 'diagIn' | 'diagCm';
 
