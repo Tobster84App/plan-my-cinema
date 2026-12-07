@@ -184,6 +184,17 @@ const jsonLd = [
       Darüber werden sie so dicht, dass der Raum sich gleichmäßiger verhält. Das Diagramm „Modendichte“ zeigt, ab wo das in deinem Raum der Fall ist.
     </p>
 
+
+    <h3>Räume mit Dachschräge oder Aussparung</h3>
+    <p>
+      Die Modenformel gilt nur für Quader. Hat dein Raum eine Dachschräge oder einen ausgesparten Bereich (L-Form, Nische, Schacht),
+      simuliert der Rechner stattdessen, wie sich die Schallwellen ausbreiten (FDTD: Finite Differenzen im Zeitbereich). Der Raum wird dazu in
+      Würfel von etwa 15 cm zerlegt; Wände, Decke und Boden werfen den Schall vollständig zurück. Alle Subwoofer spielen gleichzeitig
+      (beim DBA das hintere Array verpolt und verzögert), gemessen wird an jedem Platz. Die Dämpfung entspricht einer angenommenen
+      Nachhallzeit von 0,5 s – eine eigene Festlegung, kein Messwert. Am Quader stimmt die Simulation bis 100 Hz im Mittel auf weniger als
+      0,6 dB mit der exakten Lösung überein; das prüft ein automatischer Test bei jeder Änderung. Offene Durchgänge zu anderen Räumen sind
+      nicht enthalten. Die Rechnung läuft in deinem Browser, nichts wird verschickt.
+    </p>
     </details>
 
     <h2>Häufige Fragen</h2>

@@ -177,6 +177,16 @@ const jsonLd = [
       At low frequencies the modes stand alone and far apart – that is where the familiar boomy notes and holes come from. Higher up they crowd
       together and the room behaves more evenly. The “Mode density” chart shows where that happens in your room.
     </p>
+
+    <h3>Rooms with a sloped ceiling or a cut-out</h3>
+    <p>
+      The mode formula only holds for boxes. If your room has a sloped ceiling or a cut-out area (L-shape, alcove, shaft), the calculator
+      simulates how the sound waves travel instead (FDTD: finite differences in the time domain). The room is split into cubes of about
+      15 cm; walls, ceiling and floor reflect all of the sound. All subwoofers play at once (with a DBA the rear array is inverted and
+      delayed), and the response is taken at every seat. Damping matches an assumed reverberation time of 0.5 s – our own choice, not a
+      measurement. On a box the simulation agrees with the exact solution to within 0.6 dB on average up to 100 Hz; an automated test checks
+      this on every change. Open passages to other rooms aren’t included. Everything runs in your browser; nothing is sent anywhere.
+    </p>
     </details>
 
     <h2>FAQ</h2>

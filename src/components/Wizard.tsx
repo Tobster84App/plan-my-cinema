@@ -17,6 +17,10 @@ import type { Status } from '../lib/speakers';
 import { levelGroupOf } from '../lib/levels';
 import { channelRule } from '../lib/speakers';
 import { isBox } from '../lib/shape';
+import { seatSpreadFromSim } from '../lib/fdtd';
+import { SHAPE_UI } from '../i18n/shape-ui';
+import { SimResults } from './SimResults';
+import { useBassSim } from './useBassSim';
 import { SUB_PRESET_IDS, subPreset, suggestProjectorDistance, suggestScreenWidth, wizardSummary, type SubPresetId } from '../lib/wizard';
 import { initBrowserState, isSample, room, units, updateRoom } from '../state/room';
 import { ShapeFields } from './ShapeFields';
@@ -86,6 +90,9 @@ export default function Wizard({ lang }: { lang: Lang }) {
   const m = room.value;
   const u = units.value;
   const sum = useMemo(() => wizardSummary(m), [m]);
+  const box = isBox(m);
+  const sim = useBassSim(m, !box && (step === 2 || step === 5));
+  const simSpread = sim.result && sim.status === 'done' ? seatSpreadFromSim(sim.result) : null;
   const f = (v: number) => fmtLength(v, u, lang);
   const db = (v: number) => `${fmtNum(v, 1, lang)} dB`;
   const ts = sum.speakersResult.format === 'auro' ? { ...ts0, names: { ...ts0.names, ...ts0.auroNames } } : ts0;
@@ -350,14 +357,16 @@ export default function Wizard({ lang }: { lang: Lang }) {
     const isArray = m.bass.mode !== 'free';
     const count = isArray ? 0 : m.subs.length;
     const pick = (n: number) => {
-      const best = presets.filter((p) => p.subs.length === n).sort((a, b) => a.score - b.score)[0];
+      const list = presets.filter((p) => p.subs.length === n);
+      // ohne Quader keine Vergleichswerte: erste Aufstellung der Schnellauswahl
+      const best = box ? [...list].sort((a, b) => a.score - b.score)[0] : list[0];
       updateRoom((d) => {
         d.bass.mode = 'free';
         d.subs = best.subs.map((s) => ({ ...s }));
       });
     };
     const options = presets.filter((p) => p.subs.length === count);
-    const bestId = options.length ? options.reduce((a, b) => (b.score < a.score ? b : a)).id : null;
+    const bestId = box && options.length ? options.reduce((a, b) => (b.score < a.score ? b : a)).id : null;
     return (
       <div class="calc">
         <form class="panel" onSubmit={(e) => e.preventDefault()} autoComplete="off">
@@ -379,14 +388,16 @@ export default function Wizard({ lang }: { lang: Lang }) {
                 {options.map((p) => (
                   <Choice key={p.id} on={sameSubs(m.subs, p.subs)} onClick={() => updateRoom((d) => void (d.subs = p.subs.map((s) => ({ ...s }))))}>
                     {labels[p.id]}
-                    <span style={{ color: 'var(--muted)' }}>
-                      {multi && `\u00a0· ${tm.presetSpread(db(p.sp.mean))}`}{'\u00a0· '}{tm.presetLevel(db(p.sp.level))}
-                    </span>
+                    {box && (
+                      <span style={{ color: 'var(--muted)' }}>
+                        {multi && `\u00a0· ${tm.presetSpread(db(p.sp.mean))}`}{'\u00a0· '}{tm.presetLevel(db(p.sp.level))}
+                      </span>
+                    )}
                     {p.id === bestId && options.length > 1 && <span style={{ color: 'var(--ok)' }}>{'\u00a0· '}{tw.best}</span>}
                   </Choice>
                 ))}
               </div>
-              <p class="hint">{tw.compareHint} {multi ? tm.presetSpreadHint : tm.presetLevelHint}</p>
+              <p class="hint">{box ? `${tw.compareHint} ${multi ? tm.presetSpreadHint : tm.presetLevelHint}` : SHAPE_UI[lang].noPresetValues}</p>
             </fieldset>
           )}
           {isArray && (
@@ -408,13 +419,17 @@ export default function Wizard({ lang }: { lang: Lang }) {
           )}
         </form>
         <section class="results" aria-live="polite">
-          <div class="card">
-            <h2>{tw.sumBass}</h2>
-            <p class="wiz-big">{tw.count(sum.modes.subs.length)}</p>
-            {multi && <p class="hint">{tw.modesLine(db(sum.modes.spread.mean))}</p>}
-            <p class="hint">{tm.levelMean(db(sum.modes.spread.level))}</p>
-            <p class="hint">{tw.bassNote}</p>
-          </div>
+          {box ? (
+            <div class="card">
+              <h2>{tw.sumBass}</h2>
+              <p class="wiz-big">{tw.count(sum.modes.subs.length)}</p>
+              {multi && <p class="hint">{tw.modesLine(db(sum.modes.spread.mean))}</p>}
+              <p class="hint">{tm.levelMean(db(sum.modes.spread.level))}</p>
+              <p class="hint">{tw.bassNote}</p>
+            </div>
+          ) : (
+            <SimResults sim={sim} seats={sum.modes.seats} lang={lang} />
+          )}
           {DetailLink('modes')}
         </section>
       </div>
@@ -568,7 +583,8 @@ export default function Wizard({ lang }: { lang: Lang }) {
           </>)}
           {Block(tw.sumBass, null, "modes", <>
             <p>{tw.bassLine(sum.modes.subs.length, tw.bassHow[m.bass.mode])}</p>
-            {sum.modes.seats.length > 1 && <p>{tw.modesLine(db(sum.modes.spread.mean))}</p>}
+            {sum.modes.seats.length > 1 && box && <p>{tw.modesLine(db(sum.modes.spread.mean))}</p>}
+            {sum.modes.seats.length > 1 && !box && <p>{simSpread != null ? tw.modesLine(db(simSpread)) : SHAPE_UI[lang].simRunning('')}</p>}
             <p class="hint">{tw.bassNote}</p>
           </>)}
           {Block(tw.sumSpeakers, sum.status.speakers, "speakers", <>

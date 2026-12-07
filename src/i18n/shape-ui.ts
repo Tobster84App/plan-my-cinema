@@ -21,6 +21,18 @@ const de = {
   remove: 'entfernen',
   area: (a: string, v: string) => `Grundfläche ${a} · Luftvolumen ${v}`,
   notBox: 'Weil der Raum kein Quader ist, rechnet der Rechner Raummoden den Bass mit einer Wellen-Simulation statt mit der Formel für Quader.',
+  simTitle: 'Bass an den Plätzen (Simulation)',
+  simSub: 'So laut kommt der Bass bei jeder Tonhöhe an. Berge = es dröhnt, Täler = der Ton fehlt. 0 dB = Durchschnitt aller Plätze.',
+  simWhy: 'Dein Raum ist kein Quader. Deshalb rechnen wir hier nicht mit der Formel für Raummoden, sondern simulieren, wie sich die Schallwellen im Raum ausbreiten.',
+  simRunning: (p: string) => `Rechne … ${p}`,
+  simError: 'Die Simulation konnte in diesem Browser nicht starten.',
+  simFor: 'Hervorheben',
+  simPeaks: 'Deutliche Berge (Dröhnen) bei',
+  simDips: 'Deutliche Täler (Ton fehlt) bei',
+  simNone: 'keine',
+  simSpread: (d: string) => `Unterschied zwischen den Plätzen (15–120 Hz): Ø ${d} – kleiner ist besser`,
+  simNote: 'Vereinfacht: Wände, Decke und Boden werfen den Schall vollständig zurück, Schrägen werden in Stufen von etwa 15 cm angenähert. Die Dämpfung entspricht einer angenommenen Nachhallzeit von 0,5 s (eigene Festlegung). Möbel und nachgiebige Wände wie Rigips dämpfen den Bass zusätzlich. Geprüft haben wir die Simulation am rechteckigen Raum: Dort weicht sie bis 100 Hz im Mittel weniger als 0,6 dB von der exakten Lösung ab.',
+  noPresetValues: 'Die Vergleichswerte der Schnellauswahl gibt es nur für rechteckige Räume. Probiere die Aufstellungen aus und vergleiche rechts den Unterschied zwischen den Plätzen.',
 };
 export type ShapeDict = typeof de;
 
@@ -44,6 +56,18 @@ const en: ShapeDict = {
   remove: 'remove',
   area: (a, v) => `Floor area ${a} · air volume ${v}`,
   notBox: 'Because the room isn’t a box, the room modes calculator works out the bass with a wave simulation instead of the box formula.',
+  simTitle: 'Bass at the seats (simulation)',
+  simSub: 'How loud the bass arrives at each pitch. Peaks = it booms, dips = the note goes missing. 0 dB = average of all seats.',
+  simWhy: 'Your room isn’t a box, so instead of the room-mode formula we simulate how the sound waves travel through the room.',
+  simRunning: (p) => `Calculating … ${p}`,
+  simError: 'The simulation couldn’t start in this browser.',
+  simFor: 'Highlight',
+  simPeaks: 'Clear peaks (boom) at',
+  simDips: 'Clear dips (missing notes) at',
+  simNone: 'none',
+  simSpread: (d) => `Difference between seats (15–120 Hz): avg ${d} – lower is better`,
+  simNote: 'Simplified: walls, ceiling and floor reflect all the sound, and slopes are built from steps of about 15 cm. Damping matches an assumed reverberation time of 0.5 s (our own choice). Furniture and flexible walls such as plasterboard absorb extra bass. We checked the simulation on a rectangular room: up to 100 Hz it is on average less than 0.6 dB away from the exact solution.',
+  noPresetValues: 'Preset comparison values only exist for rectangular rooms. Try the layouts and compare the difference between seats in the results.',
 };
 
 export const SHAPE_UI: Record<Lang, ShapeDict> = { de, en };

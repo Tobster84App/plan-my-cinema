@@ -11,6 +11,10 @@ import { SUB_PRESET_IDS, SUB_WALL_GAP, subPreset, type SubPresetId } from '../li
 import { initBrowserState, isSample, room, units, updateRoom } from '../state/room';
 import { AxialProfile, DensityChart, KindLegend, ProfileLegend, SpectrumChart } from './ModeCharts';
 import { ShapeFields } from './ShapeFields';
+import { SimResults } from './SimResults';
+import { useBassSim } from './useBassSim';
+import { isBox } from '../lib/shape';
+import { SHAPE_UI } from '../i18n/shape-ui';
 import { NumberField } from './NumberField';
 import { RoomTools } from './RoomTools';
 import { SeatingFields } from './SeatingFields';
@@ -36,6 +40,9 @@ export default function ModesCalculator({ lang }: { lang: Lang }) {
     return !st ? '' : st.isMlp ? ts.mlpLabel : ts.seatLabel(st.row, st.index);
   };
   const multi = r0.seats.length > 1;
+  const box = isBox(m);
+  const sim = useBassSim(m, !box);
+  const ts2 = SHAPE_UI[lang];
   const db = (v: number) => `${fmtNum(v, 1, lang)} dB`;
   const f = (v: number) => fmtLength(v, u, lang);
   const hz = (v: number) => `${fmtNum(v, 1, lang)} Hz`;
@@ -99,7 +106,7 @@ export default function ModesCalculator({ lang }: { lang: Lang }) {
               {presets.map((p) => (
                 <button type="button" class="btn small" key={p.label} onClick={() => updateRoom((d) => void (d.subs = p.subs.map((s) => ({ ...s }))))}>
                   {p.label}
-                  {(() => {
+                  {box && (() => {
                     const sp = seatSpread(m.room, r.c, p.subs, r0.seats.map((x) => x.pos));
                     return (
                       <span style={{ color: 'var(--muted)' }}>
@@ -111,7 +118,7 @@ export default function ModesCalculator({ lang }: { lang: Lang }) {
               ))}
             </div>
           </div>
-          <p class="hint">{multi ? t.presetSpreadHint : t.presetLevelHint}</p>
+          <p class="hint">{!box ? ts2.noPresetValues : multi ? t.presetSpreadHint : t.presetLevelHint}</p>
           {m.subs.map((s, i) => (
             <div class="sub-card" key={i}>
               <div class="head">
@@ -164,8 +171,8 @@ export default function ModesCalculator({ lang }: { lang: Lang }) {
                   )}
                 </p>
                 {m.bass.mode === 'dba' && <p class="hint" style={{ margin: 0 }}>{t.arrayDelay(`${fmtNum((r.subs[r.subs.length - 1].delay ?? 0) * 1000, 2, lang)} ms`, f(m.room.length))}</p>}
-                {multi && <p class="hint" style={{ margin: 0 }}>{t.arraySpread(db(r.spread.mean))}</p>}
-                <p class="hint" style={{ margin: 0 }}>{t.levelMean(db(r.spread.level))}</p>
+                {box && multi && <p class="hint" style={{ margin: 0 }}>{t.arraySpread(db(r.spread.mean))}</p>}
+                {box && <p class="hint" style={{ margin: 0 }}>{t.levelMean(db(r.spread.level))}</p>}
               </div>
             </>
           )}
@@ -180,6 +187,11 @@ export default function ModesCalculator({ lang }: { lang: Lang }) {
         <span>{r.subs.length} Sub{r.subs.length > 1 ? 's' : ''}</span>
       </a>
 
+      {!box ? (
+        <section class="results" id="results" aria-live="polite" aria-atomic="false">
+          <SimResults sim={sim} seats={r0.seats} lang={lang} />
+        </section>
+      ) : (
       <section class="results" id="results" aria-live="polite" aria-atomic="false">
         <div class="hero">
           <span class="k">{t.kSummary}</span>
@@ -325,6 +337,7 @@ export default function ModesCalculator({ lang }: { lang: Lang }) {
           <p class="sub">{t.tableNote}</p>
         </figure>
       </section>
+      )}
     </div>
   );
 }

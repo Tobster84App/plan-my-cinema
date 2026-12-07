@@ -122,6 +122,27 @@ export const METHODS: MethodGroup[] = [
     title: { de: 'Raummoden', en: 'Room modes' },
     items: [
       {
+        title: { de: 'Räume, die kein Quader sind: Wellen-Simulation (FDTD)', en: 'Rooms that aren’t boxes: wave simulation (FDTD)' },
+        formula: {
+          de: '∂u/∂t = −(1/ρ)·∇p,  ∂p/∂t = −ρc²·∇·u  auf einem versetzten Gitter (Zellen ≈ 15 cm), Zeitschritt c·Δt = 0,99 / √(1/Δx² + 1/Δy² + 1/Δz²); Wände schallhart; Antwort × e^(−t/τ), τ = T60 / 6,908',
+          en: '∂u/∂t = −(1/ρ)·∇p,  ∂p/∂t = −ρc²·∇·u  on a staggered grid (cells ≈ 15 cm), time step c·Δt = 0.99 / √(1/Δx² + 1/Δy² + 1/Δz²); rigid walls; response × e^(−t/τ), τ = T60 / 6.908',
+        },
+        note: {
+          de: 'Nur bei Dachschräge oder Aussparung, sonst gilt die Modenformel. Schrägen werden als Treppe aus Zellen angenähert. T60 = 0,5 s ist eine Annahme, Rastergröße und Frequenzbereich 15–150 Hz sind eigene Festlegungen. Geprüft gegen die exakte Lösung des Quaders (Modensumme).',
+          en: 'Only with a sloped ceiling or a cut-out; otherwise the mode formula applies. Slopes are approximated as steps of cells. T60 = 0.5 s is an assumption; grid size and the 15–150 Hz range are our own choices. Checked against the exact solution for a box (mode sum).',
+        },
+        example: { de: 'Quader 6 × 4 × 2,5 m, 15-cm-Raster: Abweichung zur exakten Lösung 15–100 Hz im Mittel < 0,6 dB, erste Spitze bei 28,6 Hz (c / 2L)', en: 'Box 6 × 4 × 2.5 m, 15 cm grid: deviation from the exact solution 15–100 Hz on average < 0.6 dB, first peak at 28.6 Hz (c / 2L)' },
+        sources: [WIKI('Finite-difference time-domain method'), WIKI('Acoustic wave equation'), OWN],
+        test: 'fdtd.test.ts',
+      },
+      {
+        title: { de: 'Deckenhöhe unter der Dachschräge', en: 'Ceiling height under a slope' },
+        formula: { de: 'h = Kniestock + (Raumhöhe − Kniestock) × Abstand zur Wand ÷ Abstand bis volle Höhe; bei mehreren Schrägen die niedrigste', en: 'h = knee wall + (room height − knee wall) × distance from the wall ÷ distance to full height; with several slopes the lowest' },
+        example: { de: 'Kniestock 1,0 m, volle Höhe 2,5 m ab 2,0 m, Abstand 1,0 m → 1,0 + 1,5 × 1,0 ÷ 2,0 = 1,75 m', en: 'Knee wall 1.0 m, full height 2.5 m from 2.0 m, distance 1.0 m → 1.0 + 1.5 × 1.0 ÷ 2.0 = 1.75 m' },
+        sources: [GEOMETRY],
+        test: 'shape.test.ts',
+      },
+      {
         title: { de: 'Schallgeschwindigkeit', en: 'Speed of sound' },
         formula: { de: 'c = 331,3 × √(1 + T ÷ 273,15) m/s, T in °C (trockene Luft)', en: 'c = 331.3 × √(1 + T ÷ 273.15) m/s, T in °C (dry air)' },
         example: { de: '20 °C → 343,2 m/s', en: '20 °C → 343.2 m/s' },
