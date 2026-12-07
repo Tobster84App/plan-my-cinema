@@ -14034,6 +14034,193 @@
    "asOf": "2026-12-07"
   },
   {
+   "id": "jbl-4309",
+   "manufacturer": "JBL",
+   "model": "4309",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "2v83"
+   },
+   "impedance": 4.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/jbl-4309.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "jbl-4312g",
+   "manufacturer": "JBL",
+   "model": "4312G",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 90.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/jbl-4312g-studio-monitor.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "jbl-l100-classic-mkii",
+   "manufacturer": "JBL",
+   "model": "L100 Classic MkII",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 90.0,
+    "basis": "2v83"
+   },
+   "impedance": 4.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/jbl-l100-classic-mkii.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "jbl-l52-classic",
+   "manufacturer": "JBL",
+   "model": "L52 Classic",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 85.0,
+    "basis": "2v83"
+   },
+   "impedance": 4.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/jbl-l52-classic.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "jbl-l82-classic-mkii",
+   "manufacturer": "JBL",
+   "model": "L82 Classic MkII",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "2v83"
+   },
+   "impedance": 8.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/jbl-l82-classic-mkii.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "jbl-stage-240b",
+   "manufacturer": "JBL",
+   "model": "Stage 240B",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 85.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/jbl-stage-240b-100011673.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "jbl-stage-240h",
+   "manufacturer": "JBL",
+   "model": "Stage 240H",
+   "type": "height",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/jbl-stage-240h-100011675.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "jbl-stage-245c",
+   "manufacturer": "JBL",
+   "model": "Stage 245C",
+   "type": "center",
+   "sensitivity": {
+    "value": 91.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/jbl-stage-245c-100011676.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "jbl-stage-250b",
+   "manufacturer": "JBL",
+   "model": "Stage 250B",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/jbl-stage-250b-100011674.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "jbl-stage-260f",
+   "manufacturer": "JBL",
+   "model": "Stage 260F",
+   "type": "floor",
+   "sensitivity": {
+    "value": 90.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/jbl-stage-260f-100011677.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "jbl-stage-280f",
+   "manufacturer": "JBL",
+   "model": "Stage 280F",
+   "type": "floor",
+   "sensitivity": {
+    "value": 91.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/jbl-stage-280f-100011678.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
    "id": "jamo-6-5cs-t",
    "manufacturer": "Jamo",
    "model": "6.5CS-T",
@@ -25862,6 +26049,431 @@
    "active": false,
    "discontinued": false,
    "source": "https://teufel.de/ultima-40-107001870",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-aston",
+   "manufacturer": "Wharfedale",
+   "model": "Aston",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": null
+   },
+   "impedance": 4.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu); Bezug der Empfindlichkeit nicht angegeben",
+   "source": "https://www.hifi-regler.de/p/wharfedale-aston-limited-edition.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-aura-1",
+   "manufacturer": "Wharfedale",
+   "model": "Aura 1",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-aura-1.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-aura-2",
+   "manufacturer": "Wharfedale",
+   "model": "Aura 2",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-aura-2.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-aura-3",
+   "manufacturer": "Wharfedale",
+   "model": "Aura 3",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-aura-3.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-aura-4",
+   "manufacturer": "Wharfedale",
+   "model": "Aura 4",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "2v83"
+   },
+   "impedance": 4.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-aura-4.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-aura-c",
+   "manufacturer": "Wharfedale",
+   "model": "Aura C",
+   "type": "center",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "2v83"
+   },
+   "impedance": 4.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-aura-c.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-aura-cs",
+   "manufacturer": "Wharfedale",
+   "model": "Aura CS",
+   "type": "center",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-aura-cs.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-denton-1s",
+   "manufacturer": "Wharfedale",
+   "model": "Denton 1S",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "2v83"
+   },
+   "impedance": 8.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-denton-1s.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-denton-85",
+   "manufacturer": "Wharfedale",
+   "model": "Denton 85",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": null
+   },
+   "impedance": 4.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu); Händler nennt „2,0 V @ 1 m“ als Bezug, daher Bezug offen",
+   "source": "https://www.hifi-regler.de/p/wharfedale-denton-85.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-dovedale",
+   "manufacturer": "Wharfedale",
+   "model": "Dovedale",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-dovedale.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-evo-5-1",
+   "manufacturer": "Wharfedale",
+   "model": "EVO 5.1",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "2v83"
+   },
+   "impedance": 4.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-evo-5.1.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-evo-5-2",
+   "manufacturer": "Wharfedale",
+   "model": "EVO 5.2",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "2v83"
+   },
+   "impedance": 4.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-evo-5.2.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-evo-5-3",
+   "manufacturer": "Wharfedale",
+   "model": "EVO 5.3",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "2v83"
+   },
+   "impedance": 4.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-evo-5.3.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-evo-5-4",
+   "manufacturer": "Wharfedale",
+   "model": "EVO 5.4",
+   "type": "floor",
+   "sensitivity": {
+    "value": 90.0,
+    "basis": "2v83"
+   },
+   "impedance": 4.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-evo-5.4.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-evo-5-c",
+   "manufacturer": "Wharfedale",
+   "model": "EVO 5.C",
+   "type": "center",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "2v83"
+   },
+   "impedance": 4.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-evo-5-c.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-elysian-1",
+   "manufacturer": "Wharfedale",
+   "model": "Elysian 1",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "2v83"
+   },
+   "impedance": 4.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-elysian-1.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-elysian-1r",
+   "manufacturer": "Wharfedale",
+   "model": "Elysian 1R",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "2v83"
+   },
+   "impedance": 4.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-elysian-1r.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-elysian-2r",
+   "manufacturer": "Wharfedale",
+   "model": "Elysian 2R",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "2v83"
+   },
+   "impedance": 4.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-elysian-2r.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-elysian-3r",
+   "manufacturer": "Wharfedale",
+   "model": "Elysian 3R",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "2v83"
+   },
+   "impedance": 4.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-elysian-3r.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-elysian-4r",
+   "manufacturer": "Wharfedale",
+   "model": "Elysian 4R",
+   "type": "floor",
+   "sensitivity": {
+    "value": 92.0,
+    "basis": "2v83"
+   },
+   "impedance": 4.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-elysian-4r.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-elysian-cr",
+   "manufacturer": "Wharfedale",
+   "model": "Elysian CR",
+   "type": "center",
+   "sensitivity": {
+    "value": 91.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-elysian-cr.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-heritage-center",
+   "manufacturer": "Wharfedale",
+   "model": "Heritage Center",
+   "type": "center",
+   "sensitivity": {
+    "value": 90.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-heritage-center.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-linton-85",
+   "manufacturer": "Wharfedale",
+   "model": "Linton 85",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 90.0,
+    "basis": null
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu); Bezug der Empfindlichkeit nicht angegeben",
+   "source": "https://www.hifi-regler.de/p/wharfedale-linton-85.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-super-denton",
+   "manufacturer": "Wharfedale",
+   "model": "Super Denton",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-super-denton.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "wharfedale-super-linton",
+   "manufacturer": "Wharfedale",
+   "model": "Super Linton",
+   "type": "floor",
+   "sensitivity": {
+    "value": 90.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler HIFI-REGLER übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.hifi-regler.de/p/wharfedale-super-linton.html",
+   "sourceKind": "retailer",
    "asOf": "2026-12-07"
   }
  ]

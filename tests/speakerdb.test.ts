@@ -10,10 +10,21 @@ describe('data/speakers.json', () => {
     expect(errors).toEqual([]);
     expect(valid.length).toBeGreaterThanOrEqual(1000);
   });
-  it('nur Herstellerquellen (Produktseite bzw. Datenblatt-Server des Herstellers)', () => {
-    const hosts = new Set(valid.flatMap((e) => [e.source, e.sourceDoc].filter(Boolean).map((u) => new URL(u!).hostname)));
+  it('nur Herstellerquellen (Produktseite bzw. Datenblatt-Server des Herstellers); Händler nur gekennzeichnet', () => {
+    const hosts = new Set(valid.filter((e) => !e.sourceKind).flatMap((e) => [e.source, e.sourceDoc].filter(Boolean).map((u) => new URL(u!).hostname)));
     const allowed = /(^|\.)(canton\.de|kef\.com|bowerswilkins\.com|monitoraudio\.com|magnat\.de|teufel\.de|dali-speakers\.com|dynaudio\.com|elac\.com|heco-audio\.de|nubert\.de|klipsch\.com|jamo\.com|polkaudio\.com|focal\.com|focal-naim\.com|svsound\.com)$|^d2um2qdswy1tb0\.cloudfront\.net$/;
     expect([...hosts].filter((h) => !allowed.test(h))).toEqual([]);
+  });
+  it('Händlerquelle nur HIFI-REGLER, nur JBL und Wharfedale (Herstellerseiten blockieren), immer mit Hinweis', () => {
+    const r = valid.filter((e) => e.sourceKind === 'retailer');
+    expect(r.length).toBeGreaterThan(30);
+    expect(r.every((e) => e.source.startsWith('https://www.hifi-regler.de/') && ['JBL', 'Wharfedale'].includes(e.manufacturer) && e.notes?.includes('HIFI-REGLER'))).toBe(true);
+  });
+  it('Stichprobe JBL Stage 260F (hifi-regler.de): „Empfindlichkeit @ 1M, 2.83V: 90dB“, „Nominale Impedanz: 6 Ohm“', () => {
+    const e = valid.find((x) => x.id === 'jbl-stage-260f')!;
+    expect(e.sensitivity).toEqual({ value: 90, basis: '2v83' });
+    expect(e.impedance).toBe(6);
+    expect(toPick(e).r).toBe(true);
   });
   it('Stichprobe Dynaudio Emit 20 wie auf dynaudio.com: 86 dB (2,83 V/1 m), 6 Ω', () => {
     const e = valid.find((x) => x.id === 'dynaudio-emit-20')!;

@@ -25,6 +25,8 @@ export interface SpeakerEntry {
   successor?: string;
   notes?: string;
   source: string;
+  /** nur gesetzt, wenn die Werte von einem Händler statt vom Hersteller stammen */
+  sourceKind?: 'retailer';
   sourceDoc?: string;
   asOf: string;
 }
@@ -50,6 +52,7 @@ export function validateSpeakers(data: unknown): { valid: SpeakerEntry[]; errors
     if (p.impedance !== null && (!isNum(p.impedance) || p.impedance <= 0)) return errors.push(`${where}: impedance ungültig`);
     if (typeof p.active !== 'boolean' || typeof p.discontinued !== 'boolean') return errors.push(`${where}: active/discontinued fehlt`);
     if (!isUrl(p.source)) return errors.push(`${where}: source muss https-URL sein`);
+    if (p.sourceKind !== undefined && p.sourceKind !== 'retailer') return errors.push(`${where}: sourceKind ungültig`);
     if (p.sourceDoc !== undefined && !isUrl(p.sourceDoc)) return errors.push(`${where}: sourceDoc muss https-URL sein`);
     if (typeof p.asOf !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(p.asOf)) return errors.push(`${where}: asOf muss JJJJ-MM-TT sein`);
     ids.add(p.id);
@@ -75,6 +78,8 @@ export interface SpeakerPick {
   /** vom Hersteller als ausgelaufen gekennzeichnet */
   d?: true;
   src: string;
+  /** Quelle ist ein Händler, nicht der Hersteller */
+  r?: true;
   doc?: string;
   asOf: string;
   note?: string;
@@ -94,6 +99,7 @@ export function toPick(e: SpeakerEntry): SpeakerPick {
   const p: SpeakerPick = { id: e.id, m: e.manufacturer, n: e.model, t: e.type, s: e.sensitivity!.value, b: e.sensitivity!.basis, i: e.impedance, src: e.source, asOf: e.asOf };
   if (e.discontinued) p.d = true;
   if (e.sourceDoc) p.doc = e.sourceDoc;
+  if (e.sourceKind === 'retailer') p.r = true;
   if (e.notes) p.note = e.notes;
   return p;
 }
