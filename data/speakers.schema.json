@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plan-my-cinema.com/schema/speakers.json",
+  "title": "Plan My Cinema – Lautsprecherdaten",
+  "description": "Lautsprecherdaten ausschließlich von Produktseiten bzw. Datenblättern der Hersteller, je Modell mit Quelle und Abrufdatum. Keine Übernahme aus fremden Datenbanken.",
+  "type": "object",
+  "required": ["version", "speakers"],
+  "properties": {
+    "version": { "const": 1 },
+    "speakers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "manufacturer", "model", "type", "sensitivity", "impedance", "active", "discontinued", "source", "asOf"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "stabile ID: hersteller-modell" },
+          "manufacturer": { "type": "string" },
+          "model": { "type": "string" },
+          "type": { "enum": ["floor", "bookshelf", "center", "surround", "height", "satellite", "onwall", "inwall", "inceiling", "sub"] },
+          "sensitivity": {
+            "description": "Kennempfindlichkeit in dB SPL. basis: 2v83 = 2,83 V/1 m, 1w = 1 W/1 m, null = vom Hersteller nicht angegeben. null = keine Angabe (z. B. aktive Subwoofer).",
+            "oneOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "required": ["value", "basis"],
+                "additionalProperties": false,
+                "properties": { "value": { "type": "number", "minimum": 70, "maximum": 110 }, "basis": { "enum": ["2v83", "1w", null] } }
+              }
+            ]
+          },
+          "impedance": { "type": ["number", "null"], "exclusiveMinimum": 0, "description": "Nennimpedanz in Ω; bei Bereichen (4–8 Ω) der kleinere Wert" },
+          "impedanceText": { "type": "string", "description": "Impedanzangabe im Wortlaut des Herstellers" },
+          "ampRecommended": {
+            "type": "object",
+            "description": "Empfohlene Verstärkerleistung in W laut Hersteller",
+            "properties": { "min": { "type": ["number", "null"] }, "max": { "type": ["number", "null"] } }
+          },
+          "powerRms": { "type": "number", "description": "Belastbarkeit (Dauer) bzw. bei aktiven Subwoofern Verstärkerleistung in W" },
+          "freq": {
+            "type": "object",
+            "description": "Frequenzbereich in Hz laut Hersteller (Toleranz je Hersteller unterschiedlich)",
+            "required": ["min", "max"],
+            "properties": { "min": { "type": "number" }, "max": { "type": "number" } }
+          },
+          "maxSpl": { "type": "number", "description": "Maximaler Schalldruck in dB laut Hersteller" },
+          "active": { "type": "boolean", "description": "true = Verstärker eingebaut" },
+          "discontinued": { "type": "boolean", "description": "true nur, wenn der Hersteller das Modell als ausgelaufen kennzeichnet" },
+          "successor": { "type": "string" },
+          "notes": { "type": "string", "description": "Hinweise zu Messart, fehlendem Bezug usw." },
+          "source": { "type": "string", "pattern": "^https://", "description": "Produktseite des Herstellers" },
+          "sourceDoc": { "type": "string", "pattern": "^https://", "description": "Datenblatt (PDF), falls die Werte daraus stammen" },
+          "asOf": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "Abrufdatum" }
+        }
+      }
+    }
+  }
+}
