@@ -118,12 +118,13 @@ Hosting: ALL-INKL (Tarif PrivatPlus, Server in Deutschland, AVV vorhanden). Depl
 - 2026-11-19 Texte gegengelesen: Formel-/Quellenfehler korrigiert, eigene Einordnungen gekennzeichnet, Welti-Volltext gelesen
 
 **M3h – Lautsprecher-Datenbank** (fertig, 2026-12-07)
-- 1227 Modelle von 18 Herstellern (JBL, Wharfedale über Händler; Canton, Klipsch, Dynaudio, ELAC, Monitor Audio, DALI, B&W, Focal, KEF, Jamo, Polk, SVS, Magnat, Teufel, Nubert, HECO), aktuelle und vom Hersteller als ausgelaufen gekennzeichnete Modelle; ohne Soundbars, WLAN-/aktive Stereo-Lautsprecher, Außenlautsprecher
+- 1236 Modelle von 19 Herstellern (JBL, Wharfedale, Q Acoustics über Händler; Canton, Klipsch, Dynaudio, ELAC, Monitor Audio, DALI, B&W, Focal, KEF, Jamo, Polk, SVS, Magnat, Teufel, Nubert, HECO), aktuelle und vom Hersteller als ausgelaufen gekennzeichnete Modelle; ohne Soundbars, WLAN-/aktive Stereo-Lautsprecher, Außenlautsprecher
 - Daten per Programm von Produktseiten/Datenblättern der Hersteller gelesen (Entscheidung des Inhabers: veröffentlichen mit Quelle und Datum), Stichproben in `tests/speakerdb.test.ts`
 - Eigene Festlegungen: Impedanzbereich → kleinerer Wert; fehlender Bezug bei 8 Ω → 2,83 V (= 1 W); Messart (Halbraum, eingebaut) und fehlende Angaben als Hinweis je Modell
 - Raummodell v13: `levels.*.modelId`; Auswahl Hersteller → Modell im Pegel-Rechner und im Assistenten (nur passive Modelle mit Empfindlichkeit), übernimmt Empfindlichkeit, Bezug, Impedanz; Hinweis, wenn Angaben fehlen oder Werte von Hand geändert wurden. Keine Preise.
 - Händler-Ausnahme (Inhaber, 07.12.2026): JBL (11) und Wharfedale (25) von hifi-regler.de, gekennzeichnet (`sourceKind: retailer`, „Händlerseite“). Richer Sounds ausgelassen (robots.txt sperrt KI-Crawler), Preisvergleiche (geizhals) nicht genutzt; andere Seiten derselben Hersteller (support.jbl.com u. ä.) nicht genutzt, weil das die Sperre umginge
-- Fehlt: Q Acoustics (Herstellerseite Bot-Prüfung, bei hifi-regler.de nicht im Sortiment), Quadral (Seiten abgeschaltet), ältere Modelle der meisten Hersteller (Webarchiv freigegeben, Verbindung bricht aber ab)
+- Q Acoustics (9) von justhifi.de (vom Inhaber genannt, robots.txt erlaubt). Nicht genutzt: hifi-schluderbacher.de (robots.txt sperrt Claude), stassen-hifi.de (Empfindlichkeit als „max. Schalldruckpegel“ beschriftet, 3050c weicht ab: 91,5 statt 90 dB)
+- Fehlt: Quadral (Seiten abgeschaltet), ältere Modelle der meisten Hersteller (Webarchiv freigegeben, Verbindung bricht aber ab)
 
 **M4 – Veröffentlichung**
 - 2026-11-18 Lighthouse 13.6.0 (mobil, lokaler Build, 10 Seiten DE/EN): Barrierefreiheit, Best Practices, SEO je 100; Leistung 96–100 (Raummoden: Blockierzeit ~230 ms durch die Modenrechnung, unkritisch). Tastatur: Sprunglink, sichtbarer Fokus. Sitemap 12 Seiten mit hreflang, canonical gesetzt.
@@ -152,6 +153,6 @@ Hosting: ALL-INKL (Tarif PrivatPlus, Server in Deutschland, AVV vorhanden). Depl
 - Normangaben: 14 fL = SMPTE ST 431-1 (48 cd/m²); 30° = SMPTE EG 18-1994 (2003 zurückgezogen); THX 36° vom entferntesten Sitz, THX-TV-Regel 0,835 ≈ 40°
 
 ## Offen
-- Lautsprecherdaten: Quadral und ältere Modelle über das Webarchiv (freigegeben, Verbindung bricht ab: ws_closed_mid_exchange); Q Acoustics ohne Quelle
+- Lautsprecherdaten: Quadral und ältere Modelle über das Webarchiv (freigegeben, Verbindung bricht ab: ws_closed_mid_exchange)
 - Projektordaten: Hisense (502); Definition des Lens Shift bei XGIMI ungeprüft, LG im Handbuch nicht angegeben (JVC, Epson: ganze Bildhöhe; Sony, BenQ, Valerion: halbe Bildhöhe → halbiert) (manuals.jvckenwood.com gesperrt, files.support.epson.com 403, Handbuch-Links bei Epson/BenQ nicht gefunden)
 - Analytics: vorerst keine

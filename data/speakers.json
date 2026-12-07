@@ -24782,6 +24782,156 @@
    "asOf": "2026-12-07"
   },
   {
+   "id": "q-acoustics-3010c",
+   "manufacturer": "Q Acoustics",
+   "model": "3010c",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 85.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler justhifi.de übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.justhifi.de/q-acoustics-3010c-kompaktlautsprecher-10126",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "q-acoustics-3020c",
+   "manufacturer": "Q Acoustics",
+   "model": "3020c",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler justhifi.de übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.justhifi.de/q-acoustics-3020c-kompaktlautsprecher-10127",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "q-acoustics-3030c",
+   "manufacturer": "Q Acoustics",
+   "model": "3030c",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 86.5,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler justhifi.de übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.justhifi.de/q-acoustics-3030c-kompaktlautsprecher-10128",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "q-acoustics-3040c",
+   "manufacturer": "Q Acoustics",
+   "model": "3040c",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler justhifi.de übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.justhifi.de/q-acoustics-3040c-standlautsprecher-11399",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "q-acoustics-3050c",
+   "manufacturer": "Q Acoustics",
+   "model": "3050c",
+   "type": "floor",
+   "sensitivity": {
+    "value": 90.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler justhifi.de übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.justhifi.de/q-acoustics-3050c-standlautsprecher-10129",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "q-acoustics-3090c",
+   "manufacturer": "Q Acoustics",
+   "model": "3090c",
+   "type": "center",
+   "sensitivity": {
+    "value": 92.0,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler justhifi.de übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.justhifi.de/q-acoustics-3090c-center-speaker-10130",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "q-acoustics-5040",
+   "manufacturer": "Q Acoustics",
+   "model": "5040",
+   "type": "floor",
+   "sensitivity": {
+    "value": 91.5,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler justhifi.de übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.justhifi.de/q-acoustics-5040-standlautsprecher-8727",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "q-acoustics-5050",
+   "manufacturer": "Q Acoustics",
+   "model": "5050",
+   "type": "floor",
+   "sensitivity": {
+    "value": 91.5,
+    "basis": "2v83"
+   },
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler justhifi.de übernommen (die Herstellerseite lässt keine automatischen Abrufe zu)",
+   "source": "https://www.justhifi.de/q-acoustics-5050-standlautsprecher-9675",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "q-acoustics-concept-500",
+   "manufacturer": "Q Acoustics",
+   "model": "Concept 500",
+   "type": "floor",
+   "sensitivity": null,
+   "impedance": 6.0,
+   "active": false,
+   "discontinued": false,
+   "notes": "Werte vom Händler justhifi.de übernommen (die Herstellerseite lässt keine automatischen Abrufe zu); Händler nennt keine Empfindlichkeit",
+   "source": "https://www.justhifi.de/q-acoustics-concept-500-a11941.html",
+   "sourceKind": "retailer",
+   "asOf": "2026-12-07"
+  },
+  {
    "id": "svs-3000-in-wall",
    "manufacturer": "SVS",
    "model": "3000 In-Wall",

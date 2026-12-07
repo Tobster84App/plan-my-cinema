@@ -15,10 +15,18 @@ describe('data/speakers.json', () => {
     const allowed = /(^|\.)(canton\.de|kef\.com|bowerswilkins\.com|monitoraudio\.com|magnat\.de|teufel\.de|dali-speakers\.com|dynaudio\.com|elac\.com|heco-audio\.de|nubert\.de|klipsch\.com|jamo\.com|polkaudio\.com|focal\.com|focal-naim\.com|svsound\.com)$|^d2um2qdswy1tb0\.cloudfront\.net$/;
     expect([...hosts].filter((h) => !allowed.test(h))).toEqual([]);
   });
-  it('Händlerquelle nur HIFI-REGLER, nur JBL und Wharfedale (Herstellerseiten blockieren), immer mit Hinweis', () => {
+  it('Händlerquellen nur für blockierende Hersteller: HIFI-REGLER (JBL, Wharfedale), justhifi (Q Acoustics), immer mit Hinweis', () => {
     const r = valid.filter((e) => e.sourceKind === 'retailer');
-    expect(r.length).toBeGreaterThan(30);
-    expect(r.every((e) => e.source.startsWith('https://www.hifi-regler.de/') && ['JBL', 'Wharfedale'].includes(e.manufacturer) && e.notes?.includes('HIFI-REGLER'))).toBe(true);
+    expect(r.length).toBeGreaterThan(40);
+    const ok = (e: (typeof r)[number]) =>
+      (e.source.startsWith('https://www.hifi-regler.de/') && ['JBL', 'Wharfedale'].includes(e.manufacturer) && e.notes?.includes('HIFI-REGLER')) ||
+      (e.source.startsWith('https://www.justhifi.de/') && e.manufacturer === 'Q Acoustics' && e.notes?.includes('justhifi'));
+    expect(r.filter((e) => !ok(e)).map((e) => e.id)).toEqual([]);
+  });
+  it('Stichprobe Q Acoustics 3050c (justhifi.de): „Empfindlichkeit (1 m, 2,83 Vrms @ 1 kHz): 90,0 dB“, 6 Ω', () => {
+    const e = valid.find((x) => x.id === 'q-acoustics-3050c')!;
+    expect(e.sensitivity).toEqual({ value: 90, basis: '2v83' });
+    expect(e.impedance).toBe(6);
   });
   it('Stichprobe JBL Stage 260F (hifi-regler.de): „Empfindlichkeit @ 1M, 2.83V: 90dB“, „Nominale Impedanz: 6 Ohm“', () => {
     const e = valid.find((x) => x.id === 'jbl-stage-260f')!;
