@@ -10,6 +10,7 @@ import { BASS_MODES, LIMITS, MAX_SUBS, type BassMode } from '../lib/room';
 import { SUB_PRESET_IDS, SUB_WALL_GAP, subPreset, type SubPresetId } from '../lib/wizard';
 import { initBrowserState, isSample, room, units, updateRoom } from '../state/room';
 import { AxialProfile, DensityChart, KindLegend, ProfileLegend, SpectrumChart } from './ModeCharts';
+import { ShapeFields } from './ShapeFields';
 import { NumberField } from './NumberField';
 import { RoomTools } from './RoomTools';
 import { SeatingFields } from './SeatingFields';
@@ -62,6 +63,7 @@ export default function ModesCalculator({ lang }: { lang: Lang }) {
           </div>
           <NumberField id="temp" label={t.temperature} value={m.acoustics.temperatureC} unit="°C" digits={0} onChange={(v) => updateRoom((d) => void (d.acoustics.temperatureC = v!))} lang={lang} min={LIMITS.temperature[0]} max={LIMITS.temperature[1]} hint={t.temperatureHint} />
         </fieldset>
+        <ShapeFields lang={lang} />
 
         <fieldset>
           <legend>{t.gSeat}</legend>

@@ -16,8 +16,10 @@ import { LAYOUT_CHANNELS } from '../lib/speakers';
 import type { Status } from '../lib/speakers';
 import { levelGroupOf } from '../lib/levels';
 import { channelRule } from '../lib/speakers';
+import { isBox } from '../lib/shape';
 import { SUB_PRESET_IDS, subPreset, suggestProjectorDistance, suggestScreenWidth, wizardSummary, type SubPresetId } from '../lib/wizard';
 import { initBrowserState, isSample, room, units, updateRoom } from '../state/room';
+import { ShapeFields } from './ShapeFields';
 import { NumberField } from './NumberField';
 import { SideView, TopView } from './RoomViews';
 import { RoomTools } from './RoomTools';
@@ -160,6 +162,7 @@ export default function Wizard({ lang }: { lang: Lang }) {
               <NumberField id="room-h" label={tg.roomHeight} value={m.room.height} onChange={(v) => updateRoom((d) => void (d.room.height = v!))} lang={lang} units={u} kind="m" min={L.roomHeight[0]} max={L.roomHeight[1]} />
             </div>
           </fieldset>
+          <ShapeFields lang={lang} />
           <fieldset>
             <legend>{tw.gSeats}</legend>
             <NumberField id="seat" label={tw.seatDistance} value={m.seat.distance} onChange={(v) => updateRoom((d) => void (d.seat.distance = v!))} lang={lang} units={u} kind="m" min={L.seatDistance[0]} max={L.seatDistance[1]} hint={tw.seatDistanceHint} />
@@ -179,6 +182,12 @@ export default function Wizard({ lang }: { lang: Lang }) {
             <figcaption>{tg.topView}</figcaption>
             <TopView m={m} r={sum.screen} lang={lang} units={u} t={tg} />
           </figure>
+          {!isBox(m) && (
+            <figure class="plan">
+              <figcaption>{tg.sideView}</figcaption>
+              <SideView m={m} r={sum.screen} lang={lang} units={u} t={tg} />
+            </figure>
+          )}
           {DetailLink('speakers')}
         </section>
       </div>

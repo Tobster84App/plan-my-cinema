@@ -4,6 +4,7 @@ import type { ScreenResult } from '../lib/screen-calc';
 import { fmtLength, type Lang } from '../lib/format';
 import type { UnitSystem } from '../lib/units';
 import type { UIDict } from '../i18n/ui';
+import { SideShape, TopShape } from './ShapeSvg';
 
 const VW = 600; // viewBox-Breite; Textgröße 13 bleibt auf Smartphones lesbar
 const PAD = { l: 18, r: 22, t: 34, b: 34 };
@@ -68,6 +69,7 @@ export function TopView({ m, r, lang, units, t }: Props) {
     <svg viewBox={`0 0 ${VW} ${VH}`} width="100%" role="img" aria-label={t.svgTopAlt(f(r.geo.width), f(m.projector.distance), f(m.seat.distance))}>
       {grid(E, x, PAD.t, PAD.t + W * s, units)}
       <rect x={x(0)} y={PAD.t} width={L * s} height={W * s} fill="none" stroke={C.wall} stroke-width="2" />
+      <TopShape m={m} sx={x} sy={(v) => y(v - W / 2)} />
       {/* Zoombereich */}
       {r.throwDist.max > 0 && (
         <>
@@ -129,6 +131,7 @@ export function SideView({ m, r, lang, units, t }: Props) {
     <svg viewBox={`0 0 ${VW} ${VH}`} width="100%" role="img" aria-label={t.svgSideAlt(f(lensZ), f(m.seat.distance))}>
       {grid(E, x, PAD.t, PAD.t + H * s, units)}
       <rect x={x(0)} y={z(H)} width={L * s} height={H * s} fill="none" stroke={C.wall} stroke-width="2" />
+      <SideShape m={m} sx={x} sz={z} yAt={m.room.width / 2 + m.seat.offsetY} />
       {/* projiziertes Panelbild (bei Zoom größer als die Leinwand) */}
       {bars && <line x1={x(sx) - 6} y1={z(imgTop)} x2={x(sx) - 6} y2={z(imgBot)} stroke={C.beam} stroke-width="2" stroke-dasharray="3 3" />}
       {/* Lichtkegel */}

@@ -9,6 +9,7 @@ import { computeSpeakers, seatTiming } from '../lib/speakers-calc';
 import { computeAiming } from '../lib/aiming';
 import { LEVEL_GROUPS } from '../lib/room';
 import { initBrowserState, isSample, room, units, updateRoom } from '../state/room';
+import { ShapeFields } from './ShapeFields';
 import { NumberField } from './NumberField';
 import { RoomTools } from './RoomTools';
 import { SeatingFields } from './SeatingFields';
@@ -108,6 +109,7 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
           </div>
           <NumberField id="gap" label={tg.wallGap} value={m.screen.wallGap} onChange={(v) => updateRoom((d) => void (d.screen.wallGap = v!))} lang={lang} units={u} kind="cm" min={LIMITS.wallGap[0]} max={LIMITS.wallGap[1]} />
         </fieldset>
+        <ShapeFields lang={lang} />
 
         <fieldset>
           <legend>{t.gSeat}</legend>

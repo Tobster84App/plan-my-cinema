@@ -9,6 +9,7 @@ import { computeScreen } from '../lib/screen-calc';
 import { BRIGHTNESS_LIMITS_FL, diagonalFromWidth, widthFromDiagonal } from '../lib/screen';
 import { INCH_M } from '../lib/units';
 import { initBrowserState, isSample, room, units, updateRoom } from '../state/room';
+import { ShapeFields } from './ShapeFields';
 import { NumberField } from './NumberField';
 import { SideView, TopView } from './RoomViews';
 import { RoomTools } from './RoomTools';
@@ -77,6 +78,7 @@ export default function ScreenCalculator({ lang }: { lang: Lang }) {
             <NumberField id="room-h" label={t.roomHeight} value={m.room.height} onChange={(v) => updateRoom((d) => void (d.room.height = v!))} lang={lang} units={u} kind="m" min={L.roomHeight[0]} max={L.roomHeight[1]} />
           </div>
         </fieldset>
+        <ShapeFields lang={lang} />
 
         <fieldset>
           <legend>{t.gScreen}</legend>

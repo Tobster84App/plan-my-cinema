@@ -7,6 +7,7 @@ import { surfaceAxes, surfacePlane, type Surface } from '../lib/seating';
 import type { AimingResult } from '../lib/aiming';
 import type { UnitSystem } from '../lib/units';
 import type { SpeakersDict } from '../i18n/speakers-ui';
+import { SideShape, TopShape } from './ShapeSvg';
 import { useWidth } from './useWidth';
 
 export const STATUS_COLOR: Record<Status, string> = { ok: 'var(--ok)', warn: 'var(--warn)', bad: 'var(--bad)' };
@@ -112,6 +113,7 @@ export function SpeakerTopView({ m, r, selected, refl, cone, lang, units, t }: P
           ))}
         </g>
         <rect x={x(0)} y={y(Wr)} width={L * s} height={Wr * s} fill="none" stroke="var(--line-strong)" stroke-width="2" />
+        <TopShape m={m} sx={x} sy={y} />
         <line x1={x(scrX)} x2={x(scrX)} y1={y(Wr / 2 - sw / 2)} y2={y(Wr / 2 + sw / 2)} stroke="var(--fg)" stroke-width="4" stroke-linecap="round" />
         {/* Erstreflexionen der gewählten Fläche: Bereich über alle Plätze (Draufsicht = x/y) und Punkt für den MLP */}
         {refl &&
@@ -195,6 +197,7 @@ export function SpeakerSideView({ m, r, selected, refl, lang, units, t }: Props)
     <div ref={ref}>
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={t.svgSide}>
         <rect x={x(0)} y={z(Hr)} width={L * s} height={Hr * s} fill="none" stroke="var(--line-strong)" stroke-width="2" />
+        <SideShape m={m} sx={x} sz={z} yAt={r.mlp.y} />
         <line x1={x(0)} x2={x(L)} y1={z(ear)} y2={z(ear)} stroke="var(--line)" stroke-dasharray="4 4" />
         <line x1={x(m.screen.wallGap)} x2={x(m.screen.wallGap)} y1={z(m.screen.bottomEdge)} y2={z(Math.min(Hr, m.screen.bottomEdge + m.screen.width / m.screen.aspect))} stroke="var(--fg)" stroke-width="4" stroke-linecap="round" />
         {/* je Seite nur einmal zeichnen (links), Seitenansicht projiziert L und R aufeinander */}
