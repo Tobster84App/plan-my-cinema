@@ -85,7 +85,7 @@ export function SpeakerPicker({ id, lang, kind, spec, set }: Props) {
           {chosen && (
             <div class="hint">
               <p style={{ margin: '0 0 4px' }}>
-                <a href={chosen.src} target="_blank" rel="noopener noreferrer nofollow">{chosen.r ? t.pickSourceRetailer : t.pickSource}</a>
+                <a href={chosen.src} target="_blank" rel="noopener noreferrer nofollow">{chosen.r ? t.pickSourceRetailer : chosen.a ? t.pickSourceArchive : t.pickSource}</a>
                 {chosen.doc && <> · <a href={chosen.doc} target="_blank" rel="noopener noreferrer nofollow">{t.pickSheet}</a></>}
                 {' · '}{t.pickAsOf(date(chosen.asOf))}
               </p>

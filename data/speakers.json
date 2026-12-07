@@ -24932,6 +24932,2929 @@
    "asOf": "2026-12-07"
   },
   {
+   "id": "quadral-amun-x",
+   "manufacturer": "Quadral",
+   "model": "Amun X",
+   "type": "floor",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4..8",
+   "powerRms": 120.0,
+   "freq": {
+    "min": 30.0,
+    "max": 50000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4..8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 13.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160313221441/https://www.quadral.com/lautsprecher/produktarchiv/amun-x/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-02",
+   "manufacturer": "Quadral",
+   "model": "Argentum 02",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 60.0,
+   "freq": {
+    "min": 40.0,
+    "max": 45000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 07.11.2004; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20041107114110/https://quadral.com/de/argentum/02/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-02-1",
+   "manufacturer": "Quadral",
+   "model": "Argentum 02.1",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 60.0,
+   "freq": {
+    "min": 40.0,
+    "max": 45000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121508/https://www.quadral.com/lautsprecher/produktarchiv/argentum-021/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-03",
+   "manufacturer": "Quadral",
+   "model": "Argentum 03",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 80.0,
+   "freq": {
+    "min": 35.0,
+    "max": 45000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 07.11.2004; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20041107114246/https://quadral.com/de/argentum/03/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-03-1",
+   "manufacturer": "Quadral",
+   "model": "Argentum 03.1",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 80.0,
+   "freq": {
+    "min": 35.0,
+    "max": 45000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121521/https://www.quadral.com/lautsprecher/produktarchiv/argentum-031/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-07",
+   "manufacturer": "Quadral",
+   "model": "Argentum 07",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 30.0,
+    "max": 45000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 07.11.2004; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20041107114158/https://quadral.com/de/argentum/07/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-07-1",
+   "manufacturer": "Quadral",
+   "model": "Argentum 07.1",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 30.0,
+    "max": 45000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323113530/https://www.quadral.com/lautsprecher/produktarchiv/argentum-071/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-09",
+   "manufacturer": "Quadral",
+   "model": "Argentum 09",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 140.0,
+   "freq": {
+    "min": 28.0,
+    "max": 45000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 07.11.2004; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20041107114258/https://quadral.com/de/argentum/09/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-09-1",
+   "manufacturer": "Quadral",
+   "model": "Argentum 09.1",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 140.0,
+   "freq": {
+    "min": 28.0,
+    "max": 45000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115106/https://www.quadral.com/lautsprecher/produktarchiv/argentum-091/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-11",
+   "manufacturer": "Quadral",
+   "model": "Argentum 11",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 50.0,
+   "freq": {
+    "min": 42.0,
+    "max": 22000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 07.11.2004; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20041107114355/https://quadral.com/de/argentum/11/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-21",
+   "manufacturer": "Quadral",
+   "model": "Argentum 21",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 60.0,
+   "freq": {
+    "min": 36.0,
+    "max": 22000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 07.11.2004; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20041107114358/https://quadral.com/de/argentum/21/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-31",
+   "manufacturer": "Quadral",
+   "model": "Argentum 31",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 80.0,
+   "freq": {
+    "min": 32.0,
+    "max": 22000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 07.11.2004; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20041107114122/https://quadral.com/de/argentum/31/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-370",
+   "manufacturer": "Quadral",
+   "model": "Argentum 370",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4..8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 30.0,
+    "max": 45000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4..8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115117/https://www.quadral.com/lautsprecher/produktarchiv/argentum-370/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-410-base",
+   "manufacturer": "Quadral",
+   "model": "Argentum 410 Base",
+   "type": "center",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": null,
+   "powerRms": 110.0,
+   "freq": {
+    "min": 50.0,
+    "max": 35000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Impedanz auf der Seite nicht angegeben; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121548/https://www.quadral.com/lautsprecher/produktarchiv/argentum-410-base/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-420",
+   "manufacturer": "Quadral",
+   "model": "Argentum 420",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": null,
+   "powerRms": 60.0,
+   "freq": {
+    "min": 45.0,
+    "max": 35000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Impedanz auf der Seite nicht angegeben; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323113553/https://www.quadral.com/lautsprecher/produktarchiv/argentum-420/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-430",
+   "manufacturer": "Quadral",
+   "model": "Argentum 430",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": null,
+   "powerRms": 80.0,
+   "freq": {
+    "min": 40.0,
+    "max": 35000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Impedanz auf der Seite nicht angegeben; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323120306/https://www.quadral.com/lautsprecher/produktarchiv/argentum-430/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-450",
+   "manufacturer": "Quadral",
+   "model": "Argentum 450",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4-8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 32.0,
+    "max": 35000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4-8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323113600/https://www.quadral.com/lautsprecher/produktarchiv/argentum-450/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-470",
+   "manufacturer": "Quadral",
+   "model": "Argentum 470",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": null,
+   "powerRms": 110.0,
+   "freq": {
+    "min": 30.0,
+    "max": 35000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Impedanz auf der Seite nicht angegeben; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115134/https://www.quadral.com/lautsprecher/produktarchiv/argentum-470/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-490",
+   "manufacturer": "Quadral",
+   "model": "Argentum 490",
+   "type": "floor",
+   "sensitivity": {
+    "value": 90.0,
+    "basis": "1w"
+   },
+   "impedance": null,
+   "powerRms": 140.0,
+   "freq": {
+    "min": 28.0,
+    "max": 35000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Impedanz auf der Seite nicht angegeben; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115143/https://www.quadral.com/lautsprecher/produktarchiv/argentum-490/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-51",
+   "manufacturer": "Quadral",
+   "model": "Argentum 51",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 80.0,
+   "freq": {
+    "min": 30.0,
+    "max": 22000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 07.11.2004; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20041107114034/https://quadral.com/de/argentum/51/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-510-base",
+   "manufacturer": "Quadral",
+   "model": "Argentum 510 Base",
+   "type": "center",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": null,
+   "powerRms": 110.0,
+   "freq": {
+    "min": 50.0,
+    "max": 35000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Impedanz auf der Seite nicht angegeben; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323114938/https://www.quadral.com/lautsprecher/argentum-510-base/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-520",
+   "manufacturer": "Quadral",
+   "model": "Argentum 520",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": null,
+   "powerRms": 60.0,
+   "freq": {
+    "min": 45.0,
+    "max": 35000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Impedanz auf der Seite nicht angegeben; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115945/https://www.quadral.com/lautsprecher/argentum-520/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-530",
+   "manufacturer": "Quadral",
+   "model": "Argentum 530",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": null,
+   "freq": {
+    "min": 40.0,
+    "max": 35000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Impedanz auf der Seite nicht angegeben; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323112446/https://www.quadral.com/lautsprecher/argentum-530/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-550",
+   "manufacturer": "Quadral",
+   "model": "Argentum 550",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4-8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 32.0,
+    "max": 35000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4-8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115954/https://www.quadral.com/lautsprecher/argentum-550/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-570",
+   "manufacturer": "Quadral",
+   "model": "Argentum 570",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": null,
+   "powerRms": 110.0,
+   "freq": {
+    "min": 30.0,
+    "max": 35000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Impedanz auf der Seite nicht angegeben; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323112454/https://www.quadral.com/lautsprecher/argentum-570/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-590",
+   "manufacturer": "Quadral",
+   "model": "Argentum 590",
+   "type": "floor",
+   "sensitivity": {
+    "value": 90.0,
+    "basis": "1w"
+   },
+   "impedance": null,
+   "powerRms": 140.0,
+   "freq": {
+    "min": 28.0,
+    "max": 35000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Impedanz auf der Seite nicht angegeben; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115957/https://www.quadral.com/lautsprecher/argentum-590/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-75",
+   "manufacturer": "Quadral",
+   "model": "Argentum 75",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 120.0,
+   "freq": {
+    "min": 28.0,
+    "max": 22000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 07.11.2004; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20041107114310/https://quadral.com/de/argentum/75/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-85",
+   "manufacturer": "Quadral",
+   "model": "Argentum 85",
+   "type": "floor",
+   "sensitivity": {
+    "value": 90.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 150.0,
+   "freq": {
+    "min": 28.0,
+    "max": 22000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 07.11.2004; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20041107114206/https://quadral.com/de/argentum/85/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-argentum-base",
+   "manufacturer": "Quadral",
+   "model": "Argentum Base",
+   "type": "center",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 110.0,
+   "freq": {
+    "min": 50.0,
+    "max": 45000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121558/https://www.quadral.com/lautsprecher/produktarchiv/argentum-base/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-10-base",
+   "manufacturer": "Quadral",
+   "model": "Ascent 10 Base",
+   "type": "center",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 110.0,
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115156/https://www.quadral.com/lautsprecher/produktarchiv/ascent-10-base/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-10-le-base",
+   "manufacturer": "Quadral",
+   "model": "Ascent 10 LE Base",
+   "type": "center",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 110.0,
+   "freq": {
+    "min": 49.0,
+    "max": 46000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323114945/https://www.quadral.com/lautsprecher/ascent-10-le-base/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-16",
+   "manufacturer": "Quadral",
+   "model": "Ascent 16",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 60.0,
+   "freq": {
+    "min": 70.0,
+    "max": 46000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323120314/https://www.quadral.com/lautsprecher/produktarchiv/ascent-16/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-20",
+   "manufacturer": "Quadral",
+   "model": "Ascent 20",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 60.0,
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121610/https://www.quadral.com/lautsprecher/produktarchiv/ascent-20/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-20-le",
+   "manufacturer": "Quadral",
+   "model": "Ascent 20 LE",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 60.0,
+   "freq": {
+    "min": 40.0,
+    "max": 46000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323120004/https://www.quadral.com/lautsprecher/ascent-20-le/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-250",
+   "manufacturer": "Quadral",
+   "model": "Ascent 250",
+   "type": "surround",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 45.0,
+    "max": 24000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 27.10.2002; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20021027222444/https://www.quadral.com/de/ascent/250/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-260",
+   "manufacturer": "Quadral",
+   "model": "Ascent 260",
+   "type": "surround",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 45.0,
+    "max": 25000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323120319/https://www.quadral.com/lautsprecher/produktarchiv/ascent-260/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-450",
+   "manufacturer": "Quadral",
+   "model": "Ascent 450",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 115.0,
+   "freq": {
+    "min": 35.0,
+    "max": 24000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 09.07.2002; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20020709073427/https://www.quadral.com/de/ascent/450/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-650",
+   "manufacturer": "Quadral",
+   "model": "Ascent 650",
+   "type": "floor",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 120.0,
+   "freq": {
+    "min": 30.0,
+    "max": 24000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 11.07.2002; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20020711072849/https://www.quadral.com/de/ascent/650/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-660",
+   "manufacturer": "Quadral",
+   "model": "Ascent 660",
+   "type": "floor",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 120.0,
+   "freq": {
+    "min": 30.0,
+    "max": 25000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121618/https://www.quadral.com/lautsprecher/produktarchiv/ascent-660/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-70",
+   "manufacturer": "Quadral",
+   "model": "Ascent 70",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 100.0,
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323120326/https://www.quadral.com/lautsprecher/produktarchiv/ascent-70/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-70-le",
+   "manufacturer": "Quadral",
+   "model": "Ascent 70 LE",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 30.0,
+    "max": 46000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121339/https://www.quadral.com/lautsprecher/ascent-70-le/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-75",
+   "manufacturer": "Quadral",
+   "model": "Ascent 75",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 120.0,
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115218/https://www.quadral.com/lautsprecher/produktarchiv/ascent-75/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-80",
+   "manufacturer": "Quadral",
+   "model": "Ascent 80",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 140.0,
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323114525/https://www.quadral.com/lautsprecher/produktarchiv/ascent-80/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-80-le",
+   "manufacturer": "Quadral",
+   "model": "Ascent 80 LE",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 140.0,
+   "freq": {
+    "min": 29.0,
+    "max": 46000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323120015/https://www.quadral.com/lautsprecher/ascent-80-le/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-850",
+   "manufacturer": "Quadral",
+   "model": "Ascent 850",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 150.0,
+   "freq": {
+    "min": 28.0,
+    "max": 24000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 11.07.2002; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20020711073028/https://www.quadral.com/de/ascent/850/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-90",
+   "manufacturer": "Quadral",
+   "model": "Ascent 90",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 160.0,
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323120334/https://www.quadral.com/lautsprecher/produktarchiv/ascent-90/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-90-le",
+   "manufacturer": "Quadral",
+   "model": "Ascent 90 LE",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 160.0,
+   "freq": {
+    "min": 28.0,
+    "max": 46000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 27.09.2018; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20180927075925/https://www.quadral.com/lautsprecher/produktarchiv/ascent-90-le/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-base",
+   "manufacturer": "Quadral",
+   "model": "Ascent Base",
+   "type": "center",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 115.0,
+   "freq": {
+    "min": 35.0,
+    "max": 24000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 02.01.2003; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20030102094923/https://www.quadral.com/de/ascent/base/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-ascent-base-ii",
+   "manufacturer": "Quadral",
+   "model": "Ascent Base II",
+   "type": "center",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 115.0,
+   "freq": {
+    "min": 35.0,
+    "max": 25000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323120342/https://www.quadral.com/lautsprecher/produktarchiv/ascent-base-ii/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-aurum-1",
+   "manufacturer": "Quadral",
+   "model": "Aurum 1",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4",
+   "powerRms": 60.0,
+   "freq": {
+    "min": 40.0,
+    "max": 60000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 15.11.2002; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20021115085041/https://www.quadral.com/de/aurum/aurum1/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-aurum-10",
+   "manufacturer": "Quadral",
+   "model": "Aurum 10",
+   "type": "surround",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 42.0,
+    "max": 60000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 07.01.2003; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20030107225501/https://www.quadral.com/de/aurum/aurum10/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-aurum-2",
+   "manufacturer": "Quadral",
+   "model": "Aurum 2",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 80.0,
+   "freq": {
+    "min": 35.0,
+    "max": 60000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 11.07.2002; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20020711072322/https://www.quadral.com/de/aurum/aurum2/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-aurum-3",
+   "manufacturer": "Quadral",
+   "model": "Aurum 3",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 60.0,
+   "freq": {
+    "min": 40.0,
+    "max": 80000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 11.07.2002; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20020711072806/https://www.quadral.com/de/aurum/aurum3/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-aurum-30",
+   "manufacturer": "Quadral",
+   "model": "Aurum 30",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 80.0,
+   "freq": {
+    "min": 35.0,
+    "max": 60000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 13.11.2002; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20021113105129/https://www.quadral.com/de/aurum/aurum30/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-aurum-4",
+   "manufacturer": "Quadral",
+   "model": "Aurum 4",
+   "type": "floor",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 120.0,
+   "freq": {
+    "min": 30.0,
+    "max": 60000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 18.10.2002; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20021018052822/https://www.quadral.com/de/aurum/aurum4/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-aurum-6",
+   "manufacturer": "Quadral",
+   "model": "Aurum 6",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 150.0,
+   "freq": {
+    "min": 28.0,
+    "max": 60000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 15.11.2002; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20021115030415/https://www.quadral.com/de/aurum/aurum6/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-aurum-7",
+   "manufacturer": "Quadral",
+   "model": "Aurum 7",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 120.0,
+   "freq": {
+    "min": 28.0,
+    "max": 80000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 11.07.2002; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20020711072346/https://www.quadral.com/de/aurum/aurum7/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-aurum-70",
+   "manufacturer": "Quadral",
+   "model": "Aurum 70",
+   "type": "floor",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 120.0,
+   "freq": {
+    "min": 30.0,
+    "max": 60000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 15.11.2002; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20021115031423/https://www.quadral.com/de/aurum/aurum70/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-aurum-9",
+   "manufacturer": "Quadral",
+   "model": "Aurum 9",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 160.0,
+   "freq": {
+    "min": 24.0,
+    "max": 80000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 11.07.2002; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20020711072219/https://www.quadral.com/de/aurum/aurum9/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-aurum-90",
+   "manufacturer": "Quadral",
+   "model": "Aurum 90",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 150.0,
+   "freq": {
+    "min": 28.0,
+    "max": 60000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 10.11.2002; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20021110102619/https://www.quadral.com/de/aurum/aurum90/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-basic-2000-t-2007-t",
+   "manufacturer": "Quadral",
+   "model": "Basic 2000 T/2007 T",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 70.0,
+    "max": 22000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115410/https://www.quadral.com/lautsprecher/produktarchiv/basic-2000-t2007-t/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-casa-c6",
+   "manufacturer": "Quadral",
+   "model": "Casa C6",
+   "type": "inceiling",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 8.0,
+   "impedanceText": "8",
+   "powerRms": 50.0,
+   "active": false,
+   "discontinued": true,
+   "notes": "Einbau (Decke rund, Wand rechteckig) laut Serienseite CASA; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 25.06.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160625064514/https://www.quadral.com/lautsprecher/casa-c6/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-casa-c8",
+   "manufacturer": "Quadral",
+   "model": "Casa C8",
+   "type": "inceiling",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": 8.0,
+   "impedanceText": "8",
+   "powerRms": 90.0,
+   "freq": {
+    "min": 40.0,
+    "max": 30000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Einbau (Decke rund, Wand rechteckig) laut Serienseite CASA; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 25.06.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160625065020/https://www.quadral.com/lautsprecher/casa-c8/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-casa-cc60s-base",
+   "manufacturer": "Quadral",
+   "model": "Casa CC60s Base",
+   "type": "inwall",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 8.0,
+   "impedanceText": "8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 40.0,
+    "max": 30000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Einbau (Decke rund, Wand rechteckig) laut Serienseite CASA; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 10.11.2018; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20181110023958/https://www.quadral.com/lautsprecher/casa-cc60s-base/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-casa-w60",
+   "manufacturer": "Quadral",
+   "model": "Casa W60",
+   "type": "inwall",
+   "sensitivity": null,
+   "impedance": 8.0,
+   "impedanceText": "8",
+   "powerRms": 50.0,
+   "freq": {
+    "min": 50.0,
+    "max": 30000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Einbau (Decke rund, Wand rechteckig) laut Serienseite CASA; Empfindlichkeit fehlt (Seite nennt „87“ unter Übergangsfrequenz, vermutlich vertauscht – nicht übernommen); Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 25.06.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160625064519/https://www.quadral.com/lautsprecher/casa-w60/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-casa-w80",
+   "manufacturer": "Quadral",
+   "model": "Casa W80",
+   "type": "inwall",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": 8.0,
+   "impedanceText": "8",
+   "powerRms": 90.0,
+   "freq": {
+    "min": 40.0,
+    "max": 30000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Einbau (Decke rund, Wand rechteckig) laut Serienseite CASA; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 25.06.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160625064930/https://www.quadral.com/lautsprecher/casa-w80/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-certo",
+   "manufacturer": "Quadral",
+   "model": "Certo",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 120.0,
+   "freq": {
+    "min": 33.0,
+    "max": 65000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121710/https://www.quadral.com/lautsprecher/produktarchiv/certo/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-chromium-style-1-base",
+   "manufacturer": "Quadral",
+   "model": "Chromium Style 1 Base",
+   "type": "center",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 55.0,
+    "max": 55000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323114948/https://www.quadral.com/lautsprecher/chromium-style-1-base/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-chromium-style-10-base",
+   "manufacturer": "Quadral",
+   "model": "Chromium Style 10 Base",
+   "type": "center",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 110.0,
+   "freq": {
+    "min": 49.0,
+    "max": 65000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121716/https://www.quadral.com/lautsprecher/produktarchiv/chromium-style-10-base/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-chromium-style-100",
+   "manufacturer": "Quadral",
+   "model": "Chromium Style 100",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4..8",
+   "powerRms": 150.0,
+   "freq": {
+    "min": 32.0,
+    "max": 65000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4..8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115419/https://www.quadral.com/lautsprecher/produktarchiv/chromium-style-100/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-chromium-style-102",
+   "manufacturer": "Quadral",
+   "model": "Chromium Style 102",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4..8",
+   "powerRms": 150.0,
+   "freq": {
+    "min": 32.0,
+    "max": 65000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4..8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323114555/https://www.quadral.com/lautsprecher/produktarchiv/chromium-style-102/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-chromium-style-12-base",
+   "manufacturer": "Quadral",
+   "model": "Chromium Style 12 Base",
+   "type": "center",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 110.0,
+   "freq": {
+    "min": 49.0,
+    "max": 65000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115427/https://www.quadral.com/lautsprecher/produktarchiv/chromium-style-12-base/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-chromium-style-20",
+   "manufacturer": "Quadral",
+   "model": "Chromium Style 20",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 85.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 60.0,
+   "freq": {
+    "min": 51.0,
+    "max": 46000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121354/https://www.quadral.com/lautsprecher/chromium-style-20/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-chromium-style-50",
+   "manufacturer": "Quadral",
+   "model": "Chromium Style 50",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 35.0,
+    "max": 65000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115435/https://www.quadral.com/lautsprecher/produktarchiv/chromium-style-50/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-chromium-style-52",
+   "manufacturer": "Quadral",
+   "model": "Chromium Style 52",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 35.0,
+    "max": 65000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115435/https://www.quadral.com/lautsprecher/produktarchiv/chromium-style-52/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-maxi-220-w",
+   "manufacturer": "Quadral",
+   "model": "Maxi 220 W",
+   "type": "floor",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 80.0,
+   "freq": {
+    "min": 55.0,
+    "max": 24000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323120055/https://www.quadral.com/lautsprecher/maxi-220-w/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-maxi-330-w",
+   "manufacturer": "Quadral",
+   "model": "Maxi 330 W",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 50.0,
+    "max": 24000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323113429/https://www.quadral.com/lautsprecher/maxi-330-w/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-maxi-440",
+   "manufacturer": "Quadral",
+   "model": "Maxi 440",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 47.0,
+    "max": 24000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323120104/https://www.quadral.com/lautsprecher/maxi-440/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-merin",
+   "manufacturer": "Quadral",
+   "model": "Merin",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": null,
+   "powerRms": 60.0,
+   "freq": {
+    "min": 40.0,
+    "max": 46000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Impedanz auf der Seite nicht angegeben; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 08.01.2017; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20170108102027/https://www.quadral.com/lautsprecher/merin/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-phase-150",
+   "manufacturer": "Quadral",
+   "model": "Phase 150",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 85.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4",
+   "powerRms": 60.0,
+   "freq": {
+    "min": 55.0,
+    "max": 38000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 25.06.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160625064944/https://www.quadral.com/lautsprecher/phase-150/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-phase-16",
+   "manufacturer": "Quadral",
+   "model": "Phase 16",
+   "type": "center",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 60.0,
+   "freq": {
+    "min": 47.0,
+    "max": 22000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 22.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160322134740/https://www.quadral.com/lautsprecher/phase-16/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-phase-180",
+   "manufacturer": "Quadral",
+   "model": "Phase 180",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4",
+   "powerRms": 90.0,
+   "freq": {
+    "min": 40.0,
+    "max": 38000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 25.06.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160625064946/https://www.quadral.com/lautsprecher/phase-180/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-phase-190",
+   "manufacturer": "Quadral",
+   "model": "Phase 190",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 8.0,
+   "impedanceText": "8",
+   "powerRms": 110.0,
+   "freq": {
+    "min": 48.0,
+    "max": 38000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 25.06.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160625065026/https://www.quadral.com/lautsprecher/phase-190/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-phase-a10",
+   "manufacturer": "Quadral",
+   "model": "Phase A10",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 84.0,
+    "basis": "1w"
+   },
+   "impedance": 8.0,
+   "impedanceText": "8",
+   "powerRms": 50.0,
+   "freq": {
+    "min": 70.0,
+    "max": 20000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 25.06.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160625064951/https://www.quadral.com/lautsprecher/phase-a10/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-phase-a15",
+   "manufacturer": "Quadral",
+   "model": "Phase A15",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 84.0,
+    "basis": "1w"
+   },
+   "impedance": 8.0,
+   "impedanceText": "8",
+   "powerRms": 50.0,
+   "freq": {
+    "min": 70.0,
+    "max": 20000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.08.2019; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20190823225604/https://www.quadral.com/lautsprecher/phase-a15/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-phase-a5",
+   "manufacturer": "Quadral",
+   "model": "Phase A5",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 85.0,
+    "basis": "1w"
+   },
+   "impedance": null,
+   "powerRms": 40.0,
+   "freq": {
+    "min": 80.0,
+    "max": 20000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Impedanz auf der Seite nicht angegeben; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 15.04.2017; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20170415205228/https://www.quadral.com/lautsprecher/phase-a5/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-phase-c6",
+   "manufacturer": "Quadral",
+   "model": "Phase C6",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 8.0,
+   "impedanceText": "8",
+   "powerRms": 110.0,
+   "freq": {
+    "min": 48.0,
+    "max": 55000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 05.03.2018; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20180305074303/https://www.quadral.com/lautsprecher/phase-c6/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-phase-r6",
+   "manufacturer": "Quadral",
+   "model": "Phase R6",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 8.0,
+   "impedanceText": "8",
+   "powerRms": 110.0,
+   "freq": {
+    "min": 48.0,
+    "max": 55000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 22.07.2017; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20170722195905/https://www.quadral.com/lautsprecher/phase-r6/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-pico",
+   "manufacturer": "Quadral",
+   "model": "Pico",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 60.0,
+   "freq": {
+    "min": 44.0,
+    "max": 65000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121046/https://www.quadral.com/lautsprecher/produktarchiv/pico/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-platinum-120",
+   "manufacturer": "Quadral",
+   "model": "Platinum 120",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 60.0,
+   "freq": {
+    "min": 40.0,
+    "max": 24000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121055/https://www.quadral.com/lautsprecher/produktarchiv/platinum-120/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-platinum-220",
+   "manufacturer": "Quadral",
+   "model": "Platinum 220",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 70.0,
+   "freq": {
+    "min": 35.0,
+    "max": 24000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121826/https://www.quadral.com/lautsprecher/produktarchiv/platinum-220/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-platinum-420",
+   "manufacturer": "Quadral",
+   "model": "Platinum 420",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 80.0,
+   "freq": {
+    "min": 32.0,
+    "max": 24000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 13.11.2002; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20021113101542/https://www.quadral.com/de/platin/420/t.htm",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-platinum-620",
+   "manufacturer": "Quadral",
+   "model": "Platinum 620",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 120.0,
+   "freq": {
+    "min": 30.0,
+    "max": 24000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121103/https://www.quadral.com/lautsprecher/produktarchiv/platinum-620/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-platinum-820",
+   "manufacturer": "Quadral",
+   "model": "Platinum 820",
+   "type": "floor",
+   "sensitivity": {
+    "value": 90.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 140.0,
+   "freq": {
+    "min": 28.0,
+    "max": 24000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323114637/https://www.quadral.com/lautsprecher/produktarchiv/platinum-820/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-platinum-base",
+   "manufacturer": "Quadral",
+   "model": "Platinum Base",
+   "type": "center",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 110.0,
+   "freq": {
+    "min": 35.0,
+    "max": 24000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121113/https://www.quadral.com/lautsprecher/produktarchiv/platinum-base/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-platinum-m1-base",
+   "manufacturer": "Quadral",
+   "model": "Platinum M1 Base",
+   "type": "center",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 110.0,
+   "freq": {
+    "min": 35.0,
+    "max": 50000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115507/https://www.quadral.com/lautsprecher/produktarchiv/platinum-m1-base/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-platinum-m10-base",
+   "manufacturer": "Quadral",
+   "model": "Platinum M10 Base",
+   "type": "center",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 120.0,
+   "freq": {
+    "min": 35.0,
+    "max": 50000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121406/https://www.quadral.com/lautsprecher/platinum-m10-base/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-platinum-m20",
+   "manufacturer": "Quadral",
+   "model": "Platinum M20",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 60.0,
+   "freq": {
+    "min": 40.0,
+    "max": 50000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323113443/https://www.quadral.com/lautsprecher/platinum-m20/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-platinum-m25",
+   "manufacturer": "Quadral",
+   "model": "Platinum M25",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 90.0,
+   "freq": {
+    "min": 38.0,
+    "max": 50000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 29.09.2018; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20180929081914/https://www.quadral.com/lautsprecher/produktarchiv/platinum-m25/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-platinum-m35",
+   "manufacturer": "Quadral",
+   "model": "Platinum M35",
+   "type": "floor",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4-8",
+   "powerRms": 120.0,
+   "freq": {
+    "min": 33.0,
+    "max": 50000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4-8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 29.09.2018; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20180929081918/https://www.quadral.com/lautsprecher/produktarchiv/platinum-m35/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-platinum-m40",
+   "manufacturer": "Quadral",
+   "model": "Platinum M40",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 160.0,
+   "freq": {
+    "min": 28.0,
+    "max": 50000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 17.05.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160517103025/https://www.quadral.com/lautsprecher/platinum-m40/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-platinum-m50",
+   "manufacturer": "Quadral",
+   "model": "Platinum M50",
+   "type": "floor",
+   "sensitivity": {
+    "value": 90.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 200.0,
+   "freq": {
+    "min": 23.0,
+    "max": 50000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115036/https://www.quadral.com/lautsprecher/platinum-m50/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-platinum-ultra-2",
+   "manufacturer": "Quadral",
+   "model": "Platinum Ultra 2",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 70.0,
+   "freq": {
+    "min": 35.0,
+    "max": 50000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323114655/https://www.quadral.com/lautsprecher/produktarchiv/platinum-ultra-2/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-platinum-ultra-7",
+   "manufacturer": "Quadral",
+   "model": "Platinum Ultra 7",
+   "type": "floor",
+   "sensitivity": {
+    "value": 90.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 120.0,
+   "freq": {
+    "min": 28.0,
+    "max": 50000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323114703/https://www.quadral.com/lautsprecher/produktarchiv/platinum-ultra-7/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-platinum-ultra-9",
+   "manufacturer": "Quadral",
+   "model": "Platinum Ultra 9",
+   "type": "floor",
+   "sensitivity": {
+    "value": 91.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 160.0,
+   "freq": {
+    "min": 26.0,
+    "max": 50000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115527/https://www.quadral.com/lautsprecher/produktarchiv/platinum-ultra-9/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-platinum-ultra-base",
+   "manufacturer": "Quadral",
+   "model": "Platinum Ultra Base",
+   "type": "center",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 110.0,
+   "freq": {
+    "min": 35.0,
+    "max": 50000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115536/https://www.quadral.com/lautsprecher/produktarchiv/platinum-ultra-base/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-qube-10-aktiv",
+   "manufacturer": "Quadral",
+   "model": "Qube 10 aktiv",
+   "type": "sub",
+   "sensitivity": null,
+   "impedance": null,
+   "freq": {
+    "min": 22.0,
+    "max": 200.0
+   },
+   "active": true,
+   "discontinued": true,
+   "notes": "Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 21.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160321193452/https://www.quadral.com/lautsprecher/qube-10-aktiv/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-qube-12-aktiv",
+   "manufacturer": "Quadral",
+   "model": "Qube 12 aktiv",
+   "type": "sub",
+   "sensitivity": null,
+   "impedance": null,
+   "freq": {
+    "min": 20.0,
+    "max": 200.0
+   },
+   "active": true,
+   "discontinued": true,
+   "notes": "Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323114841/https://www.quadral.com/lautsprecher/qube-12-aktiv/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-qube-7-aktiv",
+   "manufacturer": "Quadral",
+   "model": "Qube 7 Aktiv",
+   "type": "sub",
+   "sensitivity": null,
+   "impedance": null,
+   "freq": {
+    "min": 50.0,
+    "max": 150.0
+   },
+   "active": true,
+   "discontinued": true,
+   "notes": "Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115616/https://www.quadral.com/lautsprecher/qube-7/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-qube-8-aktiv",
+   "manufacturer": "Quadral",
+   "model": "Qube 8 aktiv",
+   "type": "sub",
+   "sensitivity": null,
+   "impedance": null,
+   "freq": {
+    "min": 30.0,
+    "max": 200.0
+   },
+   "active": true,
+   "discontinued": true,
+   "notes": "Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 21.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160321193047/https://www.quadral.com/lautsprecher/qube-8-aktiv/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-quintas-601-base",
+   "manufacturer": "Quadral",
+   "model": "Quintas 601 Base",
+   "type": "center",
+   "sensitivity": {
+    "value": 85.0,
+    "basis": "1w"
+   },
+   "impedance": null,
+   "powerRms": 90.0,
+   "freq": {
+    "min": 50.0,
+    "max": 30000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Impedanz auf der Seite nicht angegeben; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 08.01.2017; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20170108102033/https://www.quadral.com/lautsprecher/quintas-601-base/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-rhodium-20",
+   "manufacturer": "Quadral",
+   "model": "Rhodium 20",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 60.0,
+   "freq": {
+    "min": 40.0,
+    "max": 46000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323114730/https://www.quadral.com/lautsprecher/produktarchiv/rhodium-20/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-rhodium-70",
+   "manufacturer": "Quadral",
+   "model": "Rhodium 70",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 30.0,
+    "max": 46000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323114737/https://www.quadral.com/lautsprecher/produktarchiv/rhodium-70/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-rhodium-90",
+   "manufacturer": "Quadral",
+   "model": "Rhodium 90",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 150.0,
+   "freq": {
+    "min": 28.0,
+    "max": 46000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323114745/https://www.quadral.com/lautsprecher/produktarchiv/rhodium-90/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-rhodium-base",
+   "manufacturer": "Quadral",
+   "model": "Rhodium Base",
+   "type": "center",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 110.0,
+   "freq": {
+    "min": 49.0,
+    "max": 46000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121852/https://www.quadral.com/lautsprecher/produktarchiv/rhodium-base/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-rondo",
+   "manufacturer": "Quadral",
+   "model": "Rondo",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 70.0,
+   "freq": {
+    "min": 38.0,
+    "max": 65000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121913/https://www.quadral.com/lautsprecher/produktarchiv/rondo/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-rubin",
+   "manufacturer": "Quadral",
+   "model": "Rubin",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": null,
+   "powerRms": 140.0,
+   "freq": {
+    "min": 29.0,
+    "max": 46000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; Impedanz auf der Seite nicht angegeben; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 08.01.2017; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20170108101821/https://www.quadral.com/lautsprecher/rubin/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-shogun-x",
+   "manufacturer": "Quadral",
+   "model": "Shogun X",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4..8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 30.0,
+    "max": 46000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4..8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121146/https://www.quadral.com/lautsprecher/produktarchiv/shogun-x/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-signo-200",
+   "manufacturer": "Quadral",
+   "model": "Signo 200",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 80.0,
+   "freq": {
+    "min": 75.0,
+    "max": 22000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 19.05.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160519180830/https://www.quadral.com/lautsprecher/produktarchiv/signo-200/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-signo-200-base",
+   "manufacturer": "Quadral",
+   "model": "Signo 200 Base",
+   "type": "center",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 80.0,
+   "freq": {
+    "min": 75.0,
+    "max": 22000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 19.05.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160519180818/https://www.quadral.com/lautsprecher/produktarchiv/signo-200-base/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-signo-400",
+   "manufacturer": "Quadral",
+   "model": "Signo 400",
+   "type": "floor",
+   "sensitivity": {
+    "value": 87.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 80.0,
+   "freq": {
+    "min": 75.0,
+    "max": 22000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115605/https://www.quadral.com/lautsprecher/produktarchiv/signo-400/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-signo-avantgarde-10-base",
+   "manufacturer": "Quadral",
+   "model": "Signo Avantgarde 10 Base",
+   "type": "center",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 110.0,
+   "freq": {
+    "min": 49.0,
+    "max": 50000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 29.09.2018; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20180929082048/https://www.quadral.com/lautsprecher/produktarchiv/signo-avantgarde-10-base/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-signo-avantgarde-20",
+   "manufacturer": "Quadral",
+   "model": "Signo Avantgarde 20",
+   "type": "bookshelf",
+   "sensitivity": {
+    "value": 86.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 60.0,
+   "freq": {
+    "min": 49.0,
+    "max": 50000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 29.09.2018; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20180929081821/https://www.quadral.com/lautsprecher/produktarchiv/signo-avantgarde-20/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-signo-avantgarde-70",
+   "manufacturer": "Quadral",
+   "model": "Signo Avantgarde 70",
+   "type": "floor",
+   "sensitivity": {
+    "value": 88.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 100.0,
+   "freq": {
+    "min": 30.0,
+    "max": 50000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 29.09.2018; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20180929081830/https://www.quadral.com/lautsprecher/produktarchiv/signo-avantgarde-70/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-signo-avantgarde-80",
+   "manufacturer": "Quadral",
+   "model": "Signo Avantgarde 80",
+   "type": "floor",
+   "sensitivity": {
+    "value": 89.0,
+    "basis": "1w"
+   },
+   "impedance": 4.0,
+   "impedanceText": "4...8",
+   "powerRms": 140.0,
+   "freq": {
+    "min": 29.0,
+    "max": 50000.0
+   },
+   "active": false,
+   "discontinued": true,
+   "notes": "Bauform aus Maßen/Bauart abgeleitet, Quadral nennt sie in den Daten nicht; „Für Verstärker (Ohm): 4...8“ – kleinerer Wert übernommen; Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 29.09.2018; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20180929081831/https://www.quadral.com/lautsprecher/produktarchiv/signo-avantgarde-80/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-sub-160",
+   "manufacturer": "Quadral",
+   "model": "Sub 160",
+   "type": "sub",
+   "sensitivity": null,
+   "impedance": null,
+   "powerRms": 250.0,
+   "freq": {
+    "min": 22.0,
+    "max": 150.0
+   },
+   "active": true,
+   "discontinued": true,
+   "notes": "Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121931/https://www.quadral.com/lautsprecher/produktarchiv/sub-160/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-sub-600-dv-aktiv",
+   "manufacturer": "Quadral",
+   "model": "Sub 600 DV aktiv",
+   "type": "sub",
+   "sensitivity": null,
+   "impedance": null,
+   "powerRms": 300.0,
+   "freq": {
+    "min": 22.0,
+    "max": 150.0
+   },
+   "active": true,
+   "discontinued": true,
+   "notes": "Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323114821/https://www.quadral.com/lautsprecher/produktarchiv/sub-600-dv-aktiv/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-sub-63-aktiv",
+   "manufacturer": "Quadral",
+   "model": "Sub 63 aktiv",
+   "type": "sub",
+   "sensitivity": null,
+   "impedance": null,
+   "powerRms": 60.0,
+   "freq": {
+    "min": 30.0,
+    "max": 150.0
+   },
+   "active": true,
+   "discontinued": true,
+   "notes": "Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121218/https://www.quadral.com/lautsprecher/produktarchiv/sub-63-aktiv/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-sub-700-dv-aktiv",
+   "manufacturer": "Quadral",
+   "model": "Sub 700 DV aktiv",
+   "type": "sub",
+   "sensitivity": null,
+   "impedance": null,
+   "powerRms": 300.0,
+   "freq": {
+    "min": 22.0,
+    "max": 150.0
+   },
+   "active": true,
+   "discontinued": true,
+   "notes": "Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323121226/https://www.quadral.com/lautsprecher/produktarchiv/sub-700-dv-aktiv/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-sub-88-c-aktiv",
+   "manufacturer": "Quadral",
+   "model": "Sub 88 C aktiv",
+   "type": "sub",
+   "sensitivity": null,
+   "impedance": null,
+   "powerRms": 100.0,
+   "freq": {
+    "min": 22.0,
+    "max": 150.0
+   },
+   "active": true,
+   "discontinued": true,
+   "notes": "Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323114831/https://www.quadral.com/lautsprecher/produktarchiv/sub-88-c-aktiv/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "quadral-sub-88-dv-aktiv",
+   "manufacturer": "Quadral",
+   "model": "Sub 88 DV aktiv",
+   "type": "sub",
+   "sensitivity": null,
+   "impedance": null,
+   "powerRms": 150.0,
+   "freq": {
+    "min": 22.0,
+    "max": 150.0
+   },
+   "active": true,
+   "discontinued": true,
+   "notes": "Archivkopie (Internet Archive) der Herstellerseite quadral.com vom 23.03.2016; Modell dort nicht mehr geführt",
+   "source": "https://web.archive.org/web/20160323115614/https://www.quadral.com/lautsprecher/produktarchiv/sub-88-dv-aktiv/",
+   "sourceKind": "archive",
+   "asOf": "2026-12-07"
+  },
+  {
    "id": "svs-3000-in-wall",
    "manufacturer": "SVS",
    "model": "3000 In-Wall",

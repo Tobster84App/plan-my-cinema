@@ -23,6 +23,20 @@ describe('data/speakers.json', () => {
       (e.source.startsWith('https://www.justhifi.de/') && e.manufacturer === 'Q Acoustics' && e.notes?.includes('justhifi'));
     expect(r.filter((e) => !ok(e)).map((e) => e.id)).toEqual([]);
   });
+  it('Archivkopien nur für Quadral, nur von web.archive.org mit quadral.com, alle ausgelaufen, mit Hinweis', () => {
+    const r = valid.filter((e) => e.sourceKind === 'archive');
+    expect(r.length).toBeGreaterThan(100);
+    const ok = (e: (typeof r)[number]) =>
+      e.manufacturer === 'Quadral' && /^https:\/\/web\.archive\.org\/web\/\d{14}\/https:\/\/(www\.)?quadral\.com\//.test(e.source) && e.discontinued && e.notes?.includes('Archivkopie');
+    expect(r.filter((e) => !ok(e)).map((e) => e.id)).toEqual([]);
+  });
+  it('Stichprobe Quadral Ascent 650 (Archivkopie 2002): „Wirkungsgrad (dB/1W/1m): 87“, „Für Verstärker (Ohm): 4...8“ → 4 Ω', () => {
+    const e = valid.find((x) => x.id === 'quadral-ascent-650')!;
+    expect(e.sensitivity).toEqual({ value: 87, basis: '1w' });
+    expect(e.impedance).toBe(4);
+    expect(e.impedanceText).toBe('4...8');
+    expect(toPick(e).a).toBe(true);
+  });
   it('Stichprobe Q Acoustics 3050c (justhifi.de): „Empfindlichkeit (1 m, 2,83 Vrms @ 1 kHz): 90,0 dB“, 6 Ω', () => {
     const e = valid.find((x) => x.id === 'q-acoustics-3050c')!;
     expect(e.sensitivity).toEqual({ value: 90, basis: '2v83' });

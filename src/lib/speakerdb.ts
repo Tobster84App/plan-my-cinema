@@ -1,6 +1,6 @@
 /**
  * Lautsprecher-Datenbank: Typen, Prüfung, kompakte Auswahlliste und Übernahme in die Pegel-Daten.
- * Daten nur von Herstellerseiten (data/speakers.json, je Modell Quelle und Abrufdatum).
+ * Daten von Herstellerseiten (data/speakers.json, je Modell Quelle und Abrufdatum); gekennzeichnete Ausnahmen: Händler, Webarchiv.
  */
 import type { LevelGroupSpec, SensBasis } from './room';
 
@@ -25,8 +25,8 @@ export interface SpeakerEntry {
   successor?: string;
   notes?: string;
   source: string;
-  /** nur gesetzt, wenn die Werte von einem Händler statt vom Hersteller stammen */
-  sourceKind?: 'retailer';
+  /** retailer = Werte von einem Händler; archive = Archivkopie (Internet Archive) einer nicht mehr vorhandenen Herstellerseite */
+  sourceKind?: 'retailer' | 'archive';
   sourceDoc?: string;
   asOf: string;
 }
@@ -52,7 +52,7 @@ export function validateSpeakers(data: unknown): { valid: SpeakerEntry[]; errors
     if (p.impedance !== null && (!isNum(p.impedance) || p.impedance <= 0)) return errors.push(`${where}: impedance ungültig`);
     if (typeof p.active !== 'boolean' || typeof p.discontinued !== 'boolean') return errors.push(`${where}: active/discontinued fehlt`);
     if (!isUrl(p.source)) return errors.push(`${where}: source muss https-URL sein`);
-    if (p.sourceKind !== undefined && p.sourceKind !== 'retailer') return errors.push(`${where}: sourceKind ungültig`);
+    if (p.sourceKind !== undefined && p.sourceKind !== 'retailer' && p.sourceKind !== 'archive') return errors.push(`${where}: sourceKind ungültig`);
     if (p.sourceDoc !== undefined && !isUrl(p.sourceDoc)) return errors.push(`${where}: sourceDoc muss https-URL sein`);
     if (typeof p.asOf !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(p.asOf)) return errors.push(`${where}: asOf muss JJJJ-MM-TT sein`);
     ids.add(p.id);
@@ -80,6 +80,8 @@ export interface SpeakerPick {
   src: string;
   /** Quelle ist ein Händler, nicht der Hersteller */
   r?: true;
+  /** Quelle ist eine Archivkopie der Herstellerseite */
+  a?: true;
   doc?: string;
   asOf: string;
   note?: string;
@@ -100,6 +102,7 @@ export function toPick(e: SpeakerEntry): SpeakerPick {
   if (e.discontinued) p.d = true;
   if (e.sourceDoc) p.doc = e.sourceDoc;
   if (e.sourceKind === 'retailer') p.r = true;
+  if (e.sourceKind === 'archive') p.a = true;
   if (e.notes) p.note = e.notes;
   return p;
 }
