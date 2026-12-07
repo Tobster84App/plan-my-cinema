@@ -37,11 +37,11 @@ describe('Pegel & Verstärker', () => {
     expect(sanitizeRoom({ version: 7 }).levels).toEqual(DEFAULT_ROOM.levels);
     const r = sanitizeRoom({ ...DEFAULT_ROOM, levels: { calSpl: 120, groups: { front: { sens: 50, basis: 'x', impedance: 1, amp: 99999 } } } });
     expect(r.levels.calSpl).toBe(90);
-    expect(r.levels.groups.front).toEqual({ sens: 70, basis: '2v83', impedance: 2, amp: 5000 });
+    expect(r.levels.groups.front).toEqual({ sens: 70, basis: '2v83', impedance: 2, amp: 5000, modelId: null });
   });
   it('Subwoofer: 2 Subs je 4 m, 88 dB (2,83 V, 8 Ω), 500 W: je 102,944 dB, phasengleich +6,02 → 108,964 dB; Ziel 82 + 20 + 10 = 112 → Reserve −3,036 dB', () => {
     const m = structuredClone(DEFAULT_ROOM);
-    m.levels.sub = { sens: 88, basis: '2v83', impedance: 8, amp: 500 };
+    m.levels.sub = { sens: 88, basis: '2v83', impedance: 8, amp: 500, modelId: null };
     const mlp = { x: 4, y: 0, z: 0 };
     const r = subLevels(m, [{ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0 }], mlp);
     expect(r.target).toBe(112);

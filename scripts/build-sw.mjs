@@ -5,7 +5,8 @@ import { join, relative, sep } from 'node:path';
 
 const dist = new URL('../dist/', import.meta.url).pathname;
 const include = /\.(html|css|js|json|webmanifest|svg|png|ico|woff2)$/;
-const exclude = [/^sw\.js$/, /^404\.html$/, /^index\.html$/, /^sitemap/];
+// data/: Lautsprecherliste (~200 kB) wird nur bei Bedarf geladen, nicht vorab
+const exclude = [/^sw\.js$/, /^404\.html$/, /^index\.html$/, /^sitemap/, /^data\//];
 
 function walk(dir) {
   return readdirSync(dir).flatMap((f) => {

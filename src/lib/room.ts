@@ -15,7 +15,7 @@ import type { ScopeMethod } from './screen';
 import { seatPositions } from './seating';
 import { EMPTY_SHAPE, ceilingAt, inCutout, insideRoom, sanitizeShape, type RoomShape } from './shape';
 
-export const ROOM_MODEL_VERSION = 12;
+export const ROOM_MODEL_VERSION = 13;
 
 export interface Subwoofer {
   /** Abstand Stirnwand (Leinwandwand) */
@@ -162,6 +162,8 @@ export interface LevelGroupSpec {
   impedance: number;
   /** Verstärkerleistung je Kanal in W an dieser Impedanz */
   amp: number;
+  /** id aus data/speakers.json, null = eigene Werte */
+  modelId: string | null;
 }
 export const BASS_MODES: readonly BassMode[] = ['free', 'sba', 'dba'];
 
@@ -190,11 +192,11 @@ export const DEFAULT_ROOM: RoomModel = {
   levels: {
     calSpl: 82,
     groups: {
-      front: { sens: 88, basis: '2v83', impedance: 8, amp: 100 },
-      surround: { sens: 88, basis: '2v83', impedance: 8, amp: 100 },
-      height: { sens: 86, basis: '2v83', impedance: 8, amp: 100 },
+      front: { sens: 88, basis: '2v83', impedance: 8, amp: 100, modelId: null },
+      surround: { sens: 88, basis: '2v83', impedance: 8, amp: 100, modelId: null },
+      height: { sens: 86, basis: '2v83', impedance: 8, amp: 100, modelId: null },
     },
-    sub: { sens: 88, basis: '2v83', impedance: 8, amp: 500 },
+    sub: { sens: 88, basis: '2v83', impedance: 8, amp: 500, modelId: null },
     lfeBoost: 10,
   },
   speakers: { layout: '7.1.4', listenerHeight: null, overrides: {}, atScreen: true, aim: 'mlp', dispersion: { front: 45, surround: 45, height: 45 }, dispersionOverrides: {} },
@@ -328,6 +330,7 @@ export function sanitizeRoom(input: unknown): RoomModel {
           basis: g.basis === '1w' || g.basis === '2v83' ? g.basis : dg.basis,
           impedance: num(g.impedance, dg.impedance, 'impedance'),
           amp: num(g.amp, dg.amp, 'amp'),
+          modelId: typeof g.modelId === 'string' && /^[a-z0-9-]{1,100}$/.test(g.modelId) ? g.modelId : null,
         };
       };
       for (const k of LEVEL_GROUPS) groups[k] = spec(gs[k], d.levels.groups[k]);
@@ -427,6 +430,7 @@ function migrate(i: Record<string, unknown>): Record<string, unknown> {
   if (out.version === 9) out.version = 10; // v9: L/C/R wie bisher hinter der Leinwand (AT-Tuch)
   if (out.version === 10) out.version = 11; // v10 kannte kein Auro-3D: Layout und Lautsprecher bleiben unverändert
   if (out.version === 11) out.version = 12; // v11 kannte keine Raumform: Quader ohne Schrägen und Aussparungen
+  if (out.version === 12) out.version = 13; // v12 kannte keine Modellauswahl: eigene Werte (modelId null)
   return out;
 }
 

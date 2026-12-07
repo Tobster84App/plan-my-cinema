@@ -33,6 +33,7 @@ Hosting: ALL-INKL (Tarif PrivatPlus, Server in Deutschland, AVV vorhanden). Depl
 - `src/i18n/` – Texte DE/EN, Routenzuordnung mit übersetzten Slugs.
 - `data/projectors.json` – eigene, von Hand gepflegte Projektordaten (Schema in `data/projectors.schema.json`), keine fremden Datenbanken.
 - `data/speaker-guidelines.json` + `docs/dolby-lautsprecherwinkel.md` – Dolby-Werte mit Quellen.
+- `data/speakers.json` – Lautsprecherdaten von Herstellerseiten, je Modell Quelle und Abrufdatum (Schema `data/speakers.schema.json`); Auswahlliste im Browser über `/data/speakers.json` (`src/pages/data/speakers.json.ts`), wird erst beim Öffnen geladen.
 
 ## Meilensteine
 **M1 – Gerüst + Rechner 1 „Leinwand & Projektion“** (fertig, lokal lauffähig, 2026-11-04)
@@ -116,6 +117,13 @@ Hosting: ALL-INKL (Tarif PrivatPlus, Server in Deutschland, AVV vorhanden). Depl
 - Raummodell v10: Schalter „Leinwand akustisch transparent“; ohne AT-Tuch L/R ≥ 15 cm neben dem Bildrand, C unter (sonst über) der Leinwand (15 cm eigene Festlegung)
 - 2026-11-19 Texte gegengelesen: Formel-/Quellenfehler korrigiert, eigene Einordnungen gekennzeichnet, Welti-Volltext gelesen
 
+**M3h – Lautsprecher-Datenbank** (fertig, 2026-12-07)
+- 1191 Modelle von 16 Herstellern (Canton, Klipsch, Dynaudio, ELAC, Monitor Audio, DALI, B&W, Focal, KEF, Jamo, Polk, SVS, Magnat, Teufel, Nubert, HECO), aktuelle und vom Hersteller als ausgelaufen gekennzeichnete Modelle; ohne Soundbars, WLAN-/aktive Stereo-Lautsprecher, Außenlautsprecher
+- Daten per Programm von Produktseiten/Datenblättern der Hersteller gelesen (Entscheidung des Inhabers: veröffentlichen mit Quelle und Datum), Stichproben in `tests/speakerdb.test.ts`
+- Eigene Festlegungen: Impedanzbereich → kleinerer Wert; fehlender Bezug bei 8 Ω → 2,83 V (= 1 W); Messart (Halbraum, eingebaut) und fehlende Angaben als Hinweis je Modell
+- Raummodell v13: `levels.*.modelId`; Auswahl Hersteller → Modell im Pegel-Rechner und im Assistenten (nur passive Modelle mit Empfindlichkeit), übernimmt Empfindlichkeit, Bezug, Impedanz; Hinweis, wenn Angaben fehlen oder Werte von Hand geändert wurden. Keine Preise.
+- Fehlt: JBL (403), Wharfedale, Q Acoustics (Bot-Prüfung), Quadral (Seiten abgeschaltet), ältere Modelle der meisten Hersteller (Webarchiv in dieser Umgebung gesperrt)
+
 **M4 – Veröffentlichung**
 - 2026-11-18 Lighthouse 13.6.0 (mobil, lokaler Build, 10 Seiten DE/EN): Barrierefreiheit, Best Practices, SEO je 100; Leistung 96–100 (Raummoden: Blockierzeit ~230 ms durch die Modenrechnung, unkritisch). Tastatur: Sprunglink, sichtbarer Fokus. Sitemap 12 Seiten mit hreflang, canonical gesetzt.
 - Offen: Search Console (Inhaber), Affiliate-Anmeldung (Inhaber), Inhalte überarbeiten
@@ -143,5 +151,6 @@ Hosting: ALL-INKL (Tarif PrivatPlus, Server in Deutschland, AVV vorhanden). Depl
 - Normangaben: 14 fL = SMPTE ST 431-1 (48 cd/m²); 30° = SMPTE EG 18-1994 (2003 zurückgezogen); THX 36° vom entferntesten Sitz, THX-TV-Regel 0,835 ≈ 40°
 
 ## Offen
+- Lautsprecherdaten: Quadral und ältere Modelle über das Webarchiv (web.archive.org muss in der Umgebung freigegeben werden); JBL, Wharfedale, Q Acoustics blockieren automatische Abrufe
 - Projektordaten: Hisense (502); Definition des Lens Shift bei XGIMI ungeprüft, LG im Handbuch nicht angegeben (JVC, Epson: ganze Bildhöhe; Sony, BenQ, Valerion: halbe Bildhöhe → halbiert) (manuals.jvckenwood.com gesperrt, files.support.epson.com 403, Handbuch-Links bei Epson/BenQ nicht gefunden)
 - Analytics: vorerst keine

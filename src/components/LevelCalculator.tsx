@@ -13,6 +13,7 @@ import { LEVEL_GROUPS, LIMITS, type SensBasis, type SpeakerId } from '../lib/roo
 import { computeSpeakers } from '../lib/speakers-calc';
 import { initBrowserState, isSample, room, units, updateRoom } from '../state/room';
 import { NumberField } from './NumberField';
+import { SpeakerPicker } from './SpeakerPicker';
 import { RoomTools } from './RoomTools';
 import { STATUS_COLOR, STATUS_ICON } from './SpeakerViews';
 
@@ -44,6 +45,7 @@ export default function LevelCalculator({ lang }: { lang: Lang }) {
           return (
             <fieldset key={g}>
               <legend>{t.groups[g]}</legend>
+              <SpeakerPicker id={`${g}-pick`} lang={lang} kind="main" spec={s} set={(fn) => updateRoom((d) => fn(d.levels.groups[g]))} />
               <div class="row2">
                 <NumberField id={`${g}-sens`} label={t.sens} value={s.sens} unit="dB" digits={1} onChange={(v) => updateRoom((d) => void (d.levels.groups[g].sens = v!))} lang={lang} min={LIMITS.sens[0]} max={LIMITS.sens[1]} />
                 <div class="f">
@@ -64,6 +66,7 @@ export default function LevelCalculator({ lang }: { lang: Lang }) {
         <p class="hint">{t.groupHint} <a href={path('speakers', lang)}>{t.planner}</a></p>
         <fieldset>
           <legend>{t.gSub}</legend>
+          <SpeakerPicker id="sub-pick" lang={lang} kind="sub" spec={m.levels.sub} set={(fn) => updateRoom((d) => fn(d.levels.sub))} />
           <NumberField id="lfe" label={t.lfeBoost} value={m.levels.lfeBoost} unit="dB" digits={1} onChange={(v) => updateRoom((d) => void (d.levels.lfeBoost = v!))} lang={lang} min={LIMITS.lfeBoost[0]} max={LIMITS.lfeBoost[1]} hint={t.lfeHint} />
           <div class="row2">
             <NumberField id="sub-sens" label={t.sens} value={m.levels.sub.sens} unit="dB" digits={1} onChange={(v) => updateRoom((d) => void (d.levels.sub.sens = v!))} lang={lang} min={LIMITS.sens[0]} max={LIMITS.sens[1]} />

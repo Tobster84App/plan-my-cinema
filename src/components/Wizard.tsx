@@ -25,6 +25,7 @@ import { SUB_PRESET_IDS, subPreset, suggestProjectorDistance, suggestScreenWidth
 import { initBrowserState, isSample, room, units, updateRoom } from '../state/room';
 import { ShapeFields } from './ShapeFields';
 import { NumberField } from './NumberField';
+import { SpeakerPicker } from './SpeakerPicker';
 import { SideView, TopView } from './RoomViews';
 import { RoomTools } from './RoomTools';
 import { ASPECTS, MANUFACTURERS, PROJECTORS, aspectValue } from './screen-options';
@@ -492,6 +493,7 @@ export default function Wizard({ lang }: { lang: Lang }) {
     return (
       <fieldset key={id}>
         <legend>{legend}</legend>
+        <SpeakerPicker id={`${id}-pick`} lang={lang} kind={id === 'sub' ? 'sub' : 'main'} spec={spec} set={set} />
         <div class="row2">
           <NumberField id={`${id}-sens`} label={tl.sens} value={spec.sens} unit="dB" digits={1} onChange={(v) => set((s) => void (s.sens = v!))} lang={lang} min={L.sens[0]} max={L.sens[1]} />
           <div class="f">
