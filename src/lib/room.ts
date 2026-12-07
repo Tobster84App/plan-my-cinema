@@ -12,8 +12,10 @@
  */
 import { clamp, finiteOr } from './units';
 import type { ScopeMethod } from './screen';
+import { seatPositions } from './seating';
+import { EMPTY_SHAPE, ceilingAt, inCutout, insideRoom, sanitizeShape, type RoomShape } from './shape';
 
-export const ROOM_MODEL_VERSION = 11;
+export const ROOM_MODEL_VERSION = 12;
 
 export interface Subwoofer {
   /** Abstand Stirnwand (Leinwandwand) */
@@ -51,6 +53,8 @@ export interface SpeakerPos {
 export interface RoomModel {
   version: typeof ROOM_MODEL_VERSION;
   room: { length: number; width: number; height: number };
+  /** Raumform (ab v12): Dachschrägen und Aussparungen; leer = Quader */
+  shape: RoomShape;
   screen: {
     aspect: number;
     /** sichtbare Bildbreite */
@@ -165,6 +169,7 @@ export const BASS_MODES: readonly BassMode[] = ['free', 'sba', 'dba'];
 export const DEFAULT_ROOM: RoomModel = {
   version: ROOM_MODEL_VERSION,
   room: { length: 6.0, width: 4.0, height: 2.5 },
+  shape: EMPTY_SHAPE,
   screen: { aspect: 2.35, width: 3.0, gain: 1.0, fabricLossPct: 15, bottomEdge: 0.6, wallGap: 0.4 },
   projector: {
     modelId: null,
@@ -255,13 +260,15 @@ export function sanitizeRoom(input: unknown): RoomModel {
   const s = obj(i.screen);
   const p = obj(i.projector);
   const st = obj(i.seat);
+  const dims = {
+    length: num(r.length, d.room.length, 'roomLength'),
+    width: num(r.width, d.room.width, 'roomWidth'),
+    height: num(r.height, d.room.height, 'roomHeight'),
+  };
   return {
     version: ROOM_MODEL_VERSION,
-    room: {
-      length: num(r.length, d.room.length, 'roomLength'),
-      width: num(r.width, d.room.width, 'roomWidth'),
-      height: num(r.height, d.room.height, 'roomHeight'),
-    },
+    room: dims,
+    shape: sanitizeShape(i.shape, dims),
     screen: {
       aspect: num(s.aspect, d.screen.aspect, 'aspect'),
       width: num(s.width, d.screen.width, 'screenWidth'),
@@ -419,6 +426,7 @@ function migrate(i: Record<string, unknown>): Record<string, unknown> {
   if (out.version === 8) out.version = 9; // v8 kannte keine Ausrichtung: Ziel MLP, ±45° je Gruppe
   if (out.version === 9) out.version = 10; // v9: L/C/R wie bisher hinter der Leinwand (AT-Tuch)
   if (out.version === 10) out.version = 11; // v10 kannte kein Auro-3D: Layout und Lautsprecher bleiben unverändert
+  if (out.version === 11) out.version = 12; // v11 kannte keine Raumform: Quader ohne Schrägen und Aussparungen
   return out;
 }
 
@@ -439,14 +447,22 @@ export function roomIssues(m: RoomModel): RoomIssue[] {
   const out: RoomIssue[] = [];
   const h = m.screen.width / m.screen.aspect;
   const usableLength = m.room.length - m.screen.wallGap;
+  const inside = (p: { x: number; y: number; z: number }) => insideRoom(m.room, m.shape, p, 1e-3);
   if (m.screen.width > m.room.width) out.push('screenWiderThanRoom');
-  if (m.screen.bottomEdge + h > m.room.height) out.push('screenTopAboveCeiling');
+  // Bildoberkante gegen die niedrigste Decke über der Leinwandbreite (Schräge an Stirn- oder Seitenwand)
+  const yc = m.room.width / 2;
+  const screenTop = m.screen.bottomEdge + h;
+  const ceilOverScreen = Math.min(...[-0.5, -0.25, 0, 0.25, 0.5].map((f) => ceilingAt(m.room, m.shape, m.screen.wallGap, Math.min(m.room.width, Math.max(0, yc + f * m.screen.width)))));
+  if (screenTop > ceilOverScreen + 1e-9) out.push('screenTopAboveCeiling');
   if (m.seat.distance > usableLength) out.push('seatBehindBackWall');
   if (m.projector.distance > usableLength) out.push('projectorBehindBackWall');
-  if (m.projector.lensHeight > m.room.height) out.push('projectorAboveCeiling');
-  if (m.subs.some((s) => s.x > m.room.length || s.y > m.room.width || s.z > m.room.height)) out.push('subOutsideRoom');
+  const proj = { x: m.screen.wallGap + m.projector.distance, y: yc + m.projector.offsetY };
+  if (m.projector.lensHeight > ceilingAt(m.room, m.shape, proj.x, proj.y) + 1e-9 || inCutout(m.shape, proj.x, proj.y)) out.push('projectorAboveCeiling');
+  if (m.subs.some((s) => !inside(s))) out.push('subOutsideRoom');
   if (m.seating.rows > 1 && m.screen.wallGap + m.seat.distance + (m.seating.rows - 1) * m.seating.rowSpacing > m.room.length) out.push('rowsBehindBackWall');
   if (Object.values(m.seating.overrides).some((s) => s.x > m.room.length || s.y > m.room.width)) out.push('seatOutsideRoom');
-  if (Object.values(m.speakers.overrides).some((s) => s && (s.x > m.room.length || s.y > m.room.width || s.z > m.room.height))) out.push('speakerOutsideRoom');
+  // Kopf unter der Schräge oder Platz in einer Aussparung
+  else if (seatPositions(m).some((st) => st.pos.x <= m.room.length && !inside(st.pos))) out.push('seatOutsideRoom');
+  if (Object.values(m.speakers.overrides).some((s) => s && !inside(s))) out.push('speakerOutsideRoom');
   return out;
 }
