@@ -239,6 +239,14 @@ export const METHODS: MethodGroup[] = [
         test: 'seating.test.ts',
       },
       {
+        title: { de: 'Lautsprecher und Reflexionen bei Dachschräge oder Aussparung', en: 'Speakers and reflections with a sloped ceiling or cut-out' },
+        formula: { de: 'Automatische Lage: auf dem Strahl vom Hauptsitzplatz stehen bleiben, bevor der Lautsprecher näher als 15 cm an Decke/Schräge oder an eine Aussparung kommt; Overheads dort, wo der Strahl unter der Ziel-Elevation die Decke trifft. Reflexion an der Schräge: Spiegelquelle an der schrägen Ebene (Normale ∝ (Raumhöhe − Kniestock, −Tiefe)); Punkte, die nicht auf einer echten Fläche liegen, fallen weg', en: 'Automatic position: stop on the ray from the main seat before the speaker gets closer than 15 cm to the ceiling/slope or to a cut-out; overheads where the ray at the target elevation meets the ceiling. Reflection off the slope: image source on the sloped plane (normal ∝ (room height − knee wall, −depth)); points not on a real surface are dropped' },
+        note: { de: 'Die 15 cm Abstand sind eine eigene Festlegung. Wände einer Aussparung werden für Reflexionen nicht berechnet.', en: 'The 15 cm clearance is our own choice. Walls of a cut-out are not included in the reflections.' },
+        example: { de: 'Schräge links, Kniestock 1,0 m, volle Höhe nach 2 m: Decke = 1 + 0,75 × Abstand; Lautsprecher auf 1,2 m braucht 1,35 m → steht 0,467 m vor der Wand', en: 'Left slope, 1.0 m knee wall, full height after 2 m: ceiling = 1 + 0.75 × distance; a speaker at 1.2 m needs 1.35 m → stands 0.467 m from the wall' },
+        sources: [GEOMETRY],
+        test: 'speaker-shape.test.ts',
+      },
+      {
         title: { de: 'Ausrichtung (Toe-in)', en: 'Aiming (toe-in)' },
         formula: { de: 'Winkel zwischen Wandsenkrechter und Richtung zum Ziel', en: 'angle between the wall normal and the direction to the target' },
         note: { de: 'Deckenlautsprecher mit breiter Abstrahlung (≈ ±45°) dürfen senkrecht nach unten zeigen (Dolby-Leitfaden S. 7). Für Ohrhöhe nennt Dolby keinen Eindrehwinkel.', en: 'Ceiling speakers with wide dispersion (≈ ±45°) may point straight down (Dolby guidelines p. 7). Dolby gives no toe-in for ear-level speakers.' },

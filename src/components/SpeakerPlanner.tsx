@@ -169,6 +169,12 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
           </div>
         </div>
 
+        {r.outside.length > 0 && (
+          <div class="alert" role="alert">
+            <p>{t.outsideRoom(r.outside.join(', '))}</p>
+          </div>
+        )}
+
         <figure class="chart">
           <h2>{t.topView}</h2>
           <SpeakerTopView m={m} r={r} selected={sel} refl={refl} cone={coneRow} lang={lang} units={u} t={t} />
@@ -425,11 +431,11 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
                   {reflRows.map((x) => {
                     const [a, b] = surfaceAxes(x.surface);
                     return (
-                      <tr key={`${x.id}${x.surface}`}>
-                        <td><b>{x.id}</b></td>
+                      <tr key={`${x.id}${x.surface}${x.slope ?? ''}`}>
+                        <td><b>{x.id}</b>{x.slope && <span class="sub"> · {t.slopeSurface(x.slope)}</span>}</td>
                         {reflGroup === 'side' && <td>{t.surfaces[x.surface]}</td>}
-                        <td>{`${f(x.point[a])} ${t.axisLabel[a]}, ${f(x.point[b])} ${t.axisLabel[b]}`}</td>
-                        {r.seats.length > 1 && <td>{`${range(x.area.a)} ${t.axisLabel[a]}, ${range(x.area.b)} ${t.axisLabel[b]}`}</td>}
+                        <td>{`${f(x.point[a])} ${t.axisLabel[a]}, ${f(x.point[b])} ${t.axisLabel[b]}${x.slope ? `, ${f(x.point.z)} ${t.axisLabel.z}` : ''}`}</td>
+                        {r.seats.length > 1 && <td>{`${range(x.area.a)} ${t.axisLabel[a]}, ${range(x.area.b)} ${t.axisLabel[b]}${x.zSpan ? `, ${range(x.zSpan)} ${t.axisLabel.z}` : ''}`}</td>}
                         <td class="num">{f(x.extra)}</td>
                       </tr>
                     );

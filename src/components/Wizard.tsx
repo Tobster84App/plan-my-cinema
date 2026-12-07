@@ -445,6 +445,7 @@ export default function Wizard({ lang }: { lang: Lang }) {
         <form class="panel" onSubmit={(e) => e.preventDefault()} autoComplete="off">
           {Sample()}
           <p class="hint">{tw.s4Intro}</p>
+          {sp.outside.length > 0 && <div class="alert" role="alert"><p>{ts.outsideRoom(sp.outside.join(', '))}</p></div>}
           <fieldset>
             <legend>{ts.gLayout}</legend>
             <div class="f">

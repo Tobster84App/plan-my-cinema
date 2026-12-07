@@ -15,6 +15,7 @@ import guidelines from '../../data/speaker-guidelines.json';
 import auro from '../../data/auro-guidelines.json';
 import { AURO_LAYOUTS, type SpeakerId, type SpeakerLayout, type SpeakerPos } from './room';
 import { degToRad, radToDeg } from './units';
+import { ceilingAt, type RoomShape } from './shape';
 
 export interface Range {
   min: number;
@@ -207,6 +208,42 @@ export interface PlacementInput {
   listenerZ: number;
   /** Abstand der Lautsprecher-Mitte zur Wand */
   inset: number;
+  /** Raumform (Schrägen, Aussparungen); fehlt sie, gilt der Quader */
+  shape?: RoomShape;
+}
+
+const hasShape = (i: PlacementInput): i is PlacementInput & { shape: RoomShape } =>
+  !!i.shape && (i.shape.slopes.length > 0 || i.shape.cutouts.length > 0);
+
+/** Platz für einen Lautsprecher: nicht näher als `inset` an einer Aussparung, Mitte mindestens `inset` unter der Decke. */
+function fitsAt(i: PlacementInput & { shape: RoomShape }, x: number, y: number, z: number): boolean {
+  const g = i.inset;
+  if (i.shape.cutouts.some((c) => x > c.x - g && x < c.x + c.length + g && y > c.y - g && y < c.y + c.width + g)) return false;
+  return z + g <= ceilingAt(i.room, i.shape, x, y) + 1e-9;
+}
+
+/**
+ * Letzter freier Punkt auf dem Strahl p(t) zwischen t = 0 und tMax: in 1-cm-Schritten nach außen,
+ * dann per Halbierung auf 1 mm genau. Ist schon der Start nicht frei, bleibt das Ergebnis bei tMax.
+ */
+function lastFree(tMax: number, free: (t: number) => boolean): number {
+  if (!free(0)) return tMax;
+  const step = 0.01;
+  let ok = 0;
+  for (let t = step; t < tMax; t += step) {
+    if (!free(t)) {
+      let lo = ok;
+      let hi = t;
+      while (hi - lo > 0.001) {
+        const mid = (lo + hi) / 2;
+        if (free(mid)) lo = mid;
+        else hi = mid;
+      }
+      return lo;
+    }
+    ok = t;
+  }
+  return free(tMax) ? tMax : ok;
 }
 
 /**
@@ -222,7 +259,12 @@ export function placeOnWalls(az: number, i: PlacementInput): SpeakerPos {
   if (dx > 1e-9) ts.push((i.room.length - i.inset - i.mlp.x) / dx);
   if (dy < -1e-9) ts.push((i.inset - i.mlp.y) / dy);
   if (dy > 1e-9) ts.push((i.room.width - i.inset - i.mlp.y) / dy);
-  const t = Math.max(0, Math.min(...ts.filter((v) => v >= 0)));
+  let t = Math.max(0, Math.min(...ts.filter((v) => v >= 0)));
+  // Raumform: vor der ersten Schräge (Kopf zu niedrig) oder Aussparung auf dem Weg stehen bleiben
+  if (hasShape(i)) {
+    const sh = i;
+    t = lastFree(t, (q) => fitsAt(sh, i.mlp.x + dx * q, i.mlp.y + dy * q, i.listenerZ));
+  }
   return { x: i.mlp.x + dx * t, y: i.mlp.y + dy * t, z: i.listenerZ };
 }
 
@@ -236,7 +278,17 @@ export function placeOverhead(elev: number, side: -1 | 0 | 1, i: PlacementInput)
   const x = Math.abs(elev - 90) < 1e-9 ? i.mlp.x : i.mlp.x - up / Math.tan(degToRad(elev));
   const lateral = Math.tan(degToRad(30)) * Math.max(0, i.mlp.x - i.frontPlaneX);
   const y = Math.min(i.room.width - i.inset, Math.max(i.inset, i.mlp.y + side * lateral));
-  return { x: Math.min(i.room.length - i.inset, Math.max(i.inset, x)), y, z };
+  const xBox = Math.min(i.room.length - i.inset, Math.max(i.inset, x));
+  if (!hasShape(i)) return { x: xBox, y, z };
+  // Raumform: vom MLP unter der Elevation nach vorn (bzw. hinten) gehen, bis der Strahl die (schräge) Decke trifft
+  const sh = i;
+  const tan = Math.tan(degToRad(elev));
+  const dir = Math.abs(elev - 90) < 1e-9 ? 0 : elev < 90 ? -1 : 1;
+  const zAt = (xx: number) => (dir === 0 ? Infinity : i.mlp.z + (i.mlp.x - xx) * tan);
+  const below = (q: number) => zAt(i.mlp.x + dir * q) < ceilingAt(i.room, sh.shape, i.mlp.x + dir * q, y);
+  const q = dir === 0 || !below(0) ? 0 : lastFree(Math.abs(xBox - i.mlp.x), below);
+  const xs = i.mlp.x + dir * q;
+  return { x: xs, y, z: ceilingAt(i.room, sh.shape, xs, y) };
 }
 
 /**
@@ -247,7 +299,8 @@ export function placeHeight(az: number, elev: number, i: PlacementInput): Speake
   const base = placeOnWalls(az, i);
   const horiz = Math.hypot(base.x - i.mlp.x, base.y - i.mlp.y);
   const z = i.mlp.z + horiz * Math.tan(degToRad(elev));
-  return { x: base.x, y: base.y, z: Math.min(i.room.height - i.inset, z) };
+  const top = i.shape ? ceilingAt(i.room, i.shape, base.x, base.y) : i.room.height;
+  return { x: base.x, y: base.y, z: Math.min(top - i.inset, z) };
 }
 
 export function autoPlace(rule: ChannelRule, i: PlacementInput): SpeakerPos {

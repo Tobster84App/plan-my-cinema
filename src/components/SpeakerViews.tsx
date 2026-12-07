@@ -28,6 +28,8 @@ function reflBox(f: Refl, room: RoomModel['room']): Record<'x' | 'y' | 'z', Rang
   box[axis] = { min: plane, max: plane };
   box[a] = f.area.a;
   box[b] = f.area.b;
+  // Schräge: Bereich liegt schräg im Raum, die Höhe kommt aus dem eigenen Höhenbereich
+  if (f.zSpan) box.z = f.zSpan;
   return box;
 }
 
@@ -122,8 +124,8 @@ export function SpeakerTopView({ m, r, selected, refl, cone, lang, units, t }: P
             .map((f) => {
               const b = reflBox(f, m.room);
               return (
-                <g key={`rf${f.id}${f.surface}`}>
-                  <ReflMark f={f} h={b.x} v={b.y} sx={x} sy={y} title={`${f.id} → ${t.surfaces[f.surface]}`} />
+                <g key={`rf${f.id}${f.surface}${f.slope ?? ''}`}>
+                  <ReflMark f={f} h={b.x} v={b.y} sx={x} sy={y} title={`${f.id} → ${f.slope ? t.slopeSurface(f.slope) : t.surfaces[f.surface]}`} />
                   <Diamond cx={x(f.point.x)} cy={y(f.point.y)} />
                 </g>
               );
@@ -222,8 +224,8 @@ export function SpeakerSideView({ m, r, selected, refl, lang, units, t }: Props)
             .map((f) => {
               const b = reflBox(f, m.room);
               return (
-                <g key={`rs${f.id}${f.surface}`}>
-                  <ReflMark f={f} h={b.x} v={b.z} sx={x} sy={z} title={`${f.id} → ${t.surfaces[f.surface]}`} />
+                <g key={`rs${f.id}${f.surface}${f.slope ?? ''}`}>
+                  <ReflMark f={f} h={b.x} v={b.z} sx={x} sy={z} title={`${f.id} → ${f.slope ? t.slopeSurface(f.slope) : t.surfaces[f.surface]}`} />
                   <Diamond cx={x(f.point.x)} cy={z(f.point.z)} />
                 </g>
               );

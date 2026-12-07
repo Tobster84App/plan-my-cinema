@@ -88,7 +88,7 @@ export function wizardSummary(m: RoomModel) {
   const shift: Status = shiftList.includes('outside') ? 'bad' : shiftList.includes('unknown') ? 'warn' : 'ok';
   const sight: Status = sp.sightlines.reduce<Status>((a, x) => worstOf(a, Number.isFinite(x.c) ? x.status : 'bad'), 'ok');
   const room: Status = scr.issues.length ? 'bad' : 'ok';
-  const speakers: Status = sp.counts.bad ? 'bad' : sp.counts.warn ? 'warn' : 'ok';
+  const speakers: Status = sp.counts.bad || sp.outside.length ? 'bad' : sp.counts.warn ? 'warn' : 'ok';
   const levelRows = [...lv.rows.map((r) => r.status), ...(sub.count ? [sub.status] : [])];
   const levels: Status = worstOf(...levelRows);
 

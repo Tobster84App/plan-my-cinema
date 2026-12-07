@@ -4,6 +4,7 @@ import type { RoomModel, SpeakerId, SpeakerPos } from './room';
 import { seatPoint } from './modes-calc';
 import { speedOfSound } from './modes';
 import { LAYOUT_CHANNELS, autoPlace, azimuthDeg, channelRule, distance3d, elevationDeg, isAuro, rate, trueElevationDeg, type ChannelRule, type Status } from './speakers';
+import { ceilingAt, insideRoom, type RoomShape, type SlopeSide } from './shape';
 import { SURFACES, reflectionDelay, reflectionPoint, seatPositions, sightlines, surfaceAxes, surfacePlane, type Seat } from './seating';
 
 const WORST: Record<Status, number> = { ok: 0, warn: 1, bad: 2 };
@@ -66,6 +67,56 @@ export interface SpeakerResult {
   distance: number;
 }
 
+export interface Reflection {
+  id: SpeakerId;
+  group: ChannelRule['group'];
+  surface: (typeof SURFACES)[number];
+  /** gesetzt, wenn der Punkt auf einer Dachschräge liegt (surface ist dann 'ceiling') */
+  slope?: SlopeSide;
+  point: SpeakerPos;
+  /** Umweg gegenüber dem Direktschall in m */
+  extra: number;
+  /** Bereich über alle Plätze in den beiden Flächen-Achsen (bei Schrägen: x und y) */
+  area: { a: { min: number; max: number }; b: { min: number; max: number } };
+  /** nur bei Schrägen: Höhenbereich */
+  zSpan?: { min: number; max: number };
+}
+
+/**
+ * Erstreflexion an einer Dachschräge (Spiegelquellen-Verfahren wie an den ebenen Flächen).
+ * Ebene der Schräge in der Schnittebene (u = Abstand zur Wand, z): durch (0 | Kniestock) und (Tiefe | Raumhöhe).
+ * Normale in den Raum: n = (H − Kniestock, −Tiefe) / Länge. Der Hörer wird an der Ebene gespiegelt, die Verbindung
+ * Lautsprecher → Spiegelbild schneidet die Ebene im Reflexionspunkt. Gültig nur, wenn der Punkt auf der Schräge liegt
+ * (0 ≤ u ≤ Tiefe, dort ist sie die Decke) und nicht in einer Aussparung.
+ */
+export function slopeReflection(spk: SpeakerPos, lis: SpeakerPos, sl: { side: SlopeSide; knee: number; depth: number }, room: { length: number; width: number; height: number }, shape: RoomShape): SpeakerPos | null {
+  const H = room.height;
+  const len = Math.hypot(H - sl.knee, sl.depth);
+  if (len < 1e-9) return null;
+  const nu = (H - sl.knee) / len;
+  const nz = -sl.depth / len;
+  const u = (q: SpeakerPos) => (sl.side === 'left' ? q.y : sl.side === 'right' ? room.width - q.y : sl.side === 'front' ? q.x : room.length - q.x);
+  const dist = (q: SpeakerPos) => u(q) * nu + (q.z - sl.knee) * nz;
+  const ds = dist(spk);
+  const dl = dist(lis);
+  if (ds < REFLECTION_MIN_GAP || dl <= 0) return null;
+  const t = ds / (ds + dl);
+  const p = { x: spk.x + (lis.x - spk.x) * t, y: spk.y + (lis.y - spk.y) * t, z: spk.z + (lis.z - spk.z) * t };
+  // auf der Ebene: z aus u bestimmen (t ist für Lautsprecher → Spiegelbild, nicht → Hörer; daher aus der Spiegelung neu rechnen)
+  const mirror = { u: u(lis) - 2 * dl * nu, z: lis.z - 2 * dl * nz };
+  const pu = u(spk) + (mirror.u - u(spk)) * t;
+  const pz = spk.z + (mirror.z - spk.z) * t;
+  // die Koordinate längs der Wand ändert sich bei der Spiegelung nicht → aus p übernehmen
+  const along = sl.side === 'left' || sl.side === 'right' ? { y: sl.side === 'left' ? pu : room.width - pu, x: p.x } : { x: sl.side === 'front' ? pu : room.length - pu, y: p.y };
+  const q = { x: along.x, y: along.y, z: pz };
+  if (pu < -1e-6 || pu > sl.depth + 1e-6) return null;
+  if (q.x < 0 || q.x > room.length || q.y < 0 || q.y > room.width) return null;
+  // dort muss diese Schräge die Decke sein (keine andere niedriger) und keine Aussparung liegen
+  if (Math.abs(ceilingAt(room, shape, q.x, q.y) - q.z) > 0.01) return null;
+  if (!insideRoom(room, shape, { ...q, z: q.z - 0.01 })) return null;
+  return q;
+}
+
 export function placementInput(m: RoomModel) {
   const mlp = seatPoint(m);
   return {
@@ -74,6 +125,7 @@ export function placementInput(m: RoomModel) {
     frontPlaneX: Math.max(SPEAKER_INSET, m.screen.wallGap / 2),
     listenerZ: m.speakers.listenerHeight ?? m.seat.eyeHeight,
     inset: SPEAKER_INSET,
+    shape: m.shape,
   };
 }
 
@@ -116,21 +168,43 @@ export function computeSpeakers(m: RoomModel) {
     }, 'ok')]),
   ) as Record<string, Status>;
 
-  // Erstreflexionen aller Lautsprecher an allen sechs Raumflächen: Punkt für den MLP und Bereich über alle Plätze
+  // Erstreflexionen aller Lautsprecher an allen sechs Raumflächen (bei Schrägen zusätzlich an den Schrägflächen):
+  // Punkt für den MLP und Bereich über alle Plätze. Punkte, die nicht auf einer echten Fläche liegen
+  // (Wand über dem Kniestock, Decke über der Schräge, in einer Aussparung), fallen weg.
   const seatList = seats.map((st) => st.seat.pos);
-  const reflections = speakers.flatMap((sp) =>
+  const onSurface = (p: SpeakerPos, surface: (typeof SURFACES)[number]) => {
+    // 1 cm in den Raum hinein prüfen, damit der Rand einer Aussparung oder Schräge eindeutig ist
+    const q = { ...p };
+    const { axis, plane } = surfacePlane(surface, m.room);
+    q[axis] += plane === 0 ? 0.01 : -0.01;
+    return insideRoom(m.room, m.shape, q, 1e-6);
+  };
+  const flat = speakers.flatMap((sp) =>
     SURFACES.flatMap((surface) => {
       const { axis, plane } = surfacePlane(surface, m.room);
       // Lautsprecher an oder dicht vor dieser Fläche: Reflexion fällt mit dem Lautsprecher zusammen → keine Absorberstelle
       if (Math.abs(sp.pos[axis] - plane) < REFLECTION_MIN_GAP) return [];
       const p = reflectionPoint(sp.pos, mlp, surface, m.room);
-      if (!p) return [];
+      if (!p || !onSurface(p, surface)) return [];
       const [a, b] = surfaceAxes(surface);
-      const pts = seatList.map((lis) => reflectionPoint(sp.pos, lis, surface, m.room)).filter((q): q is SpeakerPos => q !== null);
+      const pts = seatList.map((lis) => reflectionPoint(sp.pos, lis, surface, m.room)).filter((q): q is SpeakerPos => q !== null && onSurface(q, surface));
       const span = (k: 'x' | 'y' | 'z') => ({ min: Math.min(...pts.map((q) => q[k])), max: Math.max(...pts.map((q) => q[k])) });
-      return [{ id: sp.id, group: sp.rule.group, surface, point: p, extra: reflectionDelay(sp.pos, mlp, p), area: { a: span(a), b: span(b) } }];
+      return [{ id: sp.id, group: sp.rule.group, surface, point: p, extra: reflectionDelay(sp.pos, mlp, p), area: { a: span(a), b: span(b) } } as Reflection];
     }),
   );
+  const sloped = speakers.flatMap((sp) =>
+    m.shape.slopes.flatMap((sl) => {
+      const p = slopeReflection(sp.pos, mlp, sl, m.room, m.shape);
+      if (!p) return [];
+      const pts = seatList.map((lis) => slopeReflection(sp.pos, lis, sl, m.room, m.shape)).filter((q): q is SpeakerPos => q !== null);
+      const span = (k: 'x' | 'y' | 'z') => ({ min: Math.min(...pts.map((q) => q[k])), max: Math.max(...pts.map((q) => q[k])) });
+      return [{ id: sp.id, group: sp.rule.group, surface: 'ceiling', slope: sl.side, point: p, extra: reflectionDelay(sp.pos, mlp, p), area: { a: span('x'), b: span('y') }, zSpan: span('z') } as Reflection];
+    }),
+  );
+  const reflections = [...flat, ...sloped];
+
+  /** Lautsprecher, die nicht in der Luft des Raums stehen (z. B. von Hand in eine Schräge oder Aussparung gesetzt) */
+  const outside = speakers.filter((sp) => !insideRoom(m.room, m.shape, sp.pos, 0.01)).map((sp) => sp.id);
 
   return {
     mlp,
@@ -139,6 +213,7 @@ export function computeSpeakers(m: RoomModel) {
     seats,
     worstBySpeaker,
     reflections,
+    outside,
     sightlines: sightlines(m),
     format: isAuro(layout) ? ('auro' as const) : ('dolby' as const),
     checks: {
