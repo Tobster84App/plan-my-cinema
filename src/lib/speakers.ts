@@ -13,7 +13,7 @@
  */
 import guidelines from '../../data/speaker-guidelines.json';
 import auro from '../../data/auro-guidelines.json';
-import { AURO_LAYOUTS, type SpeakerId, type SpeakerLayout, type SpeakerPos } from './room';
+import { AURO_LAYOUTS, SPEAKER_IDS, type SpeakerId, type SpeakerLayout, type SpeakerPos } from './room';
 import { degToRad, radToDeg } from './units';
 import { ceilingAt, type RoomShape } from './shape';
 
@@ -308,4 +308,10 @@ export function autoPlace(rule: ChannelRule, i: PlacementInput): SpeakerPos {
   if (rule.measure === 'elevation') return placeOverhead(rule.target, rule.id === 'T' ? 0 : rule.side === 0 ? 1 : rule.side, i);
   if (rule.measure === 'height') return placeHeight(rule.side * (rule.azTarget ?? 0), rule.target, i);
   return placeOnWalls(rule.side * rule.target, i);
+}
+
+/** Partner auf der anderen Seite (Ltf ↔ Rtf, HL ↔ HR, HLs ↔ HRs); Mitte (C, HC, T) bleibt. */
+export function mirrorId(id: SpeakerId): SpeakerId {
+  const m = id.startsWith('HL') ? 'HR' + id.slice(2) : id.startsWith('HR') ? 'HL' + id.slice(2) : id.startsWith('L') ? 'R' + id.slice(1) : id.startsWith('R') ? 'L' + id.slice(1) : id;
+  return (SPEAKER_IDS as readonly string[]).includes(m) ? (m as SpeakerId) : id;
 }

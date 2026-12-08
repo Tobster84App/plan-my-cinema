@@ -137,3 +137,15 @@ describe('Leinwand ohne AT-Tuch (L/C/R automatisch neben bzw. unter die Leinwand
     expect(sanitizeRoom({ version: 9 }).speakers.atScreen).toBe(true);
   });
 });
+
+describe('mirrorId (Seitenansicht: L und R wandern zusammen)', () => {
+  it('tauscht links und rechts, Mitte bleibt', async () => {
+    const { mirrorId } = await import('../src/lib/speakers');
+    expect(mirrorId('Ltf')).toBe('Rtf');
+    expect(mirrorId('Rrs')).toBe('Lrs');
+    expect(mirrorId('HL')).toBe('HR');
+    expect(mirrorId('HRs')).toBe('HLs');
+    expect(mirrorId('C')).toBe('C');
+    expect(mirrorId('T')).toBe('T');
+  });
+});

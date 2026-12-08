@@ -135,6 +135,12 @@ Hosting: ALL-INKL (Tarif PrivatPlus, Server in Deutschland, AVV vorhanden). Depl
 
 **Später:** mehrere Raumvarianten, Capacitor-App, ggf. DTS:X.
 
+**M3i – Lautsprecher per Finger/Maus verschieben** (fertig, 2026-12-08)
+- Draufsicht (Lautsprecher-Planer und Assistent): Lautsprecher ziehen, Farbe und alle Prüfungen rechnen live mit; gestrichelter „Vorschlag“, „Zurück zum Vorschlag“, „Alle zurück zum Vorschlag“
+- Seitenansicht: Höhe und Abstand zur Leinwand; linker und rechter Partner wandern zusammen (`mirrorId` in `src/lib/speakers.ts`)
+- Kein neues Raumformat: nutzt die vorhandenen `speakers.overrides` (Raummodell v13 bleibt); Zahlenfelder bei „Verschieben“ bleiben für Zentimeter-Genauigkeit und Tastatur
+- Erklärtext „Der Lautsprecher passt nicht an die ideale Stelle?“ (DE/EN)
+
 ## Entscheidungen
 - 2026-11-24: Startadresse `/` leitet der Server (`.htaccess`, 302) direkt nach Browsersprache weiter: erste Sprache Deutsch oder keine Angabe → `/de/`, sonst → `/en/`; `Vary: Accept-Language`. Die noindex-Zwischenseite `index.html` bleibt nur als Rückfall, falls mod_rewrite fehlt. In der Search Console erscheinen die Startadressen danach als „Seite mit Weiterleitung“ statt „noindex“.
 - 2026-11-22: Alle Texte in einfacher Sprache („für 10-Jährige“), DE/EN: Seitentexte mit aufklappbarem Kasten „Für Technik-Fans“ (Formeln, Normen, Quellen unverändert), Rechner-Beschriftungen/Hinweise vereinfacht; Fachwörter aus Datenblättern (Gain, Throw Ratio, Lens Shift, Lumen) bleiben mit Erklärung. Datenschutz/Impressum unverändert.
@@ -154,6 +160,7 @@ Hosting: ALL-INKL (Tarif PrivatPlus, Server in Deutschland, AVV vorhanden). Depl
 - Normangaben: 14 fL = SMPTE ST 431-1 (48 cd/m²); 30° = SMPTE EG 18-1994 (2003 zurückgezogen); THX 36° vom entferntesten Sitz, THX-TV-Regel 0,835 ≈ 40°
 
 ## Offen
+- Vereinfachung (Inhaber, 08.12.2026, Bildvorschau freigegeben): A wichtigste Felder sichtbar, Rest unter „Mehr Einstellungen“; B Ergebnis oben; C Pegel „Alle Lautsprecher gleich“; D Erklärungen einfacher (Inhalt bleibt); E Startseite mit Assistent als Haupteinstieg, Einheiten/Sprache ins Menü. „Gemessen mit 1 W/2,83 V“ bleibt sichtbar.
 - Lautsprecherdaten: ältere Modelle der übrigen Hersteller über das Webarchiv (Quadral erledigt)
 - Projektordaten: Hisense (502); Definition des Lens Shift bei XGIMI ungeprüft, LG im Handbuch nicht angegeben (JVC, Epson: ganze Bildhöhe; Sony, BenQ, Valerion: halbe Bildhöhe → halbiert) (manuals.jvckenwood.com gesperrt, files.support.epson.com 403, Handbuch-Links bei Epson/BenQ nicht gefunden)
 - Analytics: vorerst keine

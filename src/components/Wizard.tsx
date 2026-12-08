@@ -30,7 +30,8 @@ import { SideView, TopView } from './RoomViews';
 import { RoomTools } from './RoomTools';
 import { ASPECTS, MANUFACTURERS, PROJECTORS, aspectValue } from './screen-options';
 import { SeatingFields } from './SeatingFields';
-import { STATUS_COLOR, STATUS_ICON, SpeakerTopView } from './SpeakerViews';
+import { DragBar, STATUS_COLOR, STATUS_ICON, SpeakerTopView } from './SpeakerViews';
+import { useSpeakerDrag } from './useSpeakerDrag';
 
 const STEPS = 6;
 const PARAM = 'schritt';
@@ -91,6 +92,7 @@ export default function Wizard({ lang }: { lang: Lang }) {
   const m = room.value;
   const u = units.value;
   const sum = useMemo(() => wizardSummary(m), [m]);
+  const spDrag = useSpeakerDrag(m, sum.speakersResult);
   const box = isBox(m);
   const sim = useBassSim(m, !box && (step === 2 || step === 5));
   const simSpread = sim.result && sim.status === 'done' ? seatSpreadFromSim(sim.result) : null;
@@ -481,7 +483,9 @@ export default function Wizard({ lang }: { lang: Lang }) {
           </div>
           <figure class="plan">
             <figcaption>{ts.topView}</figcaption>
-            <SpeakerTopView m={m} r={sp} selected={mlpIndex} lang={lang} units={u} t={ts} />
+            <p class="hint">{ts.dragHint}</p>
+            <SpeakerTopView m={m} r={sp} selected={mlpIndex} lang={lang} units={u} t={ts} drag={spDrag} />
+            <DragBar r={sp} res={sp.seats[mlpIndex].results} drag={spDrag} t={ts} />
           </figure>
           {DetailLink('speakers')}
         </section>

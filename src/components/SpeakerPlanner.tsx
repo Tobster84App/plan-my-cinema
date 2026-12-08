@@ -13,7 +13,8 @@ import { ShapeFields } from './ShapeFields';
 import { NumberField } from './NumberField';
 import { RoomTools } from './RoomTools';
 import { SeatingFields } from './SeatingFields';
-import { REFL_GROUPS, STATUS_COLOR, STATUS_ICON, SpeakerSideView, SpeakerTopView, inReflGroup, type ReflGroup } from './SpeakerViews';
+import { REFL_GROUPS, STATUS_COLOR, STATUS_ICON, SpeakerSideView, SpeakerTopView, inReflGroup, DragBar, type ReflGroup } from './SpeakerViews';
+import { useSpeakerDrag } from './useSpeakerDrag';
 import { seatKey, surfaceAxes } from '../lib/seating';
 
 export default function SpeakerPlanner({ lang }: { lang: Lang }) {
@@ -23,6 +24,7 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
   const m = room.value;
   const u = units.value;
   const r = useMemo(() => computeSpeakers(m), [m]);
+  const drag = useSpeakerDrag(m, r);
   // Bei Auro heißen Lrs/Rrs „Back“ (Lb/Rb)
   const t = r.format === 'auro' ? { ...t0, names: { ...t0.names, ...t0.auroNames } } : t0;
   const fmtName = t.layoutGroups[r.format];
@@ -65,6 +67,7 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
       const cur = r.speakers.find((s) => s.id === id)!.pos;
       d.speakers.overrides[id] = { ...cur, ...(d.speakers.overrides[id] ?? {}), [key]: v };
     });
+
 
   return (
     <div class="calc">
@@ -177,7 +180,9 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
 
         <figure class="chart">
           <h2>{t.topView}</h2>
-          <SpeakerTopView m={m} r={r} selected={sel} refl={refl} cone={coneRow} lang={lang} units={u} t={t} />
+          <p class="hint">{t.dragHint}</p>
+          <SpeakerTopView m={m} r={r} selected={sel} refl={refl} cone={coneRow} lang={lang} units={u} t={t} drag={drag} />
+          <DragBar r={r} res={seatRes.results} drag={drag} t={t} />
           <div class="legend">
             <span><i class="swatch" style={{ background: 'var(--info)', borderRadius: '50%' }} />{t.legendMlp}</span>
             <span><i class="swatch" style={{ background: 'var(--fg)' }} />{t.legendScreen}</span>
@@ -188,7 +193,8 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
 
         <figure class="chart">
           <h2>{t.sideView}</h2>
-          <SpeakerSideView m={m} r={r} selected={sel} refl={refl} lang={lang} units={u} t={t} />
+          <p class="hint">{t.dragSideHint}</p>
+          <SpeakerSideView m={m} r={r} selected={sel} refl={refl} lang={lang} units={u} t={t} drag={drag} />
         </figure>
 
         <figure class="chart">

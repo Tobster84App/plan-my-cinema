@@ -1,8 +1,9 @@
 /** Draufsicht und Seitenansicht für den Lautsprecher-Planer (maßstäblich, Breite passt sich an). */
+import { useRef, useState } from 'preact/hooks';
 import { fmtLength, fmtNum, type Lang } from '../lib/format';
-import type { RoomModel } from '../lib/room';
+import type { RoomModel, SpeakerId, SpeakerPos } from '../lib/room';
 import type { SpeakerResult, SpeakersResult } from '../lib/speakers-calc';
-import type { Status } from '../lib/speakers';
+import { mirrorId, type Status } from '../lib/speakers';
 import { surfaceAxes, surfacePlane, type Surface } from '../lib/seating';
 import type { AimingResult } from '../lib/aiming';
 import type { UnitSystem } from '../lib/units';
@@ -67,6 +68,101 @@ interface Props {
   lang: Lang;
   units: UnitSystem;
   t: SpeakersDict;
+  /** Lautsprecher per Ziehen verschieben (ohne Angabe: nur Anzeige) */
+  drag?: DragOpts;
+}
+
+export interface DragOpts {
+  /** neue Lage in m (nur die gezogenen Achsen) */
+  onMove: (id: SpeakerId, p: Partial<SpeakerPos>) => void;
+  /** angetippter bzw. gezogener Lautsprecher */
+  active: SpeakerId | null;
+  onPick: (id: SpeakerId | null) => void;
+  /** automatisch vorgeschlagene Lage (für den gestrichelten „Vorschlag“) */
+  auto: Partial<Record<SpeakerId, SpeakerPos>>;
+}
+
+const cm = (v: number) => Math.round(v * 100) / 100;
+const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+
+/** Ziehen mit Maus, Finger oder Stift. Umrechnung Bildschirm → Raum über die Größe des SVG im Layout. */
+function useSvgDrag(toRoom: (px: number, py: number) => { a: number; b: number }, move: (id: SpeakerId, a: number, b: number) => void, done: (id: SpeakerId) => void) {
+  const svg = useRef<SVGSVGElement>(null);
+  // gerade gezogener Lautsprecher: nur im Bild markieren; die Leiste darunter erscheint erst beim Loslassen,
+  // sonst verschiebt sie das Bild während des Ziehens
+  const [dragging, setDragging] = useState<SpeakerId | null>(null);
+  const st = useRef<{ id: SpeakerId; da: number; db: number; pid: number } | null>(null);
+  const frame = useRef(0);
+  const top = useRef(0);
+  const at = (e: PointerEvent) => {
+    let r = svg.current!.getBoundingClientRect();
+    // Ändert sich die Seite oberhalb (z. B. Hinweistext nach der ersten Änderung), rutscht das Bild weg: zurückscrollen,
+    // damit der Lautsprecher unter dem Finger bleibt
+    if (st.current && Math.abs(r.top - top.current) > 0.5) {
+      window.scrollBy(0, r.top - top.current);
+      r = svg.current!.getBoundingClientRect();
+    }
+    top.current = r.top;
+    const vb = svg.current!.viewBox.baseVal;
+    return toRoom(((e.clientX - r.left) * vb.width) / r.width, ((e.clientY - r.top) * vb.height) / r.height);
+  };
+  const start = (id: SpeakerId, a0: number, b0: number) => (e: PointerEvent) => {
+    if (e.button !== 0 || !svg.current) return;
+    e.preventDefault();
+    top.current = svg.current.getBoundingClientRect().top;
+    const p = at(e);
+    st.current = { id, da: a0 - p.a, db: b0 - p.b, pid: e.pointerId };
+    setDragging(id);
+    try {
+      svg.current.setPointerCapture(e.pointerId);
+    } catch {
+      /* ältere Browser */
+    }
+  };
+  const onPointerMove = (e: PointerEvent) => {
+    const d = st.current;
+    if (!d || e.pointerId !== d.pid) return;
+    e.preventDefault();
+    const p = at(e);
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => move(d.id, p.a + d.da, p.b + d.db));
+  };
+  const end = (e: PointerEvent) => {
+    if (!st.current || e.pointerId !== st.current.pid) return;
+    const id = st.current.id;
+    st.current = null;
+    setDragging(null);
+    done(id);
+  };
+  return { svg, start, dragging, svgProps: { onPointerMove, onPointerUp: end, onPointerCancel: end } };
+}
+
+/** Greiffläche + Markierung des aktiven Lautsprechers */
+function Grab({ cx, cy, active, label, onDown, onPick }: { cx: number; cy: number; active: boolean; label: string; onDown: (e: PointerEvent) => void; onPick: () => void }) {
+  return (
+    <g>
+      {active && <circle cx={cx} cy={cy} r="13" fill="none" stroke="var(--fg)" stroke-width="2" pointer-events="none" />}
+      <circle
+        cx={cx}
+        cy={cy}
+        r="18"
+        fill="transparent"
+        style={{ cursor: 'grab', touchAction: 'none' }}
+        tabIndex={0}
+        role="button"
+        aria-label={label}
+        onPointerDown={onDown}
+        // SVG-Formen kennen touch-action nicht überall: Scrollen beim Greifen hier verhindern (Listener am Element ist nicht passiv)
+        onTouchStart={(e) => e.preventDefault()}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onPick();
+          }
+        }}
+      />
+    </g>
+  );
 }
 
 const P = { l: 14, r: 14, t: 14, b: 30 };
@@ -89,7 +185,7 @@ function Marker({ s, cx, cy, t, lang, side = false }: { s: SpeakerResult; cx: nu
   );
 }
 
-export function SpeakerTopView({ m, r, selected, refl, cone, lang, units, t }: Props) {
+export function SpeakerTopView({ m, r, selected, refl, cone, lang, units, t, drag }: Props) {
   const [ref, W] = useWidth();
   const P = { l: 14, r: 14, t: 18, b: 44 }; // unten Platz für Kürzel der Overheads + Achse
   const L = m.room.length;
@@ -103,9 +199,17 @@ export function SpeakerTopView({ m, r, selected, refl, cone, lang, units, t }: P
   const scrX = m.screen.wallGap;
   const step = units === 'imperial' ? 0.3048 * (L > 6 ? 4 : 2) : 1;
   const seat = r.seats[selected] ?? r.seats[0];
+  const dz = useSvgDrag(
+    (px, py) => ({ a: (px - P.l) / s, b: Wr - (py - P.t) / s }),
+    (id, a, b) => drag?.onMove(id, { x: cm(clamp(a, 0, L)), y: cm(clamp(b, 0, Wr)) }),
+    (id) => drag?.onPick(id),
+  );
+  const actId = dz.dragging ?? drag?.active;
+  const act = actId ? r.speakers.find((q) => q.id === actId) : undefined;
+  const ghost = act && drag?.auto[act.id];
   return (
     <div ref={ref}>
-      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={t.svgTop}>
+      <svg ref={dz.svg} viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={t.svgTop} {...(drag ? dz.svgProps : {})}>
         <g class="grid">
           {Array.from({ length: Math.floor(L / step) + 1 }, (_, i) => i * step).map((v) => (
             <g key={v}>
@@ -168,9 +272,21 @@ export function SpeakerTopView({ m, r, selected, refl, cone, lang, units, t }: P
             const res = seat.results.find((x) => x.id === sp.id)!;
             return <line key={`l${sp.id}`} x1={x(seat.seat.pos.x)} y1={y(seat.seat.pos.y)} x2={x(sp.pos.x)} y2={y(sp.pos.y)} stroke={STATUS_COLOR[res.status]} stroke-width="1" opacity="0.45" />;
           })}
+        {/* Vorschlag: wo der Planer den gerade gewählten Lautsprecher hinstellen würde */}
+        {act && ghost && Math.hypot(ghost.x - act.pos.x, ghost.y - act.pos.y) > 0.02 && (
+          <g pointer-events="none">
+            <line x1={x(ghost.x)} y1={y(ghost.y)} x2={x(act.pos.x)} y2={y(act.pos.y)} stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <circle cx={x(ghost.x)} cy={y(ghost.y)} r="8" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3" />
+            <text x={x(ghost.x)} y={y(ghost.y) + 20} text-anchor="middle" style={{ fill: 'var(--muted)', fontSize: '10px' }}>{t.dragSuggestion}</text>
+          </g>
+        )}
         {r.speakers.map((sp) => (
           <Marker key={sp.id} s={{ ...sp, ...seat.results.find((x) => x.id === sp.id)! }} cx={x(sp.pos.x)} cy={y(sp.pos.y)} t={t} lang={lang} />
         ))}
+        {drag &&
+          r.speakers.map((sp) => (
+            <Grab key={`g${sp.id}`} cx={x(sp.pos.x)} cy={y(sp.pos.y)} active={actId === sp.id} label={t.dragLabel(t.names[sp.id], sp.id)} onPick={() => drag.onPick(sp.id)} onDown={dz.start(sp.id, sp.pos.x, sp.pos.y)} />
+          ))}
         {r.seats.map((st, i) => (
           <g key={`seat${i}`}>
             <title>{`${st.seat.isMlp ? t.mlpLabel : t.seatLabel(st.seat.row, st.seat.index)}${st.seat.moved ? ` (${t.seatMoved})` : ''}`}</title>
@@ -185,7 +301,7 @@ export function SpeakerTopView({ m, r, selected, refl, cone, lang, units, t }: P
   );
 }
 
-export function SpeakerSideView({ m, r, selected, refl, lang, units, t }: Props) {
+export function SpeakerSideView({ m, r, selected, refl, lang, units, t, drag }: Props) {
   const [ref, W] = useWidth();
   const L = m.room.length;
   const Hr = m.room.height;
@@ -195,9 +311,21 @@ export function SpeakerSideView({ m, r, selected, refl, lang, units, t }: Props)
   const z = (v: number) => P.t + (Hr - v) * s;
   const over = r.speakers.filter((sp) => sp.rule.measure !== 'azimuth');
   const ear = r.mlp.z;
+  // L und R liegen übereinander: Ziehen verschiebt beide (Länge und Höhe), die Seite bleibt
+  const dz = useSvgDrag(
+    (px, py) => ({ a: (px - P.l) / s, b: Hr - (py - P.t) / s }),
+    (id, a, b) => {
+      const p = { x: cm(clamp(a, 0, L)), z: cm(clamp(b, 0, Hr)) };
+      drag?.onMove(id, p);
+      const mid = mirrorId(id);
+      if (mid !== id && r.speakers.some((q) => q.id === mid)) drag?.onMove(mid, p);
+    },
+    (id) => drag?.onPick(id),
+  );
+  const actId = dz.dragging ?? drag?.active;
   return (
     <div ref={ref}>
-      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={t.svgSide}>
+      <svg ref={dz.svg} viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={t.svgSide} {...(drag ? dz.svgProps : {})}>
         <rect x={x(0)} y={z(Hr)} width={L * s} height={Hr * s} fill="none" stroke="var(--line-strong)" stroke-width="2" />
         <SideShape m={m} sx={x} sz={z} yAt={r.mlp.y} />
         <line x1={x(0)} x2={x(L)} y1={z(ear)} y2={z(ear)} stroke="var(--line)" stroke-dasharray="4 4" />
@@ -210,6 +338,9 @@ export function SpeakerSideView({ m, r, selected, refl, lang, units, t }: Props)
               <line x1={x(r.mlp.x)} y1={z(ear)} x2={x(sp.pos.x)} y2={z(sp.pos.z)} stroke={STATUS_COLOR[sp.status]} stroke-width="1.5" />
               <Marker s={sp} cx={x(sp.pos.x)} cy={z(sp.pos.z) + 9} t={t} lang={lang} side />
               <text x={x(sp.pos.x)} y={z(sp.pos.z) + 34} text-anchor="middle" style={{ fontSize: '11px' }}>{fmtNum(sp.elevation, 0, lang)}°</text>
+              {drag && (
+                <Grab cx={x(sp.pos.x)} cy={z(sp.pos.z) + 9} active={actId === sp.id || actId === mirrorId(sp.id)} label={t.dragLabel(t.names[sp.id], sp.id)} onPick={() => drag.onPick(sp.id)} onDown={dz.start(sp.id, sp.pos.x, sp.pos.z)} />
+              )}
             </g>
           ))}
         {/* Sichtlinien der hinteren Reihen zur Bildunterkante */}
@@ -245,4 +376,30 @@ export function SpeakerSideView({ m, r, selected, refl, lang, units, t }: Props)
       </svg>
     </div>
   );
+}
+
+/** Leiste unter der Draufsicht: gewählter Lautsprecher, Bewertung, zurück zum Vorschlag. */
+export function DragBar({ r, res, drag, t }: { r: SpeakersResult; res: SpeakersResult['seats'][number]['results']; drag: DragOpts & { reset: (id: SpeakerId) => void; resetAll: () => void }; t: SpeakersDict }) {
+  const sp = drag.active ? r.speakers.find((q) => q.id === drag.active) : undefined;
+  const st = sp ? res.find((x) => x.id === sp.id) : undefined;
+  if (sp && st)
+    return (
+      <div class="drag-bar" aria-live="polite">
+        <span>
+          <strong>{t.dragNow(t.names[sp.id], sp.id)}</strong> · <span style={{ color: STATUS_COLOR[st.status] }}>{STATUS_ICON[st.status]} {t[st.status]}</span>
+          {sp.manual && <> · {t.manual}</>}
+        </span>
+        <span class="presets">
+          {sp.manual && <button type="button" class="btn small" onClick={() => drag.reset(sp.id)}>↺ {t.dragBack}</button>}
+          <button type="button" class="btn small ghost" onClick={() => drag.onPick(null)}>{t.done}</button>
+        </span>
+      </div>
+    );
+  if (r.speakers.some((q) => q.manual))
+    return (
+      <p style={{ margin: '6px 0 0' }}>
+        <button type="button" class="btn small ghost" onClick={drag.resetAll}>↺ {t.dragAllBack}</button>
+      </p>
+    );
+  return null;
 }
