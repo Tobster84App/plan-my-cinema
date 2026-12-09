@@ -24,3 +24,16 @@ export function TopResult({ k, children, link }: { k: string; children: Componen
     </div>
   );
 }
+
+/** Eingeklapptes Ergebnis-Kästchen. `badge` (✓/!/✕ mit Wort) steht in der Überschrift, damit eine Warnung auch zugeklappt sichtbar bleibt. */
+export function Fold({ title, badge, kind = 'chart', children }: { title: string; badge?: ComponentChildren; kind?: 'chart' | 'card'; children: ComponentChildren }) {
+  return (
+    <details class={`fold ${kind}`}>
+      <summary>
+        <h2>{title}</h2>
+        {badge && <span class="fold-badge">{badge}</span>}
+      </summary>
+      <div class="fold-body">{children}</div>
+    </details>
+  );
+}

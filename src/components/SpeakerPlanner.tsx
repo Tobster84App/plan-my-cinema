@@ -15,7 +15,7 @@ import { RoomTools } from './RoomTools';
 import { SeatingFields } from './SeatingFields';
 import { REFL_GROUPS, STATUS_COLOR, STATUS_ICON, SpeakerSideView, SpeakerTopView, inReflGroup, DragBar, type ReflGroup } from './SpeakerViews';
 import { useSpeakerDrag } from './useSpeakerDrag';
-import { More, TopResult } from './More';
+import { Fold, More, TopResult } from './More';
 import { seatKey, surfaceAxes } from '../lib/seating';
 
 export default function SpeakerPlanner({ lang }: { lang: Lang }) {
@@ -52,6 +52,13 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
   const [reflId, setReflId] = useState<string | null>(null);
   const refl = { group: reflGroup, id: reflId != null && r.speakers.some((s) => s.id === reflId) ? reflId : null };
   const reflRows = r.reflections.filter((x) => inReflGroup(x.surface, refl.group) && (refl.id == null || x.id === refl.id));
+  type St = 'ok' | 'warn' | 'bad';
+  const worst = (l: St[]): St => (l.includes('bad') ? 'bad' : l.includes('warn') ? 'warn' : 'ok');
+  const badge = (st: St) => <b style={{ color: STATUS_COLOR[st] }}>{STATUS_ICON[st]} {t[st]}</b>;
+  const ck = r.checks;
+  const checksOk =
+    (ck.rearHeightFactor == null || ck.rearHeightFactor <= ck.rearHeightMax + 1e-9) &&
+    (ck.overheadFactor == null || (ck.overheadFactor >= ck.overheadRange.min - 1e-9 && ck.overheadFactor <= ck.overheadRange.max + 1e-9));
   const range = (a: { min: number; max: number }) => (a.max - a.min < 0.005 ? f(a.min) : `${f(a.min)} – ${f(a.max)}`);
   const setSeatPos = (key: 'x' | 'y', v: number) =>
     updateRoom((d) => {
@@ -328,8 +335,7 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
           {r.speakers.some((s) => s.id === 'C' && s.status !== 'ok') && <p class="sub">{t.cNote(fmtName)}</p>}
         </figure>
 
-        <figure class="chart">
-          <h2>{t.aimTitle}</h2>
+        <Fold title={t.aimTitle} badge={badge(worst(aiming.rows.map((a) => a.status)))}>
           <div class="tbl-wrap">
             <table class="data">
               <thead>
@@ -367,10 +373,9 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
             </select>
           </div>
           <p class="sub">{t.aimNote}</p>
-        </figure>
+        </Fold>
 
-        <figure class="chart">
-          <h2>{t.timeTitle(seatName)}</h2>
+        <Fold title={t.timeTitle(seatName)}>
           <p class="hint">{seatRes.seat.isMlp ? t.timeMlpNote : t.timeSeatSummary(ms(timing.dtSpan), `${fmtNum(timing.dbSpan, 1, lang)} dB`)}</p>
           <div class="tbl-wrap">
             <table class="data">
@@ -397,10 +402,9 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
             </table>
           </div>
           <p class="sub">{t.timeNote}</p>
-        </figure>
+        </Fold>
 
-        <div class="card">
-          <h2>{t.sightTitle}</h2>
+        <Fold kind="card" title={t.sightTitle} badge={r.sightlines.length ? badge(worst(r.sightlines.map((sl) => sl.status))) : undefined}>
           {r.sightlines.length === 0 ? (
             <p class="hint">{t.sightSingle}</p>
           ) : (
@@ -415,10 +419,9 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
             </ul>
           )}
           <p class="sub">{t.sightNote}</p>
-        </div>
+        </Fold>
 
-        <figure class="chart">
-          <h2>{t.reflTitle}</h2>
+        <Fold title={t.reflTitle}>
           <div class="row2" style={{ maxWidth: '520px' }}>
             <div class="f">
               <label for="refl-g">{t.reflFilter}</label>
@@ -470,10 +473,9 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
             </div>
           )}
           <p class="sub">{t.reflNote}</p>
-        </figure>
+        </Fold>
 
-        <div class="card">
-          <h2>{t.checksTitle}</h2>
+        <Fold kind="card" title={t.checksTitle} badge={badge(checksOk ? 'ok' : 'warn')}>
           <ul class="hints">
             {r.checks.rearHeightFactor != null && (
               <li style={{ color: r.checks.rearHeightFactor <= r.checks.rearHeightMax + 1e-9 ? undefined : 'var(--warn)' }}>
@@ -493,7 +495,7 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
             )}
             {r.checks.distanceSpread > 0.3 && <li>{t.distanceSpread(f(r.checks.distanceSpread))}</li>}
           </ul>
-        </div>
+        </Fold>
       </section>
     </div>
   );
