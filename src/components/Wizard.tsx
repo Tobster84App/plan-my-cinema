@@ -14,7 +14,7 @@ import { applyProjector } from '../lib/projectors';
 import { AURO_LAYOUTS, DOLBY_LAYOUTS, LEVEL_GROUPS, LIMITS, type LevelGroup, type LevelGroupSpec, type SensBasis, type SpeakerLayout, type Subwoofer } from '../lib/room';
 import { LAYOUT_CHANNELS } from '../lib/speakers';
 import type { Status } from '../lib/speakers';
-import { levelGroupOf } from '../lib/levels';
+import { groupsEqual, levelGroupOf, linkGroups } from '../lib/levels';
 import { channelRule } from '../lib/speakers';
 import { isBox } from '../lib/shape';
 import { seatSpreadFromSim } from '../lib/fdtd';
@@ -93,6 +93,9 @@ export default function Wizard({ lang }: { lang: Lang }) {
   const u = units.value;
   const sum = useMemo(() => wizardSummary(m), [m]);
   const spDrag = useSpeakerDrag(m, sum.speakersResult);
+  // „Alle Lautsprecher gleich“ (Schritt Pegel)
+  const [split, setSplit] = useState<true | null>(null);
+  const linked = split === null && groupsEqual(m.levels.groups);
   const box = isBox(m);
   const sim = useBassSim(m, !box && (step === 2 || step === 5));
   const simSpread = sim.result && sim.status === 'done' ? seatSpreadFromSim(sim.result) : null;
@@ -526,10 +529,19 @@ export default function Wizard({ lang }: { lang: Lang }) {
         <form class="panel" onSubmit={(e) => e.preventDefault()} autoComplete="off">
           {Sample()}
           <p class="hint">{tw.s5Intro}</p>
-          {LEVEL_GROUPS.filter((g) => used.has(g)).map((g) => (
-            GroupFields(g, tl.groups[g], m.levels.groups[g], tl.amp, (fn) => updateRoom((d) => fn(d.levels.groups[g])))
-          ))}
-          <p class="hint">{tw.sameForGroup}</p>
+          <div class="switch-row">
+            <button type="button" role="switch" aria-checked={linked} class={`toggle${linked ? ' on' : ''}`} onClick={() => (linked ? setSplit(true) : (setSplit(null), updateRoom((d) => void (d.levels.groups = linkGroups(d.levels.groups)))))}>
+              <span class="knob" />
+            </button>
+            <span>
+              <b>{tl.allSame}</b>
+              <span class="hint" style={{ display: 'block' }}>{linked ? tl.allSameOn : tl.allSameOff}</span>
+            </span>
+          </div>
+          {linked
+            ? GroupFields('all', tl.gAll, m.levels.groups.front, tl.amp, (fn) => updateRoom((d) => LEVEL_GROUPS.forEach((g) => fn(d.levels.groups[g]))))
+            : LEVEL_GROUPS.filter((g) => used.has(g)).map((g) => GroupFields(g, tl.groups[g], m.levels.groups[g], tl.amp, (fn) => updateRoom((d) => fn(d.levels.groups[g]))))}
+          {!linked && <p class="hint">{tw.sameForGroup}</p>}
           {GroupFields('sub', tl.gSub, m.levels.sub, tl.ampSub, (fn) => updateRoom((d) => fn(d.levels.sub)))}
           <details class="more">
             <summary>{tw.details}</summary>

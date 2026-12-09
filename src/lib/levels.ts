@@ -82,3 +82,16 @@ export function computeLevels(m: RoomModel, sp: SpeakersResult) {
   const worst = rows.reduce<(typeof rows)[number] | null>((w, x) => (!w || x.reserve < w.reserve ? x : w), null);
   return { target, rows, worst };
 }
+
+/** „Alle Lautsprecher gleich“: true, wenn alle Gruppen dieselben Lautsprecher- und Verstärkerdaten haben. */
+export function groupsEqual(groups: RoomModel['levels']['groups']): boolean {
+  const key = (g: RoomModel['levels']['groups'][LevelGroup]) => JSON.stringify([g.sens, g.basis, g.impedance, g.amp, g.modelId]);
+  const k = key(groups.front);
+  return key(groups.surround) === k && key(groups.height) === k;
+}
+
+/** Übernimmt die Daten einer Gruppe für alle Gruppen (beim Einschalten von „Alle Lautsprecher gleich“). */
+export function linkGroups(groups: RoomModel['levels']['groups'], from: LevelGroup = 'front'): RoomModel['levels']['groups'] {
+  const s = groups[from];
+  return { front: { ...s }, surround: { ...s }, height: { ...s } };
+}

@@ -6,10 +6,10 @@ import { UI } from '../i18n/ui';
 import { path } from '../i18n/routes';
 import { fmtLength, fmtNum, type Lang } from '../lib/format';
 import type { UnitSystem } from '../lib/units';
-import { computeLevels, DOLBY_CAL_RANGE, levelAtDistance, levelNeededAt, subLevels } from '../lib/levels';
+import { computeLevels, DOLBY_CAL_RANGE, groupsEqual, linkGroups, levelAtDistance, levelNeededAt, subLevels } from '../lib/levels';
 import { bassSources, seatPoint } from '../lib/modes-calc';
 import { speedOfSound } from '../lib/modes';
-import { DEFAULT_ROOM, LEVEL_GROUPS, LIMITS, type SensBasis, type SpeakerId } from '../lib/room';
+import { DEFAULT_ROOM, LEVEL_GROUPS, LIMITS, type LevelGroupSpec, type SensBasis, type SpeakerId } from '../lib/room';
 import { computeSpeakers } from '../lib/speakers-calc';
 import { initBrowserState, isSample, room, units, updateRoom } from '../state/room';
 import { NumberField } from './NumberField';
@@ -33,6 +33,33 @@ export default function LevelCalculator({ lang }: { lang: Lang }) {
   const subRow = sub.count ? { id: 'Sub', reserve: sub.reserve, status: sub.status } : null;
   const w = [r.worst, subRow].filter((x): x is NonNullable<typeof x> => !!x).reduce<{ id: string; reserve: number; status: 'ok' | 'warn' | 'bad' } | null>((a, x) => (!a || x.reserve < a.reserve ? x : a), null);
 
+  // „Alle Lautsprecher gleich“: an, solange alle Gruppen gleich sind, außer der Nutzer hat es ausgeschaltet
+  const [split, setSplit] = useState<true | null>(null);
+  const linked = split === null && groupsEqual(m.levels.groups);
+  function GroupBlock(id: string, legend: string, s: LevelGroupSpec, set: (fn: (x: LevelGroupSpec) => void) => void) {
+    return (
+      <fieldset key={id}>
+        <legend>{legend}</legend>
+        <SpeakerPicker id={`${id}-pick`} lang={lang} kind="main" spec={s} set={set} />
+        <div class="row2">
+          <NumberField id={`${id}-sens`} label={t.sens} value={s.sens} unit="dB" digits={1} onChange={(v) => set((x) => void (x.sens = v!))} lang={lang} min={LIMITS.sens[0]} max={LIMITS.sens[1]} />
+          <div class="f">
+            <label for={`${id}-basis`}>{t.basis}</label>
+            <select id={`${id}-basis`} value={s.basis} onChange={(e) => set((x) => void (x.basis = (e.target as HTMLSelectElement).value as SensBasis))}>
+              <option value="2v83">{t.basis283}</option>
+              <option value="1w">{t.basis1w}</option>
+            </select>
+          </div>
+        </div>
+        {/* Impedanz geht nur bei 2,83 V in die Rechnung ein (2,83² / Z = Leistung beim Messen) */}
+        <div class="row2">
+          {s.basis === '2v83' && <NumberField id={`${id}-imp`} label={t.impedance} value={s.impedance} unit="Ω" digits={1} onChange={(v) => set((x) => void (x.impedance = v!))} lang={lang} min={LIMITS.impedance[0]} max={LIMITS.impedance[1]} />}
+          <NumberField id={`${id}-amp`} label={t.amp} value={s.amp} unit="W" digits={0} onChange={(v) => set((x) => void (x.amp = v!))} lang={lang} min={LIMITS.amp[0]} max={LIMITS.amp[1]} />
+        </div>
+        {s.basis === '1w' && <p class="hint">{t.impNotNeeded}</p>}
+      </fieldset>
+    );
+  }
   const heroText = !w ? '' : w.status === 'ok' ? t.heroOk : w.status === 'warn' ? t.heroWarn(w.id, db(w.reserve)) : t.heroBad(w.id, db(-w.reserve));
 
   return (
@@ -46,31 +73,18 @@ export default function LevelCalculator({ lang }: { lang: Lang }) {
           <legend>{t.gTarget}</legend>
           <NumberField id="cal" label={t.calSpl} value={m.levels.calSpl} unit="dB" digits={1} onChange={(v) => updateRoom((d) => void (d.levels.calSpl = v!))} lang={lang} min={LIMITS.calSpl[0]} max={LIMITS.calSpl[1]} hint={t.calHint} />
         </fieldset>
-        {LEVEL_GROUPS.map((g) => {
-          const s = m.levels.groups[g];
-          return (
-            <fieldset key={g}>
-              <legend>{t.groups[g]}</legend>
-              <SpeakerPicker id={`${g}-pick`} lang={lang} kind="main" spec={s} set={(fn) => updateRoom((d) => fn(d.levels.groups[g]))} />
-              <div class="row2">
-                <NumberField id={`${g}-sens`} label={t.sens} value={s.sens} unit="dB" digits={1} onChange={(v) => updateRoom((d) => void (d.levels.groups[g].sens = v!))} lang={lang} min={LIMITS.sens[0]} max={LIMITS.sens[1]} />
-                <div class="f">
-                  <label for={`${g}-basis`}>{t.basis}</label>
-                  <select id={`${g}-basis`} value={s.basis} onChange={(e) => updateRoom((d) => void (d.levels.groups[g].basis = (e.target as HTMLSelectElement).value as SensBasis))}>
-                    <option value="2v83">{t.basis283}</option>
-                    <option value="1w">{t.basis1w}</option>
-                  </select>
-                </div>
-              </div>
-              {/* Impedanz geht nur bei 2,83 V in die Rechnung ein (2,83² / Z = Leistung beim Messen) */}
-              <div class="row2">
-                {s.basis === '2v83' && <NumberField id={`${g}-imp`} label={t.impedance} value={s.impedance} unit="Ω" digits={1} onChange={(v) => updateRoom((d) => void (d.levels.groups[g].impedance = v!))} lang={lang} min={LIMITS.impedance[0]} max={LIMITS.impedance[1]} />}
-                <NumberField id={`${g}-amp`} label={t.amp} value={s.amp} unit="W" digits={0} onChange={(v) => updateRoom((d) => void (d.levels.groups[g].amp = v!))} lang={lang} min={LIMITS.amp[0]} max={LIMITS.amp[1]} />
-              </div>
-              {s.basis === '1w' && <p class="hint">{t.impNotNeeded}</p>}
-            </fieldset>
-          );
-        })}
+        <div class="switch-row">
+          <button type="button" role="switch" aria-checked={linked} class={`toggle${linked ? ' on' : ''}`} onClick={() => (linked ? setSplit(true) : (setSplit(null), updateRoom((d) => void (d.levels.groups = linkGroups(d.levels.groups)))))}>
+            <span class="knob" />
+          </button>
+          <span>
+            <b>{t.allSame}</b>
+            <span class="hint" style={{ display: 'block' }}>{linked ? t.allSameOn : t.allSameOff}</span>
+          </span>
+        </div>
+        {linked
+          ? GroupBlock('all', t.gAll, m.levels.groups.front, (fn) => updateRoom((d) => LEVEL_GROUPS.forEach((g) => fn(d.levels.groups[g]))))
+          : LEVEL_GROUPS.map((g) => GroupBlock(g, t.groups[g], m.levels.groups[g], (fn) => updateRoom((d) => fn(d.levels.groups[g]))))}
         <p class="hint">{t.groupHint} <a href={path('speakers', lang)}>{t.planner}</a></p>
         <fieldset>
           <legend>{t.gSub}</legend>

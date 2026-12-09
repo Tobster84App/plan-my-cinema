@@ -3,6 +3,10 @@ import type { Lang } from '../lib/format';
 
 const de = {
   gTarget: 'Wie laut soll es werden?',
+  allSame: 'Alle Lautsprecher gleich',
+  allSameOn: 'Ausschalten, wenn vorne, hinten und oben verschiedene Modelle stehen.',
+  allSameOff: 'Einschalten übernimmt die Werte von „Front“ für alle.',
+  gAll: 'Deine Lautsprecher',
   calSpl: 'Einstellpegel am Hauptsitzplatz',
   calHint: 'Dolby empfiehlt 79–82 dB, je nach Raumgröße (gemessen mit einem Testrauschen). Die lautesten Filmstellen sind 20 dB lauter.',
   groups: { front: 'Front (L, C, R)', surround: 'Surround, Rear, Wides', height: 'Höhenlautsprecher' } as Record<string, string>,
@@ -101,6 +105,10 @@ const en: Dict = {
   qLoss: (db) => `The distance costs ${db}.`,
   qNote: 'Rule of thumb: twice the distance = 6 dB quieter. Worked out without walls – in a real room the walls bounce sound back, so your seat ends up a bit louder. How much depends on the room.',
   gTarget: 'How loud should it get?',
+  allSame: 'All speakers the same',
+  allSameOn: 'Switch off if the front, surround and height speakers are different models.',
+  allSameOff: 'Switching on copies the “Front” values to all speakers.',
+  gAll: 'Your speakers',
   calSpl: 'Setup level at the main seat',
   calHint: 'Dolby recommends 79–82 dB depending on room size (measured with a test noise). The loudest moments in a film are 20 dB louder.',
   groups: { front: 'Front (L, C, R)', surround: 'Surround, rear, wides', height: 'Height speakers' },

@@ -194,7 +194,7 @@ export const DEFAULT_ROOM: RoomModel = {
     groups: {
       front: { sens: 88, basis: '2v83', impedance: 8, amp: 100, modelId: null },
       surround: { sens: 88, basis: '2v83', impedance: 8, amp: 100, modelId: null },
-      height: { sens: 86, basis: '2v83', impedance: 8, amp: 100, modelId: null },
+      height: { sens: 88, basis: '2v83', impedance: 8, amp: 100, modelId: null },
     },
     sub: { sens: 88, basis: '2v83', impedance: 8, amp: 500, modelId: null },
     lfeBoost: 10,

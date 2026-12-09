@@ -81,3 +81,17 @@ describe('Abstandsgesetz (Rückrechnung)', () => {
     expect(levelAtDistance(85, 1, 0.5)).toBeCloseTo(91.021, 3);
   });
 });
+
+describe('Alle Lautsprecher gleich', () => {
+  it('erkennt gleiche Gruppen und übernimmt Front für alle', async () => {
+    const { groupsEqual, linkGroups } = await import('../src/lib/levels');
+    const a = { sens: 88, basis: '2v83' as const, impedance: 8, amp: 100, modelId: null };
+    const g = { front: { ...a }, surround: { ...a }, height: { ...a, sens: 86 } };
+    expect(groupsEqual(g)).toBe(false);
+    const l = linkGroups(g);
+    expect(groupsEqual(l)).toBe(true);
+    expect(l.height.sens).toBe(88);
+    l.height.sens = 90; // Kopien, keine gemeinsamen Objekte
+    expect(l.front.sens).toBe(88);
+  });
+});
