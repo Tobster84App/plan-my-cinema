@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { SPEAKERS_UI } from '../i18n/speakers-ui';
 import { UI } from '../i18n/ui';
 import { fmtLength, fmtNum, fmtSmallLength, type Lang } from '../lib/format';
-import { AURO_LAYOUTS, DOLBY_LAYOUTS, LIMITS, type SpeakerId, type SpeakerLayout } from '../lib/room';
+import { AURO_LAYOUTS, DEFAULT_ROOM, DOLBY_LAYOUTS, LIMITS, type SpeakerId, type SpeakerLayout } from '../lib/room';
 import { computeSpeakers, seatTiming } from '../lib/speakers-calc';
 import { computeAiming } from '../lib/aiming';
 import { LEVEL_GROUPS } from '../lib/room';
@@ -15,6 +15,7 @@ import { RoomTools } from './RoomTools';
 import { SeatingFields } from './SeatingFields';
 import { REFL_GROUPS, STATUS_COLOR, STATUS_ICON, SpeakerSideView, SpeakerTopView, inReflGroup, DragBar, type ReflGroup } from './SpeakerViews';
 import { useSpeakerDrag } from './useSpeakerDrag';
+import { More, TopResult } from './More';
 import { seatKey, surfaceAxes } from '../lib/seating';
 
 export default function SpeakerPlanner({ lang }: { lang: Lang }) {
@@ -61,6 +62,11 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
   const deg = (v: number) => `${fmtNum(v, 0, lang)}°`;
   const rangeTxt = (q: { min: number; max: number }) => (q.min === q.max ? deg(q.min) : `${fmtNum(q.min, 0, lang)}–${deg(q.max)}`);
   const n = r.speakers.length;
+  // Hinweis „von dir geändert“ am eingeklappten Bereich, damit dort nichts vergessen wird
+  const D = DEFAULT_ROOM;
+  const advChanged =
+    JSON.stringify([m.speakers.atScreen, m.speakers.listenerHeight, m.screen.wallGap, m.shape, m.seat.offsetY, m.seat.eyeHeight, m.seating, m.speakers.aim, m.speakers.dispersion, m.speakers.dispersionOverrides]) !==
+    JSON.stringify([D.speakers.atScreen, D.speakers.listenerHeight, D.screen.wallGap, D.shape, D.seat.offsetY, D.seat.eyeHeight, D.seating, D.speakers.aim, D.speakers.dispersion, D.speakers.dispersionOverrides]);
 
   const setPos = (id: SpeakerId, key: 'x' | 'y' | 'z', v: number) =>
     updateRoom((d) => {
@@ -73,6 +79,11 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
     <div class="calc">
       <form class="panel" onSubmit={(e) => e.preventDefault()} autoComplete="off">
         <p class="sample" aria-live="polite">{isSample.value ? tg.sample : tg.saved}</p>
+        <TopResult k={`${tg.resultK} · ${m.speakers.layout}`} link={tg.toResult}>
+          <span style={{ color: 'var(--ok)' }}>{t.summary(cnt.ok, n)}</span>
+          {cnt.warn > 0 && <> · <span style={{ color: 'var(--warn)' }}>{cnt.warn} {t.warn}</span></>}
+          {cnt.bad > 0 && <> · <span style={{ color: 'var(--bad)' }}>{cnt.bad} {t.bad}</span></>}
+        </TopResult>
 
         <fieldset>
           <legend>{t.gLayout}</legend>
@@ -89,18 +100,6 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
             </select>
             <p class="hint">{t.layoutHint}</p>
           </div>
-          <div class="f">
-            <span class="lbl">{t.atScreen}</span>
-            <div class="presets" role="group" aria-label={t.atScreen}>
-              {([true, false] as const).map((v) => (
-                <button type="button" key={String(v)} class="btn small" aria-pressed={m.speakers.atScreen === v} style={m.speakers.atScreen === v ? { borderColor: 'var(--info)', color: 'var(--fg)' } : undefined} onClick={() => updateRoom((d) => void (d.speakers.atScreen = v))}>
-                  {v ? t.atYes : t.atNo}
-                </button>
-              ))}
-            </div>
-            <p class="hint">{t.atHint}</p>
-          </div>
-          <NumberField id="lh" label={t.listenerHeight} value={m.speakers.listenerHeight} nullable onChange={(v) => updateRoom((d) => void (d.speakers.listenerHeight = v))} lang={lang} units={u} kind="cm" min={0.2} max={3} hint={t.listenerHeightHint} />
         </fieldset>
 
         <fieldset>
@@ -110,40 +109,60 @@ export default function SpeakerPlanner({ lang }: { lang: Lang }) {
             <NumberField id="room-w" label={tg.roomWidth} value={m.room.width} onChange={(v) => updateRoom((d) => void (d.room.width = v!))} lang={lang} units={u} kind="m" min={LIMITS.roomWidth[0]} max={LIMITS.roomWidth[1]} />
             <NumberField id="room-h" label={tg.roomHeight} value={m.room.height} onChange={(v) => updateRoom((d) => void (d.room.height = v!))} lang={lang} units={u} kind="m" min={LIMITS.roomHeight[0]} max={LIMITS.roomHeight[1]} />
           </div>
-          <NumberField id="gap" label={tg.wallGap} value={m.screen.wallGap} onChange={(v) => updateRoom((d) => void (d.screen.wallGap = v!))} lang={lang} units={u} kind="cm" min={LIMITS.wallGap[0]} max={LIMITS.wallGap[1]} />
         </fieldset>
-        <ShapeFields lang={lang} />
 
         <fieldset>
           <legend>{t.gSeat}</legend>
           <NumberField id="seat" label={tg.seatDistance} value={m.seat.distance} onChange={(v) => updateRoom((d) => void (d.seat.distance = v!))} lang={lang} units={u} kind="m" min={LIMITS.seatDistance[0]} max={LIMITS.seatDistance[1]} />
-          <div class="row2">
-            <NumberField id="seat-off" label={t.seatOffset} value={m.seat.offsetY} onChange={(v) => updateRoom((d) => void (d.seat.offsetY = v!))} lang={lang} units={u} kind="cm" min={LIMITS.offset[0]} max={LIMITS.offset[1]} />
-            <NumberField id="ear" label={tg.eyeHeight} value={m.seat.eyeHeight} onChange={(v) => updateRoom((d) => void (d.seat.eyeHeight = v!))} lang={lang} units={u} kind="cm" min={LIMITS.eyeHeight[0]} max={LIMITS.eyeHeight[1]} />
-          </div>
         </fieldset>
 
-        <SeatingFields lang={lang} />
-
-        <fieldset>
-          <legend>{t.gAim}</legend>
-          <div class="f">
-            <span class="lbl">{t.aimTarget}</span>
-            <div class="presets" role="group" aria-label={t.aimTarget}>
-              {(['mlp', 'center'] as const).map((a) => (
-                <button type="button" key={a} class="btn small" aria-pressed={m.speakers.aim === a} style={m.speakers.aim === a ? { borderColor: 'var(--info)', color: 'var(--fg)' } : undefined} onClick={() => updateRoom((d) => void (d.speakers.aim = a))}>
-                  {a === 'mlp' ? t.aimMlp : t.aimCenter}
-                </button>
-              ))}
+        <More title={tg.more} sub={t.moreList} changed={advChanged ? tg.moreChanged : undefined}>
+          <fieldset>
+            <legend>{t.gScreenEar}</legend>
+            <div class="f">
+              <span class="lbl">{t.atScreen}</span>
+              <div class="presets" role="group" aria-label={t.atScreen}>
+                {([true, false] as const).map((v) => (
+                  <button type="button" key={String(v)} class="btn small" aria-pressed={m.speakers.atScreen === v} style={m.speakers.atScreen === v ? { borderColor: 'var(--info)', color: 'var(--fg)' } : undefined} onClick={() => updateRoom((d) => void (d.speakers.atScreen = v))}>
+                    {v ? t.atYes : t.atNo}
+                  </button>
+                ))}
+              </div>
+              <p class="hint">{t.atHint}</p>
             </div>
-          </div>
-          {LEVEL_GROUPS.map((g) => (
-            <NumberField key={g} id={`disp-${g}`} label={t.dispersion[g]} value={m.speakers.dispersion[g]} unit="°" digits={0} onChange={(v) => updateRoom((d) => void (d.speakers.dispersion[g] = v!))} lang={lang} min={LIMITS.dispersion[0]} max={LIMITS.dispersion[1]} />
-          ))}
-          <p class="hint">{t.dispersionHint}</p>
-        </fieldset>
-
-        <RoomTools lang={lang} />
+            <NumberField id="lh" label={t.listenerHeight} value={m.speakers.listenerHeight} nullable onChange={(v) => updateRoom((d) => void (d.speakers.listenerHeight = v))} lang={lang} units={u} kind="cm" min={0.2} max={3} hint={t.listenerHeightHint} />
+            <NumberField id="gap" label={tg.wallGap} value={m.screen.wallGap} onChange={(v) => updateRoom((d) => void (d.screen.wallGap = v!))} lang={lang} units={u} kind="cm" min={LIMITS.wallGap[0]} max={LIMITS.wallGap[1]} />
+          </fieldset>
+          <ShapeFields lang={lang} />
+          <fieldset>
+            <legend>{t.gSeatMore}</legend>
+            <div class="row2">
+              <NumberField id="seat-off" label={t.seatOffset} value={m.seat.offsetY} onChange={(v) => updateRoom((d) => void (d.seat.offsetY = v!))} lang={lang} units={u} kind="cm" min={LIMITS.offset[0]} max={LIMITS.offset[1]} />
+              <NumberField id="ear" label={tg.eyeHeight} value={m.seat.eyeHeight} onChange={(v) => updateRoom((d) => void (d.seat.eyeHeight = v!))} lang={lang} units={u} kind="cm" min={LIMITS.eyeHeight[0]} max={LIMITS.eyeHeight[1]} />
+            </div>
+          </fieldset>
+          <SeatingFields lang={lang} />
+          <fieldset>
+            <legend>{t.gAim}</legend>
+            <div class="f">
+              <span class="lbl">{t.aimTarget}</span>
+              <div class="presets" role="group" aria-label={t.aimTarget}>
+                {(['mlp', 'center'] as const).map((a) => (
+                  <button type="button" key={a} class="btn small" aria-pressed={m.speakers.aim === a} style={m.speakers.aim === a ? { borderColor: 'var(--info)', color: 'var(--fg)' } : undefined} onClick={() => updateRoom((d) => void (d.speakers.aim = a))}>
+                    {a === 'mlp' ? t.aimMlp : t.aimCenter}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {LEVEL_GROUPS.map((g) => (
+              <NumberField key={g} id={`disp-${g}`} label={t.dispersion[g]} value={m.speakers.dispersion[g]} unit="°" digits={0} onChange={(v) => updateRoom((d) => void (d.speakers.dispersion[g] = v!))} lang={lang} min={LIMITS.dispersion[0]} max={LIMITS.dispersion[1]} />
+            ))}
+            <p class="hint">{t.dispersionHint}</p>
+          </fieldset>
+        </More>
+        <More title={tg.saveShare}>
+          <RoomTools lang={lang} />
+        </More>
       </form>
 
       <a class="mini" href="#results" aria-hidden="true" tabIndex={-1}>

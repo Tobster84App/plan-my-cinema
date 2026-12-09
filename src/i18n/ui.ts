@@ -25,6 +25,11 @@ const de = {
   // Rechner 1
   sample: 'Beispielwerte. Trage deine Daten ein – sie werden nur in diesem Browser gespeichert.',
   saved: 'Gespeichert in diesem Browser.',
+  more: 'Mehr Einstellungen',
+  moreChanged: 'von dir geändert',
+  saveShare: 'Speichern & teilen',
+  toResult: 'Zum Ergebnis ↓',
+  resultK: 'Ergebnis',
   gRoom: 'Raum',
   roomLength: 'Länge (Leinwand-Wand bis Rückwand)',
   roomWidth: 'Breite',
@@ -171,6 +176,11 @@ const en: Dict = {
 
   sample: 'Sample values. Enter your own – they are stored in this browser only.',
   saved: 'Saved in this browser.',
+  more: 'More settings',
+  moreChanged: 'changed by you',
+  saveShare: 'Save & share',
+  toResult: 'See result ↓',
+  resultK: 'Result',
   gRoom: 'Room',
   roomLength: 'Length (screen wall to back wall)',
   roomWidth: 'Width',

@@ -509,9 +509,10 @@ export default function Wizard({ lang }: { lang: Lang }) {
           </div>
         </div>
         <div class="row2">
-          <NumberField id={`${id}-imp`} label={tl.impedance} value={spec.impedance} unit="Ω" digits={1} onChange={(v) => set((s) => void (s.impedance = v!))} lang={lang} min={L.impedance[0]} max={L.impedance[1]} />
+          {spec.basis === '2v83' && <NumberField id={`${id}-imp`} label={tl.impedance} value={spec.impedance} unit="Ω" digits={1} onChange={(v) => set((s) => void (s.impedance = v!))} lang={lang} min={L.impedance[0]} max={L.impedance[1]} />}
           <NumberField id={`${id}-amp`} label={ampLabel} value={spec.amp} unit="W" digits={0} onChange={(v) => set((s) => void (s.amp = v!))} lang={lang} min={L.amp[0]} max={L.amp[1]} />
         </div>
+        {spec.basis === '1w' && <p class="hint">{tl.impNotNeeded}</p>}
       </fieldset>
     );
   }
