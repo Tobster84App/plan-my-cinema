@@ -1,0 +1,60 @@
+---
+/** Kontaktformular (ohne Fremddienste). Sendet an /kontakt.php; die Rückmeldung kommt als ?ok=1 bzw. ?fehler=… zurück. */
+import type { Lang } from '../lib/format';
+import { CONTACT_EMAIL } from '../config/site';
+
+const { lang } = Astro.props as { lang: Lang };
+const T = {
+  de: {
+    name: 'Name (freiwillig)', email: 'Deine E-Mail-Adresse', msg: 'Nachricht', send: 'Nachricht senden',
+    note: 'Deine Angaben gehen nur als E-Mail an uns und werden auf dem Server nicht gespeichert. Mehr dazu in der',
+    privacy: 'Datenschutzerklärung', privacyHref: '/de/datenschutz/',
+    hp: 'Dieses Feld bitte leer lassen',
+    ok: 'Danke! Deine Nachricht ist angekommen. Wir antworten an die angegebene E-Mail-Adresse.',
+    err: {
+      zeit: 'Das ging zu schnell, oder die Seite war zu lange offen. Bitte noch einmal senden.',
+      eingabe: 'Bitte eine gültige E-Mail-Adresse und eine Nachricht mit mindestens 10 Zeichen angeben.',
+      voll: 'Heute sind schon sehr viele Nachrichten eingegangen. Bitte schreib uns direkt an',
+      versand: 'Die Nachricht konnte nicht verschickt werden. Bitte schreib uns direkt an',
+    },
+  },
+  en: {
+    name: 'Name (optional)', email: 'Your email address', msg: 'Message', send: 'Send message',
+    note: 'Your details are only sent to us by email and are not stored on the server. More in our',
+    privacy: 'privacy policy', privacyHref: '/en/privacy/',
+    hp: 'Please leave this field empty',
+    ok: 'Thanks! Your message has arrived. We will reply to the email address you gave.',
+    err: {
+      zeit: 'That was too quick, or the page was open for too long. Please send it again.',
+      eingabe: 'Please enter a valid email address and a message of at least 10 characters.',
+      voll: 'We have received a lot of messages today. Please email us directly at',
+      versand: 'The message could not be sent. Please email us directly at',
+    },
+  },
+}[lang];
+---
+<p class="contact-msg ok" id="c-ok" hidden role="status">{T.ok}</p>
+{Object.entries(T.err).map(([k, v]) => (
+  <p class="contact-msg err" id={`c-err-${k}`} hidden role="alert">
+    {v}{(k === 'voll' || k === 'versand') && <> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</>}
+  </p>
+))}
+<form class="contact" method="post" action="/kontakt.php">
+  <input type="hidden" name="lang" value={lang} />
+  <input type="hidden" name="t" id="c-t" value="" />
+  <div class="f"><label for="c-name">{T.name}</label><input id="c-name" name="name" type="text" maxlength="100" autocomplete="name" /></div>
+  <div class="f"><label for="c-email">{T.email}</label><input id="c-email" name="email" type="email" maxlength="200" required autocomplete="email" /></div>
+  <div class="f"><label for="c-msg">{T.msg}</label><textarea id="c-msg" name="nachricht" rows="7" minlength="10" maxlength="5000" required></textarea></div>
+  <div class="hp" aria-hidden="true"><label for="c-web">{T.hp}</label><input id="c-web" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+  <p class="hint">{T.note} <a href={T.privacyHref}>{T.privacy}</a>.</p>
+  <div><button type="submit" class="btn primary">{T.send}</button></div>
+</form>
+<script is:inline>
+  (function () {
+    var t = document.getElementById('c-t'); if (t) t.value = String(Math.floor(Date.now() / 1000));
+    var q = new URLSearchParams(location.search), el = null;
+    if (q.get('ok') === '1') el = document.getElementById('c-ok');
+    else if (q.get('fehler')) el = document.getElementById('c-err-' + q.get('fehler'));
+    if (el) { el.hidden = false; el.scrollIntoView({ block: 'center' }); }
+  })();
+</script>

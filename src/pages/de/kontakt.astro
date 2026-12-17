@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { CONTACT_EMAIL } from '../../config/site';
+---
+<Base lang="de" page="contact" title="Kontakt" description="Kontakt zu Plan My Cinema: Fragen, Fehlermeldungen und Themenwünsche.">
+  <article class="prose">
+    <h1 class="page-head">Kontakt</h1>
+    <p>Fragen zu den Rechnern, ein Fehler entdeckt oder ein Thema, das fehlt? Schreib uns über dieses Formular oder per E-Mail an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <ContactForm lang="de" />
+  </article>
+</Base>

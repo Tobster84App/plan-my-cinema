@@ -159,7 +159,7 @@ dd { margin: 0; text-align: right; font: 500 14px var(--mono); font-variant-nume
 .aff-mark { font: 500 10px var(--mono); color: var(--muted); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; }
 
 footer.site-foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 18px 0 32px; color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
-footer.site-foot nav { display: flex; gap: 16px; }
+footer.site-foot nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 footer.site-foot a { color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
@@ -288,3 +288,13 @@ details.fold > summary:focus-visible { outline: 2px solid var(--info); outline-o
 
 /* Lizenzseite */
 .license-text { white-space: pre-wrap; font: 12px/1.5 var(--mono); color: var(--muted); max-height: 320px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+
+/* Kontaktformular */
+form.contact { display: flex; flex-direction: column; gap: 14px; max-width: 560px; margin-top: 18px; }
+form.contact input[type='text'], form.contact input[type='email'], form.contact textarea { width: 100%; box-sizing: border-box; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 7px; font: 400 16px var(--body); padding: 9px 10px; }
+form.contact textarea { resize: vertical; min-height: 140px; }
+form.contact input:focus-visible, form.contact textarea:focus-visible { outline: none; border-color: var(--beam); }
+form.contact .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.contact-msg { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); }
+.contact-msg.ok { border-color: var(--ok, var(--beam)); }
+.contact-msg.err { border-color: var(--bad); }

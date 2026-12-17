@@ -20,6 +20,7 @@ const de = {
   footerImprint: 'Impressum',
   footerPrivacy: 'Datenschutz',
   footerLicenses: 'Lizenzen',
+  footerContact: 'Kontakt',
   footerNote: 'Alle Angaben ohne Gewähr. Berechnungen ersetzen keine Messung.',
   skip: 'Zum Inhalt springen',
 
@@ -173,6 +174,7 @@ const en: Dict = {
   footerImprint: 'Legal notice',
   footerPrivacy: 'Privacy',
   footerLicenses: 'Licences',
+  footerContact: 'Contact',
   footerNote: 'No warranty. Calculations are no substitute for measuring.',
   skip: 'Skip to content',
 

@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { CONTACT_EMAIL } from '../../config/site';
+---
+<Base lang="en" page="contact" title="Contact" description="Contact Plan My Cinema: questions, bug reports and topic ideas.">
+  <article class="prose">
+    <h1 class="page-head">Contact</h1>
+    <p>A question about the calculators, a bug, or a topic you are missing? Use this form or email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <ContactForm lang="en" />
+  </article>
+</Base>
