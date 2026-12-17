@@ -285,3 +285,6 @@ details.fold > summary h2 { flex: 1 1 auto; }
 details.fold .fold-badge { font-size: 13px; }
 details.fold .fold-body { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 details.fold > summary:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; border-radius: 4px; }
+
+/* Lizenzseite */
+.license-text { white-space: pre-wrap; font: 12px/1.5 var(--mono); color: var(--muted); max-height: 320px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; padding: 10px; }

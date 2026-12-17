@@ -15,6 +15,7 @@ export const ROUTES = {
   methods: { de: '/de/rechenwege-quellen/', en: '/en/methods-sources/' },
   imprint: { de: '/de/impressum/', en: '/en/legal-notice/' },
   privacy: { de: '/de/datenschutz/', en: '/en/privacy/' },
+  licenses: { de: '/de/lizenzen/', en: '/en/licenses/' },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type PageId = keyof typeof ROUTES;

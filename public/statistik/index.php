@@ -70,6 +70,6 @@ input,button{font:inherit;padding:9px 12px;border-radius:7px;border:1px solid #3
     <tr><td><?= h(date('d.m.', strtotime($day))) ?></td><td class="n"><?= $daily[$i] ?></td><td><div class="bar" style="width:<?= round($daily[$i] / $max * 100, 1) ?>%"></div></td></tr>
   <?php endforeach; ?>
   </table></div>
-  <script>try { localStorage.setItem('pmc-nocount', '1'); } catch (e) {}</script>
+  <script>try { localStorage.removeItem('pmc-nocount'); } catch (e) {}</script>
 <?php endif; ?>
 </main></body></html>

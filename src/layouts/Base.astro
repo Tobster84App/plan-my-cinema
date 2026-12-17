@@ -59,9 +59,9 @@ const nav: { id: PageId | null; label: string }[] = [
       </script>
     )}
     {import.meta.env.PROD && (
-      /* Anonymer Seitenzähler: schickt nur den Seitenpfad, kein Cookie, keine Kennung. Eigene Aufrufe des Inhabers zählen nicht (Merker von der Statistikseite). */
+      /* Anonymer Seitenzähler: schickt nur den Seitenpfad, kein Cookie, keine Kennung. Liest nichts aus dem Gerät (§ 25 TDDDG), daher werden auch eigene Aufrufe gezählt. */
       <script is:inline define:vars={{ countPath }}>
-        try { if (location.hostname === 'plan-my-cinema.com' && navigator.sendBeacon && localStorage.getItem('pmc-nocount') !== '1') navigator.sendBeacon('/z.php', countPath); } catch (e) {}
+        try { if (location.hostname === 'plan-my-cinema.com' && navigator.sendBeacon) navigator.sendBeacon('/z.php', countPath); } catch (e) {}
       </script>
     )}
   </head>
@@ -101,6 +101,7 @@ const nav: { id: PageId | null; label: string }[] = [
           <a href={path('methods', lang)}>{t.footerMethods}</a>
           <a href={path('imprint', lang)}>{t.footerImprint}</a>
           <a href={path('privacy', lang)}>{t.footerPrivacy}</a>
+          <a href={path('licenses', lang)}>{t.footerLicenses}</a>
         </nav>
       </footer>
     </div>

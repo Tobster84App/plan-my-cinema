@@ -1,0 +1,32 @@
+---
+/** Lizenzhinweise für mitgelieferte Fremdsoftware und Schriften. Die Texte kommen beim Bauen unverändert aus den LICENSE-Dateien der Pakete. */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Lang } from '../lib/format';
+
+const { lang } = Astro.props as { lang: Lang };
+const root = join(process.cwd(), 'node_modules');
+const PKGS = [
+  { name: 'preact', what: { de: 'Programmbibliothek für die Rechner', en: 'Library behind the calculators' } },
+  { name: '@preact/signals', what: { de: 'Programmbibliothek für die Rechner', en: 'Library behind the calculators' } },
+  { name: '@fontsource/figtree', what: { de: 'Schrift Figtree', en: 'Figtree typeface' } },
+  { name: '@fontsource/big-shoulders-display', what: { de: 'Schrift Big Shoulders Display', en: 'Big Shoulders Display typeface' } },
+  { name: '@fontsource/ibm-plex-mono', what: { de: 'Schrift IBM Plex Mono', en: 'IBM Plex Mono typeface' } },
+];
+const items = PKGS.map((p) => {
+  const dir = join(root, p.name);
+  const pj = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
+  return { ...p, version: pj.version as string, license: pj.license as string, home: (pj.homepage as string) || '', text: readFileSync(join(dir, 'LICENSE'), 'utf8').trim() };
+});
+---
+<ul>
+  {items.map((i) => (
+    <li>
+      <b>{i.what[lang]}</b> – {i.home ? <a href={i.home} rel="noopener">{i.name}</a> : i.name} {i.version}, {lang === 'de' ? 'Lizenz' : 'licence'} {i.license}
+      <details>
+        <summary>{lang === 'de' ? 'Lizenztext' : 'Licence text'}</summary>
+        <pre class="license-text">{i.text}</pre>
+      </details>
+    </li>
+  ))}
+</ul>
