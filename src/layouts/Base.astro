@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import UnitSwitch from '../components/UnitSwitch.tsx';
 import { UI } from '../i18n/ui';
-import { LANGS, ROUTES, path, type PageId } from '../i18n/routes';
+import { LANGS, PRO_PAGES, ROUTES, path, type PageId } from '../i18n/routes';
 import type { Lang } from '../lib/format';
 
 interface Props {
@@ -15,7 +15,8 @@ interface Props {
   /** Pfad für den anonymen Seitenzähler (Standard: die Seite selbst; 404-Seite: '/404') */
   countAs?: string;
 }
-const { lang, page, title, description, jsonLd = [], noindex = false, countAs } = Astro.props;
+const { lang, page, title, description, jsonLd = [], noindex: noindexProp = false, countAs } = Astro.props;
+const noindex = noindexProp || PRO_PAGES.has(page);
 const countPath = countAs ?? path(page, lang);
 const t = UI[lang];
 const site = Astro.site!;

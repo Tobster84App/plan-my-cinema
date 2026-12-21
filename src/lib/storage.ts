@@ -60,6 +60,51 @@ export function saveUnits(u: UnitSystem, store: KeyValueStore | null = defaultSt
   }
 }
 
+/* ---------- Plan My Cinema Pro: nur ein Merker im Browser (Anmeldung selbst = Sitzungs-Cookie des Servers) ---------- */
+
+export const PRO_KEY = 'pmc-pro';
+
+/** Der im Rechner geöffnete Raum aus dem Konto (für „Speichern“ und den Versionsabgleich). */
+export interface ProOffen {
+  id: number;
+  version: number;
+  name: string;
+  variante: string;
+  kunde: string;
+}
+export interface ProMerker {
+  angemeldet: true;
+  offen: ProOffen | null;
+}
+
+export function loadPro(store: KeyValueStore | null = defaultStore()): ProMerker | null {
+  try {
+    const raw = store?.getItem(PRO_KEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw);
+    if (!d || d.angemeldet !== true) return null;
+    const o = d.offen;
+    const offen: ProOffen | null =
+      o && Number.isInteger(o.id) && o.id > 0 && Number.isInteger(o.version) && o.version > 0
+        ? { id: o.id, version: o.version, name: String(o.name ?? '').slice(0, 150), variante: String(o.variante ?? '').slice(0, 1), kunde: String(o.kunde ?? '').slice(0, 150) }
+        : null;
+    return { angemeldet: true, offen };
+  } catch {
+    return null;
+  }
+}
+
+export function savePro(m: ProMerker | null, store: KeyValueStore | null = defaultStore()): void {
+  try {
+    if (!store) return;
+    if (m) store.setItem(PRO_KEY, JSON.stringify(m));
+    else if ('removeItem' in store && typeof (store as Storage).removeItem === 'function') (store as Storage).removeItem(PRO_KEY);
+    else store.setItem(PRO_KEY, '');
+  } catch {
+    /* ignorieren */
+  }
+}
+
 /* ---------- Export / Import (JSON-Datei) ---------- */
 
 export function exportRoomJson(m: RoomModel): string {

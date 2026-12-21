@@ -298,3 +298,30 @@ form.contact .hp { position: absolute; left: -10000px; width: 1px; height: 1px; 
 .contact-msg { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); }
 .contact-msg.ok { border-color: var(--ok, var(--beam)); }
 .contact-msg.err { border-color: var(--bad); }
+
+/* Plan My Cinema Pro */
+.pro { display: flex; flex-direction: column; gap: 18px; max-width: 640px; }
+.pro-form { display: flex; flex-direction: column; gap: 12px; }
+.pro-form h2 { font: 500 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--beam); margin: 10px 0 0; }
+.pro-form input[type='text'], .pro-form input[type='email'], .pro-form input[type='password'], .pro input[type='date'], .pro-admin input[type='text'], .pro-form textarea {
+  width: 100%; box-sizing: border-box; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 7px; font: 400 16px var(--body); padding: 9px 10px;
+}
+.pro input[type='date'], .pro-admin input[type='text'] { width: auto; flex: 1 1 160px; min-width: 0; font-size: 14px; padding: 6px 8px; }
+.pro-form input:focus-visible, .pro-form textarea:focus-visible { outline: none; border-color: var(--beam); }
+.pro-form summary { cursor: pointer; color: var(--muted); }
+.pro-form.danger summary, .btn.danger { color: var(--bad); }
+.btn.danger { border-color: var(--bad); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+label.check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
+label.check input { margin-top: 3px; }
+.pro-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 14px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.pro-nav a[aria-current='page'] { color: var(--beam); }
+.pro-badge, .pro-pill { font: 600 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; background: var(--beam-soft); color: var(--beam); border-radius: 999px; padding: 3px 9px; }
+.pro-pill { text-transform: none; letter-spacing: 0; margin-right: 6px; }
+.pro-pill.st-aktiv { color: var(--ok, #5fbf7a); }
+.pro-pill.st-gesperrt { color: var(--bad); }
+.linkish { background: none; border: 0; padding: 0; color: var(--muted); font: inherit; cursor: pointer; text-decoration: underline; }
+.pro-status strong { font-size: 18px; }
+.pro-logo { max-width: 220px; max-height: 90px; object-fit: contain; background: #fff; border-radius: 6px; padding: 6px; align-self: flex-start; }
+.pro-admin { display: flex; flex-direction: column; gap: 12px; }
+.pro-konto p { margin: 0; }

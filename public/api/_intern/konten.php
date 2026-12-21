@@ -14,7 +14,11 @@ function t(string $k, array $w = [], string $sprache = 'de'): string {
   return preg_replace_callback('/\{(\w+)\}/', fn($m) => (string)($w[$m[1]] ?? $m[0]), $s);
 }
 function url_zu(string $pfad): string { return rtrim(konfig()['site_url'], '/') . $pfad; }
-function pro_pfad(string $sprache, string $seite): string { return '/' . ($sprache === 'en' ? 'en' : 'de') . '/pro/' . $seite; }
+// Seiten der Pro-Oberfläche (src/i18n/routes.ts); $seite = deutscher Name
+function pro_pfad(string $sprache, string $seite): string {
+  $en = ['anmelden/' => 'sign-in/', 'bestaetigen/' => 'confirm/', 'passwort/' => 'password/', 'verwaltung/' => 'admin/'];
+  return $sprache === 'en' ? '/en/pro/' . ($en[$seite] ?? $seite) : '/de/pro/' . $seite;
+}
 function sprache(array $d): string { return ($d['sprache'] ?? '') === 'en' ? 'en' : 'de'; }
 function datum_de(?string $iso): string { return $iso ? gmdate('d.m.Y', strtotime($iso . ' UTC')) : ''; }
 

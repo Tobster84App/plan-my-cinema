@@ -25,7 +25,7 @@ pruefe(!db()->query("SELECT COUNT(*) FROM tokens WHERE hash = '$tok'")->fetchCol
 // Englisch: Mail und Link auf Englisch
 neueIp();
 registrieren(['email' => 'anna@example.com', 'name' => 'Anna', 'sprache' => 'en'] + $kunde);
-pruefe(letzte()['betreff'] === 'Please confirm your email address' && str_contains(letzte()['text'], '/en/pro/bestaetigen/#'), 'englische Bestätigungsmail');
+pruefe(letzte()['betreff'] === 'Please confirm your email address' && str_contains(letzte()['text'], '/en/pro/confirm/#'), 'englische Bestätigungsmail');
 
 // Doppelte Registrierung verrät nichts
 neueIp();

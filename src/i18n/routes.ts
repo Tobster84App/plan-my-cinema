@@ -17,8 +17,21 @@ export const ROUTES = {
   privacy: { de: '/de/datenschutz/', en: '/en/privacy/' },
   contact: { de: '/de/kontakt/', en: '/en/contact/' },
   licenses: { de: '/de/lizenzen/', en: '/en/licenses/' },
+  // Plan My Cinema Pro: nicht verlinkt, noindex, nicht in der Sitemap (bis zum Go-live)
+  proLogin: { de: '/de/pro/anmelden/', en: '/en/pro/sign-in/' },
+  proRegister: { de: '/de/pro/konto-anlegen/', en: '/en/pro/create-account/' },
+  proConfirm: { de: '/de/pro/bestaetigen/', en: '/en/pro/confirm/' },
+  proPassword: { de: '/de/pro/passwort/', en: '/en/pro/password/' },
+  proRooms: { de: '/de/pro/raeume/', en: '/en/pro/rooms/' },
+  proAccount: { de: '/de/pro/konto/', en: '/en/pro/account/' },
+  proAdmin: { de: '/de/pro/verwaltung/', en: '/en/pro/admin/' },
+  proCompare: { de: '/de/pro/vergleich/', en: '/en/pro/compare/' },
+  proReport: { de: '/de/pro/bericht/', en: '/en/pro/report/' },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type PageId = keyof typeof ROUTES;
 
 export const path = (id: PageId, lang: Lang): string => ROUTES[id][lang];
+
+/** Seiten von Plan My Cinema Pro (noindex, nicht in der Sitemap). */
+export const PRO_PAGES = new Set<PageId>(['proLogin', 'proRegister', 'proConfirm', 'proPassword', 'proRooms', 'proAccount', 'proAdmin', 'proCompare', 'proReport']);

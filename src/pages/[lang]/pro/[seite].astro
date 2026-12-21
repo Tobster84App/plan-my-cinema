@@ -1,0 +1,33 @@
+---
+/** Alle Seiten von Plan My Cinema Pro (DE/EN, übersetzte Slugs aus src/i18n/routes.ts). Nicht verlinkt, noindex. */
+import Base from '../../../layouts/Base.astro';
+import ProAuth from '../../../components/pro/ProAuth.tsx';
+import ProAccount from '../../../components/pro/ProAccount.tsx';
+import ProAdmin from '../../../components/pro/ProAdmin.tsx';
+import { PRO_UI } from '../../../i18n/pro-ui';
+import { PRO_PAGES, ROUTES, type PageId } from '../../../i18n/routes';
+import type { Lang } from '../../../lib/format';
+
+export function getStaticPaths() {
+  return [...PRO_PAGES].flatMap((id) =>
+    (['de', 'en'] as const).map((lang) => {
+      const m = ROUTES[id][lang].match(/^\/(de|en)\/pro\/([a-z-]+)\/$/)!;
+      return { params: { lang: m[1], seite: m[2] }, props: { id, lang } };
+    }),
+  );
+}
+const { id, lang } = Astro.props as { id: PageId; lang: Lang };
+const t = PRO_UI[lang];
+const title = `${t.pageTitles[id]} – Plan My Cinema Pro`;
+const auth = { proLogin: 'login', proRegister: 'register', proConfirm: 'confirm', proPassword: 'password' } as const;
+---
+<Base lang={lang} page={id} title={title} description="Plan My Cinema Pro">
+  <div class="page-head pro-head">
+    <h1>{t.pageTitles[id]}</h1>
+  </div>
+  <div class="pro">
+    {id in auth && <ProAuth client:load lang={lang} modus={auth[id as keyof typeof auth]} />}
+    {id === 'proAccount' && <ProAccount client:load lang={lang} />}
+    {id === 'proAdmin' && <ProAdmin client:load lang={lang} />}
+  </div>
+</Base>
