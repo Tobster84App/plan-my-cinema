@@ -4,3 +4,7 @@ dist/
 .DS_Store
 *.log
 .wrangler/
+
+# Pro: nur auf dem Server
+public/api/_intern/config.php
+public/api/_intern/sicherungen/

@@ -21,12 +21,13 @@ Heimkino-Rechner (DE/EN) auf plan-my-cinema.com. Projektplan: `PROJEKTPLAN.md`.
 ## Befehle
 - `npm run dev` – Entwicklungsserver
 - `npm test` – Tests
+- `npm run test:php` – PHP-Tests des Pro-Server-Teils (`tests/php/`, SQLite im Speicher)
 - `npm run check` – Typprüfung
 - `npm run build` – statischer Build nach `dist/` inkl. `dist/sw.js`
 - `npm run preview` – Build lokal ansehen (Service Worker nur hier aktiv, nicht in `dev`)
 
 ## Hosting
-ALL-INKL (PrivatPlus). Manueller Start (Actions → Deploy) → GitHub Action baut, testet und spiegelt `dist/` per FTPS (ohne Löschen, nur mit Markierungsdatei `.plan-my-cinema-deploy` im Ziel) ins Website-Verzeichnis, vorher Sicherung ins Google Drive. Server-Konfiguration in `public/.htaccess`.
+ALL-INKL (PrivatPlus). Manueller Start (Actions → Deploy) → GitHub Action baut, testet und spiegelt `dist/` per FTPS (ohne Löschen, nur mit Markierungsdatei `.plan-my-cinema-deploy` im Ziel) ins Website-Verzeichnis, vorher Sicherung ins Google Drive. Server-Konfiguration in `public/.htaccess`. Pro-Server-Teil: `public/api/` (PHP + MariaDB), Zugangsdaten nur als Secrets `PRO_*` → `dist/api/_intern/config.php` beim Deploy (nie im Git, nie im Drive); Registrierung bleibt geschlossen bis zum „los“ des Inhabers.
 
 ## Google-Drive-Kopie
 Ordner „Plan My Cinema“: Dokumente (PROJEKTPLAN.md, CLAUDE.md, Dolby-Tabelle, Logo-Vorschau, später Verträge) nach Änderungen aktualisieren, alte Versionen in den Papierkorb. Quellcode liegt auf GitHub.

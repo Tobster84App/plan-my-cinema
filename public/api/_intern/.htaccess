@@ -1,0 +1,2 @@
+# Interne Dateien (Konfiguration, Bibliothek, Datenbanksicherungen) sind von außen nie abrufbar
+Require all denied

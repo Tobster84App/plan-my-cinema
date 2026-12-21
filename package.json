@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:php": "for t in tests/php/*_test.php; do php \"$t\" || exit 1; done"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.1",

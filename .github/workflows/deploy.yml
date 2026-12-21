@@ -1,5 +1,7 @@
 # Baut die Seite, führt die Tests aus und lädt dist/ per FTPS zu ALL-INKL hoch.
 # Benötigte Repository-Secrets: FTP_HOST, FTP_USER, FTP_PASSWORD, DRIVE_UPLOAD_KEY; optional STATS_PASSWORD (Passwort der Seite /statistik/)
+# Optional für Pro: PRO_DB_HOST, PRO_DB_NAME, PRO_DB_USER, PRO_DB_PASSWORD, PRO_CRON_KEY (≥ 32 Zeichen), PRO_ADMIN_EMAIL.
+# Daraus entsteht dist/api/_intern/config.php erst NACH der Drive-Sicherung. Die Registrierung bleibt geschlossen (registrierung = false).
 # Zählerdaten liegen nur auf dem Server (_stats/) und sind in jeder Sicherung server_….zip enthalten.
 # Vor jedem Upload werden Serverstand und neue Version als ZIP im Google Drive gesichert
 # (Ordner „Plan My Cinema/Sicherungen“). Schlägt die Sicherung fehl, wird nicht hochgeladen.
@@ -34,6 +36,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: PHP-Tests (Pro-Server-Teil)
+        run: |
+          php -m | grep -qi pdo_sqlite || { sudo apt-get update -qq && sudo apt-get install -y -qq php-cli php-sqlite3 php-mbstring; }
+          npm run test:php
       - run: npm run check
       - run: npm run build
       - name: Statistik-Passwort als Hash einbauen
@@ -76,7 +82,9 @@ jobs:
           LFTP_SET="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate true;"
           # 1. aktuellen Serverstand herunterladen und packen
           mkdir -p /tmp/server
-          lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" -e "$LFTP_SET mirror --verbose=0 ./ /tmp/server/; quit"
+          lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" -e "$LFTP_SET mirror --verbose=0 --exclude ^api/_intern/ ./ /tmp/server/; quit"
+          # api/_intern/ (Zugangsdaten, Datenbanksicherungen mit Kundendaten) nie ins Drive kopieren
+          rm -rf /tmp/server/api/_intern
           (cd /tmp/server && zip -qr -y "/tmp/server_${STAMP}.zip" .)
           # 2. neue Version packen
           (cd dist && zip -qr "/tmp/neu_${STAMP}.zip" .)
@@ -96,6 +104,32 @@ jobs:
             echo "$(basename "$f"): $RESP"
             echo "$RESP" | python3 -c 'import json,sys; sys.exit(0 if json.load(sys.stdin).get("ok") else 1)' || { echo "::error::Sicherung von $(basename "$f") fehlgeschlagen – Upload abgebrochen."; exit 1; }
           done
+
+      - name: Pro-Konfiguration schreiben (nach der Sicherung, nie ins Drive)
+        env:
+          PRO_DB_HOST: ${{ secrets.PRO_DB_HOST }}
+          PRO_DB_NAME: ${{ secrets.PRO_DB_NAME }}
+          PRO_DB_USER: ${{ secrets.PRO_DB_USER }}
+          PRO_DB_PASSWORD: ${{ secrets.PRO_DB_PASSWORD }}
+          PRO_CRON_KEY: ${{ secrets.PRO_CRON_KEY }}
+          PRO_ADMIN_EMAIL: ${{ secrets.PRO_ADMIN_EMAIL }}
+        run: |
+          test -f dist/api/_intern/.htaccess || { echo "::error::Schutzdatei dist/api/_intern/.htaccess fehlt."; exit 1; }
+          # Solange die Datenbank-Secrets fehlen, bleibt Pro aus (Schnittstelle antwortet „nichtEingerichtet“)
+          if [ -z "$PRO_DB_HOST" ]; then echo "Pro: keine Datenbank-Secrets – Konfiguration wird nicht geschrieben."; exit 0; fi
+          for v in PRO_DB_NAME PRO_DB_USER PRO_DB_PASSWORD PRO_CRON_KEY PRO_ADMIN_EMAIL; do
+            if [ -z "${!v}" ]; then echo "::error::Secret $v fehlt – Upload abgebrochen."; exit 1; fi
+          done
+          if [ "${#PRO_CRON_KEY}" -lt 32 ]; then echo "::error::PRO_CRON_KEY muss mindestens 32 Zeichen lang sein."; exit 1; fi
+          php -r '
+            $k = ["db_dsn" => "mysql:host=" . trim(getenv("PRO_DB_HOST")) . ";dbname=" . trim(getenv("PRO_DB_NAME")) . ";charset=utf8mb4",
+                  "db_user" => trim(getenv("PRO_DB_USER")), "db_pass" => getenv("PRO_DB_PASSWORD"), "site_url" => "https://plan-my-cinema.com",
+                  "admin_email" => trim(getenv("PRO_ADMIN_EMAIL")), "mail_von" => "noreply@plan-my-cinema.com", "mail_name" => "Plan My Cinema",
+                  "mail_admin" => trim(getenv("PRO_ADMIN_EMAIL")), "mail_modus" => "mail", "mail_datei" => null,
+                  "cron_schluessel" => trim(getenv("PRO_CRON_KEY")), "sicherung_ordner" => null,
+                  "registrierung" => false];
+            file_put_contents("dist/api/_intern/config.php", "<?php\n// Automatisch beim Deploy erzeugt. Nicht bearbeiten, nicht weitergeben.\nreturn " . var_export($k, true) . ";\n");'
+          php -l dist/api/_intern/config.php
 
       - name: Upload zu ALL-INKL (FTPS)
         run: |
