@@ -9,6 +9,7 @@ $r = match ($_GET['aktion'] ?? '') {
   'anlegen' => raum_anlegen($d),
   'speichern' => raum_speichern($d),
   'kunde' => raum_kunde($d),
+  'notiz' => raum_notiz($d),
   'loeschen' => raum_loeschen($d),
   'export' => raeume_export(),
   default => fehler('aktion', 404),

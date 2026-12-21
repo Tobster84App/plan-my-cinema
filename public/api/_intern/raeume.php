@@ -108,6 +108,15 @@ function raum_speichern(array $d): array {
   return ['ok' => true, 'kopf' => raum_kopf(raum_zeile($kid, (int)$r['id']))];
 }
 
+// Notiz ändern, ohne den Versionszähler zu erhöhen (die Notiz gehört nicht zum Raummodell;
+// so entsteht kein Konflikt mit einem Gerät, das die Variante gerade im Rechner offen hat)
+function raum_notiz(array $d): array {
+  $k = raum_konto(true);
+  $r = raum_zeile((int)$k['id'], (int)($d['id'] ?? 0));
+  db()->prepare('UPDATE raeume SET notiz = ?, geaendert = ? WHERE id = ? AND konto_id = ?')->execute([langtext($d, 'notiz', NOTIZ_MAX), jetzt(), $r['id'], $k['id']]);
+  return ['ok' => true, 'kopf' => raum_kopf(raum_zeile((int)$k['id'], (int)$r['id']))];
+}
+
 // Kunde gilt für alle Varianten eines Raums
 function raum_kunde(array $d): array {
   $k = raum_konto(true);

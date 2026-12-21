@@ -52,6 +52,11 @@ raum_speichern(['id' => $a['id'], 'version' => 2, 'notiz' => 'Angebot folgt']);
 $l = raum_laden(['id' => $a['id']]);
 pruefe($l['kopf']['notiz'] === 'Angebot folgt' && $l['raum']['width'] === 4.5, 'nur Notiz geändert, Raum bleibt');
 
+// Notiz ohne neue Version
+$vor = raum_laden(['id' => $a['id']])['kopf']['version'];
+$n = raum_notiz(['id' => $a['id'], 'notiz' => 'Nur Notiz'])['kopf'];
+pruefe($n['notiz'] === 'Nur Notiz' && $n['version'] === $vor, 'Notiz ändert die Version nicht');
+
 // Kunde für alle Varianten
 raum_kunde(['id' => $c['id'], 'kunde' => 'Familie Becker-Schmidt']);
 $kunden = array_unique(array_column(array_filter(raeume_liste()['raeume'], fn($r) => $r['gruppe'] === $a['gruppe']), 'kunde'));
@@ -62,6 +67,7 @@ als($fremd);
 wirft(fn() => raum_laden(['id' => $a['id']]), 'unbekannt', 'fremdes Konto lädt nicht');
 wirft(fn() => raum_speichern(['id' => $a['id'], 'version' => 3, 'raum' => $raum]), 'unbekannt', 'fremdes Konto speichert nicht');
 wirft(fn() => raum_loeschen(['id' => $a['id']]), 'unbekannt', 'fremdes Konto löscht nicht');
+wirft(fn() => raum_notiz(['id' => $a['id'], 'notiz' => 'x']), 'unbekannt', 'fremdes Konto ändert keine Notiz');
 wirft(fn() => raum_anlegen(['gruppe' => $a['gruppe'], 'name' => 'x', 'raum' => $raum]), 'unbekannt', 'keine Variante in fremder Gruppe');
 pruefe(raeume_liste()['raeume'] === [], 'fremdes Konto sieht keine Räume');
 

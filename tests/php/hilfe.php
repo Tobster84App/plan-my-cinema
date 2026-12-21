@@ -25,7 +25,7 @@ function wirft(callable $f, string $code, string $text): void {
 function mails(): array { global $mails; return is_file($mails) ? array_map(fn($l) => json_decode($l, true), file($mails, FILE_IGNORE_NEW_LINES)) : []; }
 function letzterToken(string $an): string { foreach (array_reverse(mails()) as $m) if ($m['an'] === $an && preg_match('/#([a-f0-9]{64})/', $m['text'], $x)) return $x[1]; return ''; }
 function letzte(): array { $m = mails(); return $m ? $m[count($m) - 1] : []; }
-function neueIp(): void { $_SERVER['REMOTE_ADDR'] = '198.51.100.' . random_int(1, 250); }
+function neueIp(): void { static $n = 0; $n++; $_SERVER['REMOTE_ADDR'] = '198.51.' . intdiv($n, 250) . '.' . ($n % 250 + 1); }
 function als(?int $id): void { $GLOBALS['PMC_SITZUNG'] = $id ? ['konto_id' => $id] : []; }
 function ende(string $name): void {
   global $ok, $fail, $tmp;

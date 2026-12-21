@@ -4,6 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import ProAuth from '../../../components/pro/ProAuth.tsx';
 import ProAccount from '../../../components/pro/ProAccount.tsx';
 import ProAdmin from '../../../components/pro/ProAdmin.tsx';
+import ProRooms from '../../../components/pro/ProRooms.tsx';
 import { PRO_UI } from '../../../i18n/pro-ui';
 import { PRO_PAGES, ROUTES, type PageId } from '../../../i18n/routes';
 import type { Lang } from '../../../lib/format';
@@ -29,5 +30,6 @@ const auth = { proLogin: 'login', proRegister: 'register', proConfirm: 'confirm'
     {id in auth && <ProAuth client:load lang={lang} modus={auth[id as keyof typeof auth]} />}
     {id === 'proAccount' && <ProAccount client:load lang={lang} />}
     {id === 'proAdmin' && <ProAdmin client:load lang={lang} />}
+    {id === 'proRooms' && <ProRooms client:load lang={lang} />}
   </div>
 </Base>

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import UnitSwitch from '../components/UnitSwitch.tsx';
+import ProBar from '../components/pro/ProBar.tsx';
 import { UI } from '../i18n/ui';
 import { LANGS, PRO_PAGES, ROUTES, path, type PageId } from '../i18n/routes';
 import type { Lang } from '../lib/format';
@@ -93,6 +94,8 @@ const nav: { id: PageId | null; label: string }[] = [
         )}
       </nav>
       <main id="main">
+        {/* Pro-Leiste nur in den Rechnern; rendert erst im Browser und nur mit Pro-Merker (nach der Anmeldung) */}
+        {['wizard', 'screen', 'modes', 'speakers', 'levels'].includes(page) && <ProBar client:only="preact" lang={lang} />}
         <slot />
       </main>
       <footer class="site-foot">

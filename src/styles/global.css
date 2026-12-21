@@ -325,3 +325,15 @@ label.check input { margin-top: 3px; }
 .pro-logo { max-width: 220px; max-height: 90px; object-fit: contain; background: #fff; border-radius: 6px; padding: 6px; align-self: flex-start; }
 .pro-admin { display: flex; flex-direction: column; gap: 12px; }
 .pro-konto p { margin: 0; }
+.pro-bar { border: 1px solid var(--beam); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.pro-bar p { margin: 0; }
+.pro-bar input[type='text'] { flex: 1 1 140px; min-width: 0; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 7px; font: 400 15px var(--body); padding: 6px 8px; }
+.pro-rooms { display: flex; flex-direction: column; gap: 14px; }
+.pro-kunde { display: flex; flex-direction: column; gap: 10px; }
+.pro-kunde h2 { font: 500 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--beam); margin: 8px 0 0; }
+.pro-raum-kopf { margin: 0; }
+.pro-variante { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 8px; }
+.pro-notiz summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+.pro-raum input[type='text'] { flex: 1 1 140px; min-width: 0; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 7px; font: 400 15px var(--body); padding: 6px 8px; }
+.pro-compare-bar { position: sticky; bottom: 0; background: var(--bg); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-top: 1px solid var(--line); }
+a.btn[aria-disabled='true'] { opacity: 0.5; pointer-events: none; }
