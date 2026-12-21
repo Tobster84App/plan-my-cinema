@@ -5,6 +5,8 @@ import ProAuth from '../../../components/pro/ProAuth.tsx';
 import ProAccount from '../../../components/pro/ProAccount.tsx';
 import ProAdmin from '../../../components/pro/ProAdmin.tsx';
 import ProRooms from '../../../components/pro/ProRooms.tsx';
+import ProReport from '../../../components/pro/ProReport.tsx';
+import ProCompare from '../../../components/pro/ProCompare.tsx';
 import { PRO_UI } from '../../../i18n/pro-ui';
 import { PRO_PAGES, ROUTES, type PageId } from '../../../i18n/routes';
 import type { Lang } from '../../../lib/format';
@@ -20,16 +22,19 @@ export function getStaticPaths() {
 const { id, lang } = Astro.props as { id: PageId; lang: Lang };
 const t = PRO_UI[lang];
 const title = `${t.pageTitles[id]} – Plan My Cinema Pro`;
+const wide = id === 'proReport' || id === 'proCompare';
 const auth = { proLogin: 'login', proRegister: 'register', proConfirm: 'confirm', proPassword: 'password' } as const;
 ---
 <Base lang={lang} page={id} title={title} description="Plan My Cinema Pro">
-  <div class="page-head pro-head">
+  <div class:list={['page-head pro-head', { 'no-print': id === 'proReport' }]}>
     <h1>{t.pageTitles[id]}</h1>
   </div>
-  <div class="pro">
+  <div class:list={['pro', { 'pro-wide': wide }]}>
     {id in auth && <ProAuth client:load lang={lang} modus={auth[id as keyof typeof auth]} />}
     {id === 'proAccount' && <ProAccount client:load lang={lang} />}
     {id === 'proAdmin' && <ProAdmin client:load lang={lang} />}
     {id === 'proRooms' && <ProRooms client:load lang={lang} />}
+    {id === 'proReport' && <ProReport client:load lang={lang} />}
+    {id === 'proCompare' && <ProCompare client:load lang={lang} />}
   </div>
 </Base>

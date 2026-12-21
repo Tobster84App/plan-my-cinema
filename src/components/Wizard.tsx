@@ -7,19 +7,19 @@ import { path, type PageId } from '../i18n/routes';
 import { SPEAKERS_UI } from '../i18n/speakers-ui';
 import { UI } from '../i18n/ui';
 import { WIZARD_UI } from '../i18n/wizard-ui';
-import { fmtInches, fmtLength, fmtNum, type Lang } from '../lib/format';
+import { fmtLength, fmtNum, type Lang } from '../lib/format';
 import { speedOfSound } from '../lib/modes';
 import { seatSpread } from '../lib/modes-calc';
 import { applyProjector } from '../lib/projectors';
 import { AURO_LAYOUTS, DOLBY_LAYOUTS, LEVEL_GROUPS, LIMITS, type LevelGroup, type LevelGroupSpec, type SensBasis, type SpeakerLayout, type Subwoofer } from '../lib/room';
 import { LAYOUT_CHANNELS } from '../lib/speakers';
-import type { Status } from '../lib/speakers';
 import { groupsEqual, levelGroupOf, linkGroups } from '../lib/levels';
 import { channelRule } from '../lib/speakers';
 import { isBox } from '../lib/shape';
 import { seatSpreadFromSim } from '../lib/fdtd';
 import { SHAPE_UI } from '../i18n/shape-ui';
 import { SimResults } from './SimResults';
+import { SummaryCards, Verdict } from './SummaryCards';
 import { useBassSim } from './useBassSim';
 import { SUB_PRESET_IDS, subPreset, suggestProjectorDistance, suggestScreenWidth, wizardSummary, type SubPresetId } from '../lib/wizard';
 import { initBrowserState, isSample, room, units, updateRoom } from '../state/room';
@@ -36,22 +36,11 @@ import { useSpeakerDrag } from './useSpeakerDrag';
 const STEPS = 6;
 const PARAM = 'schritt';
 
-const Pill = ({ s, text }: { s: Status; text: string }) => (
-  <span class="pill" style={{ color: STATUS_COLOR[s] }}>{text}</span>
-);
-
 /** Auswahlknopf im Stil der Rechner (hervorgehoben, wenn gewählt) */
 const Choice = ({ on, onClick, children }: { on: boolean; onClick: () => void; children: ComponentChildren }) => (
   <button type="button" class="btn small" aria-pressed={on} style={on ? { borderColor: 'var(--info)', color: 'var(--fg)' } : undefined} onClick={onClick}>
     {children}
   </button>
-);
-
-const Verdict = ({ s, text }: { s: Status; text: string }) => (
-  <p class="verdict" style={{ color: STATUS_COLOR[s] }}>
-    <span aria-hidden="true">{STATUS_ICON[s]} </span>
-    {text}
-  </p>
 );
 
 const sameSubs = (a: Subwoofer[], b: Subwoofer[]) => a.length === b.length && a.every((s, i) => Math.abs(s.x - b[i].x) < 0.01 && Math.abs(s.y - b[i].y) < 0.01);
@@ -568,54 +557,11 @@ export default function Wizard({ lang }: { lang: Lang }) {
   }
 
   function StepSummary() {
-    const r = sum.screen;
-    const sp = sum.speakersResult;
-    const selected = PROJECTORS.find((p) => p.id === m.projector.modelId);
-    const worst = [...sum.levelsResult.rows.map((x) => ({ id: x.id, reserve: x.reserve })), ...(sum.sub.count ? [{ id: 'Sub', reserve: sum.sub.reserve }] : [])].reduce<{ id: string; reserve: number } | null>((a, x) => (!a || x.reserve < a.reserve ? x : a), null);
-    const Block = (title: string, s: Status | null, page: PageId | null, children: ComponentChildren) => (
-      <div class="card" key={title}>
-        <div class="wiz-sum-head">
-          <h2>{title}</h2>
-          {s && <Pill s={s} text={tw.status[s]} />}
-        </div>
-        {children}
-        {page && <p class="hint no-print"><a href={path(page, lang)}>{tw.inDetail} →</a></p>}
-      </div>
-    );
     return (
       <div class="wiz-sum">
         <p class="hint">{tw.s6Intro}</p>
         {isSample.value && <p class="sample">{tw.sampleNote}</p>}
-        <div class="cards">
-          {Block(tw.sumRoom, sum.status.room, null, <>
-            <p>{tw.roomLine(f(m.room.length), f(m.room.width), f(m.room.height))}</p>
-            <p>{tw.seatsLine(m.seating.rows, m.seating.seatsPerRow)} · {tw.seatDistance}: {f(m.seat.distance)}</p>
-            {sum.screen.issues.map((i) => <p key={i} class="hint err">{tg.issues[i]}</p>)}
-            {m.seating.rows > 1 && <p class="hint">{sum.detail.sight === 'ok' ? tw.sightOk : tw.sightBad}</p>}
-          </>)}
-          {Block(tw.sumScreen, sum.status.screen, "screen", <>
-            <p>{tw.screenLine(f(r.geo.width), fmtInches(r.geo.diagonal, lang))} · {ASPECTS.find((a) => String(a.v) === aspectValue(m.screen.aspect))?.[lang] ?? ''}</p>
-            <p>{selected ? tw.projLine(`${selected.manufacturer} ${selected.model}`, f(m.projector.distance)) : `${tw.projManual} · ${f(m.projector.distance)}`}</p>
-            <p>{fmtNum(r.fl, 1, lang)} fL · {tw.angleLine(`${fmtNum(r.angle, 0, lang)}°`)}</p>
-            <Verdict s={sum.detail.throw} text={{ ok: tg.throwOk, tooClose: tg.throwTooClose, tooFar: tg.throwTooFar }[r.throwStatus]} />
-            {sum.detail.shift !== 'ok' && <Verdict s={sum.detail.shift} text={[r.shift.vStatus, r.shift.hStatus].includes('outside') ? tg.shiftOutside : tg.shiftUnknown} />}
-            {sum.detail.brightness !== 'ok' && <Verdict s="bad" text={tg.rDim} />}
-          </>)}
-          {Block(tw.sumBass, null, "modes", <>
-            <p>{tw.bassLine(sum.modes.subs.length, tw.bassHow[m.bass.mode])}</p>
-            {sum.modes.seats.length > 1 && box && <p>{tw.modesLine(db(sum.modes.spread.mean))}</p>}
-            {sum.modes.seats.length > 1 && !box && <p>{simSpread != null ? tw.modesLine(db(simSpread)) : SHAPE_UI[lang].simRunning('')}</p>}
-            <p class="hint">{tw.bassNote}</p>
-          </>)}
-          {Block(tw.sumSpeakers, sum.status.speakers, "speakers", <>
-            <p>{m.speakers.layout} · {tw.speakerCount(sp.speakers.length)}</p>
-            <p>{tw.spkResult(sp.counts.ok, sp.speakers.length)}</p>
-          </>)}
-          {Block(tw.sumLevels, sum.status.levels, "levels", <>
-            <p>{sum.status.levels === 'ok' ? tw.levelsOk : worst ? tw.levelsWorst(worst.id, db(worst.reserve)) : ''}</p>
-            <p class="hint">{tl.calSpl}: {db(m.levels.calSpl)}</p>
-          </>)}
-        </div>
+        <SummaryCards m={m} sum={sum} lang={lang} units={u} simSpread={simSpread} box={box} links />
         <div class="tools no-print">
           <button type="button" class="btn" onClick={() => window.print()}>{tw.print}</button>
         </div>

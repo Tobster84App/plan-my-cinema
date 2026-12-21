@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { api, datumAnzeige, logoPruefen, ordneRaeume, type RaumKopf } from '../src/lib/pro';
+import { api, datumAnzeige, idsAusHash, logoPruefen, ordneRaeume, type RaumKopf } from '../src/lib/pro';
 import { loadPro, savePro, type KeyValueStore } from '../src/lib/storage';
 
 const kopf = (id: number, gruppe: number, kunde: string, name: string, variante: 'A' | 'B' | 'C', geaendert = '2026-12-01 10:00:00'): RaumKopf =>
@@ -78,5 +78,17 @@ describe('Pro-Merker im Browser', () => {
     expect(loadPro(s)).toBeNull();
     savePro(null, s);
     expect(loadPro(s)).toBeNull();
+  });
+});
+
+describe('idsAusHash', () => {
+  it('liest eine ID für den Bericht', () => {
+    expect(idsAusHash('#id=5', 1)).toEqual([5]);
+  });
+  it('liest bis zu drei IDs für den Vergleich, ohne Doppelte und Unsinn', () => {
+    expect(idsAusHash('#ids=3,1,3,x,-2,0,7,9', 3)).toEqual([3, 1, 7]);
+  });
+  it('leer ohne Anker', () => {
+    expect(idsAusHash('', 3)).toEqual([]);
   });
 });

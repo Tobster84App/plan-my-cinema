@@ -337,3 +337,40 @@ label.check input { margin-top: 3px; }
 .pro-raum input[type='text'] { flex: 1 1 140px; min-width: 0; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 7px; font: 400 15px var(--body); padding: 6px 8px; }
 .pro-compare-bar { position: sticky; bottom: 0; background: var(--bg); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-top: 1px solid var(--line); }
 a.btn[aria-disabled='true'] { opacity: 0.5; pointer-events: none; }
+
+/* Pro: Bericht und Vergleich */
+.pro.pro-wide { max-width: 1000px; }
+.pro-report { display: flex; flex-direction: column; gap: 14px; }
+.rep-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--beam); }
+.rep-logo { max-width: 220px; max-height: 80px; object-fit: contain; background: #fff; border-radius: 6px; padding: 4px; }
+.rep-firma { margin: 0; white-space: pre-line; font-weight: 600; }
+.rep-title { font: 800 30px/1.1 var(--display); text-transform: uppercase; margin: 4px 0 0; }
+.rep-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; color: var(--muted); }
+.rep-meta strong { color: var(--fg); }
+.rep-notiz { border-left: 3px solid var(--beam); padding: 4px 0 4px 12px; }
+.rep-notiz h3 { margin: 0 0 4px; font: 500 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--beam); }
+.rep-notiz p { margin: 0; white-space: pre-line; }
+.rep-fig { margin: 0; break-inside: avoid; }
+.rep-fig figcaption { font: 500 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.rep-made { margin-top: 0; }
+.pro-compare { display: flex; flex-direction: column; gap: 12px; }
+.cmp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.cmp { border-collapse: collapse; width: 100%; min-width: 480px; font-size: 14px; }
+table.cmp th, table.cmp td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+table.cmp thead th { font-weight: 600; }
+table.cmp thead th small { display: block; color: var(--muted); font-weight: 400; }
+table.cmp thead th .pro-pill { display: inline-block; margin: 4px 0 0; }
+table.cmp tbody th[scope='row'] { color: var(--muted); font-weight: 400; width: 30%; }
+table.cmp tr.grp th { font: 500 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--beam); padding-top: 16px; }
+table.cmp td.diff { background: var(--beam-soft); }
+table.cmp td.cmp-notiz { white-space: pre-line; }
+@media print {
+  .pro.pro-wide { max-width: none; }
+  .pro-report, .pro-compare { --bg: #fff; --panel: #fff; --fg: #000; --muted: #444; --line: #bbb; --line-strong: #888; --beam: #9a6a00; --beam-soft: #f4ead2; --ok: #1d7a52; --warn: #a86300; --bad: #b3261e; --info: #2b5aa8; color: #000; }
+  .rep-title, .card h2 { color: #000; }
+  table.cmp td.diff { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+/* Vergleich auf dem Handy: Zeilenbeschriftung bleibt beim Wischen stehen */
+table.cmp tbody th[scope='row'], table.cmp thead th:first-child { position: sticky; left: 0; background: var(--bg); z-index: 1; }
+@media (max-width: 600px) { table.cmp { font-size: 13px; } table.cmp tbody th[scope='row'] { width: auto; min-width: 104px; max-width: 120px; } }
+table.cmp tr.grp th span { position: sticky; left: 8px; }

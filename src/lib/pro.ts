@@ -121,3 +121,17 @@ export function logoPruefen(datei: { type: string; size: number }): 'ok' | 'form
   if (datei.size > 500_000) return 'gross';
   return 'ok';
 }
+
+/** Raum-IDs aus dem Adressanker lesen: „#id=5“ oder „#ids=1,2,3“ → eindeutige positive Ganzzahlen, höchstens max. */
+export function idsAusHash(hash: string, max: number): number[] {
+  const p = new URLSearchParams(hash.replace(/^#/, ''));
+  const roh = (p.get('ids') ?? p.get('id') ?? '').split(',');
+  const ids: number[] = [];
+  for (const r of roh) {
+    if (!/^\d{1,10}$/.test(r.trim())) continue;
+    const n = Number(r.trim());
+    if (n > 0 && !ids.includes(n)) ids.push(n);
+    if (ids.length >= max) break;
+  }
+  return ids;
+}
