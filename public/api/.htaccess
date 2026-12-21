@@ -1,0 +1,3 @@
+# Pro-Schnittstelle: Authorization-Kopf an PHP weitergeben (HTTP-Anmeldung des Cronjobs im KAS).
+# Bewusst ohne RewriteEngine, damit die Regeln aus /.htaccess (Umleitung auf https) hier weiter gelten.
+SetEnvIf Authorization "(.+)" HTTP_AUTHORIZATION=$1
