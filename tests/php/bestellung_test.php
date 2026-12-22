@@ -58,6 +58,7 @@ foreach (["PMC-$jahr-0001", 'KernDigit', 'Leharweg 17', 'Muster GmbH', 'Max Must
           'DE123456789', '100,00 €', 'Umsatzsteuer 19 %', '19,00 €', '119,00 €', 'Leistungszeitraum: 12 Monate ab Freischaltung', datum_de(heute())] as $t) {
   pruefe(im_pdf($pdf, $t), "PDF enthält „{$t}“");
 }
+pruefe(str_contains($pdf, '/Subtype /Image') && str_contains($pdf, '/Filter /DCTDecode'), 'Logo als JPEG im PDF');
 // xref-Tabelle zeigt auf die Objekte
 preg_match('/startxref\n(\d+)/', $pdf, $x);
 pruefe(substr($pdf, (int)$x[1], 4) === 'xref', 'startxref zeigt auf die xref-Tabelle');
@@ -105,7 +106,7 @@ $liste = bestellungen_liste()['bestellungen'];
 pruefe($liste[0]['nummer'] === "PMC-$jahr-0004" && $liste[0]['art'] === 'storno' && $liste[0]['brutto'] === -11900 && $liste[0]['stornoZu'] === $e['id'], 'Stornorechnung 0004 mit negativem Betrag');
 pruefe($liste[1]['status'] === 'storniert' && konto_laden($eva)['status'] === 'frei', 'Original storniert, Konto wieder ohne Pro');
 $spdf = base64_decode(rechnung_holen(['id' => $liste[0]['id']])['pdf']);
-pruefe(im_pdf($spdf, 'Stornorechnung') && im_pdf($spdf, "Storno der Rechnung PMC-$jahr-0003") && im_pdf($spdf, '-119,00 €'), 'Storno-PDF verweist auf das Original');
+pruefe(im_pdf($spdf, 'Stornorechnung') && im_pdf($spdf, "stornieren wir die Rechnung PMC-$jahr-0003") && im_pdf($spdf, '-119,00 €'), 'Storno-PDF verweist auf das Original');
 pruefe(str_starts_with(letzte()['anhang']['name'] ?? '', 'Stornorechnung_'), 'Kunde bekommt Stornorechnung');
 wirft(fn() => bestellung_stornieren(['id' => $e['id']]), 'schonErledigt', 'nicht doppelt stornieren');
 wirft(fn() => bestellung_bezahlt(['id' => $liste[0]['id']]), 'unbekannt', 'Stornorechnung kann nicht bezahlt werden');

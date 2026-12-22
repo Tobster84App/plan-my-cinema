@@ -239,70 +239,145 @@ function bestellung_stornieren(array $d): array {
 
 /* ---------- PDF ---------- */
 
+// Gestaltung nach Vorlage des Inhabers (22.12.2026): Logo oben links, Absender rechts, Tabelle mit Kopfzeile, Summenblock,
+// Fußzeile in drei Spalten. Farben aus dem KernDigit-Logo. kerndigit-logo.jpg: einmalig aus dem offiziellen Logo
+// (Repo kerndigit, marke/original/01_KernDigit_Horizontal.svg, Schrift IBM Plex Sans 600) gerendert, weißer Hintergrund.
+const PDF_DUNKEL = '#2F3A45';
+const PDF_ORANGE = '#FF6A13';
+const PDF_GRAU = '#6B7580';
+const PDF_HELL = '#EEF1F4';
+
 function rechnung_pdf_erzeugen(array $b): string {
   $r = rechnung_konfig();
   $abs = $r['absender'];
   $storno = $b['art'] === 'storno';
-  $pdf = new Pdf(($storno ? 'Stornorechnung ' : 'Rechnung ') . $b['nummer'], $abs[0]);
+  $titel = $storno ? 'Stornorechnung' : 'Rechnung';
+  $pdf = new Pdf("$titel {$b['nummer']}", $abs[0]);
   $L = 20; $R = 190;
-  // Absenderzeile über der Anschrift
-  $pdf->text($L, 45, implode(' · ', array_filter([$abs[0], $abs[2] ?? '', $abs[3] ?? ''])), 7);
-  $e = $b['empfaenger'];
-  $y = 53;
-  foreach (array_filter([$e['firma'] ?? '', $e['name'] ?? '', $e['strasse'] ?? '', trim(($e['plz'] ?? '') . ' ' . ($e['ort'] ?? '')), $e['land'] ?? '']) as $z) {
-    $pdf->text($L, $y, $z, 10); $y += 5;
+
+  // Kopf: Logo links, Absender rechts
+  $logo = @file_get_contents(__DIR__ . '/kerndigit-logo.jpg');
+  if ($logo !== false) $pdf->bild($logo, $L, 16, 58);
+  $pdf->farbe(PDF_DUNKEL);
+  $y = 17;
+  foreach ($abs as $i => $z) {
+    if ($i === 1) continue;                       // „Inhaber: …“ steht in der Fußzeile
+    $pdf->text(140, $y, $z, 9, $i === 0 ? 'B' : 'R'); $y += 4.3;
   }
-  // Absender rechts oben
-  $y2 = 20;
-  foreach ($abs as $i => $z) { $pdf->text(130, $y2, $z, 9, $i === 0 ? 'B' : 'R'); $y2 += 4.5; }
-  $pdf->text(130, $y2 + 1, $r['absender_email'], 9);
-  $pdf->text(130, $y2 + 5.5, 'plan-my-cinema.com', 9);
-  // Kopfdaten
+  $pdf->farbe(PDF_GRAU);
+  $pdf->text(140, $y + 1, $r['absender_email'], 9);
+  $pdf->text(140, $y + 5.3, 'plan-my-cinema.com', 9);
+  $pdf->linie($L, 45, $R, 45, 0.8, PDF_ORANGE);
+
+  // Anschrift mit Absenderzeile (Fensterumschlag)
+  $pdf->farbe(PDF_GRAU);
+  $pdf->text($L, 53, implode(' · ', array_filter([$abs[0], $abs[2] ?? '', $abs[3] ?? ''])), 7);
+  $pdf->linie($L, 54.5, 100, 54.5, 0.3, '#B8C0C8');
+  $pdf->farbe('#000000');
+  $e = $b['empfaenger'];
+  $y = 60;
+  foreach (array_filter([$e['firma'] ?? '', $e['name'] ?? '', $e['strasse'] ?? '', trim(($e['plz'] ?? '') . ' ' . ($e['ort'] ?? '')), $e['land'] ?? '']) as $z) {
+    $pdf->text($L, $y, $z, 10); $y += 4.8;
+  }
+
+  // Rechnungsdaten rechts
   $kopf = [['Rechnungsnummer', $b['nummer']], ['Rechnungsdatum', datum_de($b['datum'])], ['Kundennummer', (string)$b['kunde_nr']]];
   if (($e['ustid'] ?? '') !== '') $kopf[] = ['USt-IdNr. Kunde', $e['ustid']];
-  $y = 92;
-  $pdf->text($L, $y, $storno ? 'Stornorechnung' : 'Rechnung', 16, 'B');
-  $y += 9;
-  foreach ($kopf as [$a, $w]) { $pdf->text($L, $y, $a, 9); $pdf->text(60, $y, $w, 9, 'B'); $y += 5; }
-  $y += 6;
-  if ($storno) {
-    $pdf->text($L, $y, "Storno der Rechnung {$b['storno_zu']} vom " . datum_de($b['storno_datum'] ?? null) . '.', 10); $y += 9;
+  $y = 60;
+  foreach ($kopf as [$a, $w]) {
+    $pdf->farbe(PDF_GRAU); $pdf->text(130, $y, $a, 8.5);
+    $pdf->farbe(PDF_DUNKEL); $pdf->text(160, $y, $w, 8.5, 'B');
+    $y += 4.8;
   }
+
+  // Titel und Anrede
+  $pdf->farbe(PDF_DUNKEL);
+  $pdf->text($L, 98, $titel, 20, 'B');
+  $pdf->flaeche($L, 101, 14, 1.2, PDF_ORANGE);
+  $pdf->farbe('#000000');
+  $y = 111;
+  $name = trim((string)($e['name'] ?? ''));
+  $pdf->text($L, $y, $name !== '' ? "Hallo $name," : 'Hallo,', 10); $y += 5.5;
+  $pdf->text($L, $y, $storno ? "hiermit stornieren wir die Rechnung {$b['storno_zu']} vom " . datum_de($b['storno_datum'] ?? null) . '.'
+                             : 'vielen Dank für deine Bestellung. Wir berechnen dir:', 10);
+  $y += 10;
+
   // Tabelle
-  $pdf->text($L, $y, 'Pos.', 9, 'B'); $pdf->text(32, $y, 'Leistung', 9, 'B'); $pdf->text(140, $y, 'Menge', 9, 'B'); $pdf->textRechts($R, $y, 'Netto', 9, true);
-  $y += 2; $pdf->linie($L, $y, $R, $y); $y += 6;
+  $pdf->flaeche($L, $y - 5, $R - $L, 7.5, PDF_HELL);
+  $pdf->farbe(PDF_DUNKEL);
+  $pdf->text($L + 2, $y, 'Pos.', 8.5, 'B'); $pdf->text(32, $y, 'Bezeichnung', 8.5, 'B'); $pdf->text(122, $y, 'Menge', 8.5, 'B');
+  $pdf->textRechts(162, $y, 'Einzelpreis', 8.5, true); $pdf->textRechts($R - 2, $y, 'Gesamtpreis', 8.5, true);
+  $y += 9;
   $p = $b['preis'];
-  $pdf->text($L, $y, '1', 10);
-  $pdf->text(32, $y, 'Plan My Cinema Pro – Nutzung für ' . LAUFZEIT_MONATE . ' Monate', 10);
-  $pdf->text(140, $y, '1', 10);
-  $pdf->textRechts($R, $y, euro($p['netto']), 10);
-  $y += 5;
+  $pdf->farbe('#000000');
+  $pdf->text($L + 2, $y, '1', 10);
+  $pdf->text(32, $y, 'Plan My Cinema Pro – Nutzung für ' . LAUFZEIT_MONATE . ' Monate', 10, 'B');
+  $pdf->text(122, $y, '1 Stück', 10);
+  $pdf->textRechts(162, $y, euro($p['netto']), 10);
+  $pdf->textRechts($R - 2, $y, euro($p['netto']), 10);
+  $y += 4.8;
+  $pdf->farbe(PDF_GRAU);
+  if (!$storno) {
+    $pdf->text(32, $y, 'Online-Zugang zum Heimkino-Planer mit Räumen im Konto, Varianten, Vergleich und Bericht.', 8.5); $y += 4.3;
+    $pdf->text(32, $y, 'Ohne automatische Verlängerung.', 8.5); $y += 4.3;
+  }
+  $y += 2;
+  $pdf->linie($L, $y, $R, $y, 0.3, '#B8C0C8');
+  $y += 4;
   if (!$storno) {
     $zeit = $b['von'] ? 'Leistungszeitraum: ' . datum_de($b['von']) . ' bis ' . datum_de($b['bis'])
                       : 'Leistungszeitraum: ' . LAUFZEIT_MONATE . ' Monate ab Freischaltung nach Zahlungseingang';
-    $pdf->text(32, $y, $zeit, 8.5); $y += 4.5;
-    $pdf->text(32, $y, 'Online-Zugang ohne automatische Verlängerung', 8.5); $y += 4.5;
+    $pdf->text($L + 2, $y + 2, $zeit, 8.5);
   }
-  $y += 2; $pdf->linie($L, $y, $R, $y, 0.3); $y += 6;
-  foreach ([['Summe netto', euro($p['netto']), false], ["Umsatzsteuer {$p['satz']} %", euro($p['ust']), false], ['Gesamtbetrag', euro($p['brutto']), true]] as [$a, $w, $f]) {
-    $pdf->text(110, $y, $a, 10, $f ? 'B' : 'R'); $pdf->textRechts($R, $y, $w, 10, $f); $y += 5.5;
+
+  // Summenblock rechts
+  $sy = $y + 2;
+  $pdf->farbe('#000000');
+  foreach ([['Summe netto', euro($p['netto'])], ["Umsatzsteuer {$p['satz']} %", euro($p['ust'])]] as [$a, $w]) {
+    $pdf->text(128, $sy, $a, 9.5); $pdf->textRechts($R - 2, $sy, $w, 9.5); $sy += 5.5;
   }
-  $y += 8;
+  $pdf->flaeche(124, $sy - 4.2, $R - 124, 8, PDF_DUNKEL);
+  $pdf->farbe('#FFFFFF');
+  $pdf->text(128, $sy + 0.8, 'Gesamtbetrag', 10.5, 'B');
+  $pdf->textRechts($R - 2, $sy + 0.8, euro($p['brutto']), 10.5, true);
+  $y = $sy + 16;
+
+  // Zahlung
+  $pdf->farbe('#000000');
   if ($storno) {
-    $pdf->text($L, $y, 'Der Betrag der stornierten Rechnung ist nicht mehr zu zahlen.', 10);
+    $pdf->text($L, $y, 'Der Betrag der stornierten Rechnung ist nicht mehr zu zahlen.', 10); $y += 12;
   } else {
-    $pdf->text($L, $y, 'Bitte überweise den Gesamtbetrag bis ' . datum_de($b['faellig']) . ' auf folgendes Konto:', 10); $y += 6;
-    foreach ([['Empfänger', $abs[0]], ['IBAN', $r['iban']], ['BIC', $r['bic']], ['Bank', $r['bank']], ['Verwendungszweck', $b['nummer']]] as [$a, $w]) {
-      if ($w === '') continue;
-      $pdf->text($L, $y, $a, 9); $pdf->text(60, $y, $w, 9, 'B'); $y += 4.8;
+    $pdf->text($L, $y, 'Bitte überweise den Gesamtbetrag bis ' . datum_de($b['faellig']) . '. Nach Zahlungseingang schalten wir Pro frei', 10); $y += 4.8;
+    $pdf->text($L, $y, 'und schicken dir eine E-Mail.', 10); $y += 7;
+    $zeilen = array_values(array_filter([['Empfänger', $abs[0]], ['IBAN', $r['iban']], ['BIC', $r['bic']], ['Bank', $r['bank']], ['Verwendungszweck', $b['nummer']]], fn($z) => $z[1] !== ''));
+    $pdf->flaeche($L, $y - 4.5, 100, count($zeilen) * 4.8 + 4, PDF_HELL);
+    $pdf->flaeche($L, $y - 4.5, 1.2, count($zeilen) * 4.8 + 4, PDF_ORANGE);
+    foreach ($zeilen as [$a, $w]) {
+      $pdf->farbe(PDF_GRAU); $pdf->text($L + 5, $y, $a, 9);
+      $pdf->farbe(PDF_DUNKEL); $pdf->text($L + 38, $y, $w, 9, 'B');
+      $y += 4.8;
     }
-    $y += 4;
-    $pdf->text($L, $y, 'Nach Zahlungseingang schalten wir Pro frei und schicken dir eine E-Mail.', 9);
+    $y += 8;
   }
-  // Fußzeile
-  $pdf->linie($L, 272, $R, 272, 0.3);
-  $steuer = array_filter([$r['steuernummer'] !== '' ? 'Steuernummer ' . $r['steuernummer'] : '', $r['ustid'] !== '' ? 'USt-IdNr. ' . $r['ustid'] : '']);
-  $pdf->text($L, 277, implode(' · ', array_filter([$abs[0], $abs[1] ?? '', $abs[2] ?? '', $abs[3] ?? ''])), 7.5);
-  $pdf->text($L, 281, implode(' · ', [...$steuer, $r['absender_email']]), 7.5);
+  $pdf->farbe('#000000');
+  $pdf->text($L, $y, 'Viele Grüße', 10);
+  $pdf->text($L, $y + 5, $abs[0], 10, 'B');
+
+  // Fußzeile in drei Spalten
+  $pdf->linie($L, 268, $R, 268, 0.3, '#B8C0C8');
+  $steuer = array_values(array_filter([$r['steuernummer'] !== '' ? 'Steuernummer ' . $r['steuernummer'] : '', $r['ustid'] !== '' ? 'USt-IdNr. ' . $r['ustid'] : '']));
+  $spalten = [
+    [$abs[0], $abs[1] ?? '', $abs[2] ?? '', trim(($abs[3] ?? '') . ', ' . ($abs[4] ?? ''), ', ')],
+    ['Kontakt', $r['absender_email'], 'plan-my-cinema.com'],
+    ['Bank und Steuer', $r['bank'] !== '' ? $r['bank'] : '', $r['iban'] !== '' ? 'IBAN ' . $r['iban'] : '', ...$steuer],
+  ];
+  foreach ($spalten as $i => $sp) {
+    $x = [$L, 82, 130][$i];
+    $yy = 273;
+    foreach (array_values(array_filter($sp, fn($z) => $z !== '')) as $j => $z) {
+      $pdf->farbe($j === 0 ? PDF_DUNKEL : PDF_GRAU);
+      $pdf->text($x, $yy, $z, 7.2, $j === 0 ? 'B' : 'R'); $yy += 3.6;
+    }
+  }
   return $pdf->ausgabe();
 }
