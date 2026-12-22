@@ -2,7 +2,8 @@
 // Tests von Bestellung, Rechnung, Zahlung, Storno und Laufzeit. Aufruf: php tests/php/bestellung_test.php
 declare(strict_types=1);
 require __DIR__ . '/hilfe.php';
-test_config(['rechnung' => ['offen' => true, 'preis_brutto_cent' => 11900, 'ust_satz' => 19, 'steuernummer' => '12/345/67890',
+// Grundfall mit Umsatzsteuer (kleinunternehmer = false), Kleinunternehmer-Fall weiter unten
+test_config(['rechnung' => ['offen' => true, 'kleinunternehmer' => false, 'preis_brutto_cent' => 11900, 'ust_satz' => 19, 'steuernummer' => '12/345/67890',
   'iban' => 'DE00 1234 5678 9012 3456 78', 'bic' => 'TESTDEFFXXX', 'bank' => 'Testbank']]);
 require __DIR__ . '/../../public/api/_intern/taeglich.php';
 
@@ -15,7 +16,7 @@ function konto(string $email, string $status, ?string $bis, string $rolle = 'kun
 function im_pdf(string $pdf, string $text): bool { return str_contains($pdf, mb_convert_encoding($text, 'Windows-1252', 'UTF-8')); }
 $jahr = substr(heute(), 0, 4);
 $adresse = ['name' => 'Max Muster', 'firma' => 'Muster GmbH', 'strasse' => 'Hauptstr. 1', 'plz' => '74193', 'ort' => 'Schwaigern',
-            'bedingungen' => true, 'beginn' => true];
+            'bedingungen' => true, 'sofort' => true];
 
 // Rechenhilfen (von Hand: 119,00 € brutto bei 19 % = 100,00 € netto + 19,00 € USt;
 // 99,00 € / 1,19 = 83,193… → 83,19 € netto, USt 99,00 − 83,19 = 15,81 €)
@@ -32,7 +33,6 @@ $eva = konto('eva@example.de', 'frei', null);
 als($max);
 pruefe(bestell_info()['art']['art'] === 'neu' && bestell_info()['preis']['brutto'] === 11900 && bestell_info()['fehlt'] === [], 'Bestellseite: neu, Preis, offen');
 wirft(fn() => bestellen(['bedingungen' => false] + $adresse), 'zustimmung', 'ohne Bedingungen');
-wirft(fn() => bestellen(['beginn' => false] + $adresse), 'zustimmung', 'ohne Zustimmung zum Beginn');
 wirft(fn() => bestellen(['plz' => '1234'] + $adresse), 'plz', 'PLZ nicht 5-stellig');
 wirft(fn() => bestellen(['land' => 'Österreich'] + $adresse), 'nurDeutschland', 'nur Deutschland (K6 a)');
 wirft(fn() => bestellen(['ustid' => 'ATU12345678'] + $adresse), 'ustid', 'USt-IdNr. nicht deutsch');
@@ -140,5 +140,44 @@ $zweit = array_column(array_slice(mails(), $vorher), 'an');
 pruefe(!in_array('bald@example.de', $zweit, true) && !in_array('weg@example.de', $zweit, true), 'keine doppelten Erinnerungen');
 // das abgelaufene Konto wird nicht sofort wegen J4 gelöscht (Frist zählt ab dem Löschen der Räume)
 pruefe(konto_laden($alt) !== null, 'abgelaufenes Konto bleibt bestehen');
+
+// Widerruf (F1 a): ohne „sofort“ startet Pro erst am Tag nach Ablauf der 14-tägigen Widerrufsfrist
+als($ohne = konto('ohne@example.de', 'frei', null));
+$o = bestellen(['sofort' => false] + $adresse)['bestellung'];
+pruefe($o['sofort'] === false, 'Bestellung ohne sofortigen Beginn');
+$zu = db()->prepare('SELECT zustimmung FROM bestellungen WHERE id = ?'); $zu->execute([$o['id']]);
+pruefe(str_contains((string)$zu->fetchColumn(), 'erst nach Ablauf der Widerrufsfrist'), 'Zustimmung vermerkt: Beginn nach der Frist');
+pruefe(im_pdf(base64_decode(rechnung_holen(['id' => $o['id']])['pdf']), 'frühestens nach Ablauf der Widerrufsfrist'), 'Rechnung nennt späteren Beginn');
+als($admin);
+$vorher = count(mails());
+$ob = bestellung_bezahlt(['id' => $o['id']])['bestellung'];
+// von Hand: bestellt heute → Frist endet mit Ablauf von heute + 14 Tagen → Beginn heute + 15 Tage
+pruefe($ob['von'] === plus(heute(), '+15 days') && $ob['bis'] === laufzeit_ende(plus(heute(), '+15 days')), 'Laufzeit beginnt am Tag nach der Widerrufsfrist');
+$ko = konto_laden($ohne);
+pruefe($ko['status'] === 'wartet' && zugang($ko) === 'keiner', 'vorher noch kein Zugang');
+pruefe(str_contains(letzte()['betreff'], 'Widerrufsfrist'), 'Mail: Zahlung da, Start nach der Frist');
+tagesaufgaben(plus(heute(), '+14 days'));
+pruefe(konto_laden($ohne)['status'] === 'wartet', 'am 14. Tag noch nicht freigeschaltet');
+$vorher = count(mails());
+$log = tagesaufgaben(plus(heute(), '+15 days'));
+$ko = konto_laden($ohne);
+pruefe($ko['status'] === 'aktiv' && $ko['lizenz_bis'] === $ob['bis'], 'am 15. Tag automatisch freigeschaltet');
+pruefe((bool)array_filter($log, fn($z) => str_contains($z, 'ohne@example.de')) && in_array('ohne@example.de', array_column(array_slice(mails(), $vorher), 'an'), true), 'Kunde und Inhaber werden informiert');
+$vorher = count(mails());
+tagesaufgaben(plus(heute(), '+16 days'));
+pruefe(!in_array('ohne@example.de', array_column(array_slice(mails(), $vorher), 'an'), true), 'keine zweite Freischalt-Mail');
+
+// Widerruf nach Zahlung: Storno einer bezahlten Rechnung nimmt die Laufzeit zurück
+als($sofort = konto('sofort@example.de', 'frei', null));
+$s1 = bestellen($adresse)['bestellung'];
+als($admin);
+bestellung_bezahlt(['id' => $s1['id']]);
+pruefe(zugang(konto_laden($sofort)) === 'voll', 'mit „sofort“ gleich freigeschaltet');
+bestellung_stornieren(['id' => $s1['id']]);
+$ks = konto_laden($sofort);
+pruefe($ks['lizenz_bis'] === plus(heute(), '-1 days') && zugang($ks) === 'export', 'nach Storno nur noch Export (30 Tage)');
+pruefe(str_contains(letzte()['text'], 'zurück'), 'Mail kündigt Erstattung an');
+$sp = db()->query("SELECT pdf FROM bestellungen WHERE art = 'storno' ORDER BY id DESC LIMIT 1")->fetchColumn();
+pruefe(im_pdf(base64_decode($sp), 'Den bezahlten Betrag erstatten wir dir'), 'Storno-PDF nennt Erstattung');
 
 ende('bestellung');

@@ -136,7 +136,7 @@ jobs:
                   "cron_schluessel" => trim(getenv("PRO_CRON_KEY")), "sicherung_ordner" => null,
                   "registrierung" => false,
                   // Bestellung bleibt bis zum „los“ des Inhabers geschlossen („offen“ => false)
-                  "rechnung" => ["offen" => false, "preis_brutto_cent" => ctype_digit(trim((string)getenv("PRO_PREIS_CENT"))) ? (int)trim(getenv("PRO_PREIS_CENT")) : null,
+                  "rechnung" => ["offen" => false, "kleinunternehmer" => true, "preis_brutto_cent" => ctype_digit(trim((string)getenv("PRO_PREIS_CENT"))) ? (int)trim(getenv("PRO_PREIS_CENT")) : null,
                     "ust_satz" => 19, "steuernummer" => trim((string)getenv("PRO_STEUERNUMMER")), "ustid" => trim((string)getenv("PRO_USTID")),
                     "iban" => trim((string)getenv("PRO_IBAN")), "bic" => trim((string)getenv("PRO_BIC")), "bank" => trim((string)getenv("PRO_BANK")),
                     "zahlungsziel_tage" => 14]];

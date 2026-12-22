@@ -45,7 +45,7 @@ function tagesaufgaben(?string $heute = null): array {
 }
 
 function pro_laufzeiten(string $heute): array {
-  $log = [];
+  $log = faellige_freischaltungen($heute);
   $q = db()->query("SELECT * FROM konten WHERE status = 'aktiv' AND rolle <> 'admin' AND lizenz_bis IS NOT NULL");
   foreach ($q->fetchAll() as $k) {
     $bis = $k['lizenz_bis'];
@@ -63,8 +63,9 @@ function pro_laufzeiten(string $heute): array {
         $log[] = "Pro abgelaufen (Hinweis verschickt): {$k['email']}";
       }
     } elseif ($heute >= plus($bis, '-' . ERINNERUNG_TAGE . ' days') && !(int)$k['test'] && $k['erinnert_kunde'] !== "vorher:$bis") {
-      $offen = db()->prepare("SELECT COUNT(*) FROM bestellungen WHERE konto_id = ? AND status = 'offen' AND art <> 'storno'");
-      $offen->execute([$k['id']]);
+      // keine Erinnerung, wenn schon eine Verlängerung bestellt ist (offen oder bezahlt mit späterem Beginn)
+      $offen = db()->prepare("SELECT COUNT(*) FROM bestellungen WHERE konto_id = ? AND art <> 'storno' AND (status = 'offen' OR (status = 'bezahlt' AND leistung_von > ?))");
+      $offen->execute([$k['id'], $bis]);
       if (!(int)$offen->fetchColumn()) {
         mail_senden($k['email'], t('ende_erinnerung_betreff', ['bis' => $sp === 'en' ? $bis : datum_de($bis)], $sp), t('ende_erinnerung_text', ['name' => $k['name'],
           'bis' => $sp === 'en' ? $bis : datum_de($bis), 'link' => url_zu(pro_pfad($sp, 'bestellen/'))], $sp));

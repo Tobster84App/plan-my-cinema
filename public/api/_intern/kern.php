@@ -64,8 +64,15 @@ function schema(PDO $pdo): void {
     status $txt NOT NULL, bezahlt_am $txt NULL, leistung_von $txt NULL, leistung_bis $txt NULL, storno_zu INT NULL,
     zustimmung $txt NOT NULL DEFAULT '', pdf $lang NOT NULL, erstellt $txt NOT NULL
   )$engine");
+  // Spalten, die nach dem ersten Deploy dazugekommen sind
+  spalte_ergaenzen($pdo, 'bestellungen', 'sofort', 'INT NOT NULL DEFAULT 0');
   // fortlaufende Rechnungsnummern je Jahr
   $pdo->exec("CREATE TABLE IF NOT EXISTS nummern (jahr INT NOT NULL PRIMARY KEY, letzte INT NOT NULL)$engine");
+}
+
+function spalte_ergaenzen(PDO $pdo, string $tabelle, string $spalte, string $typ): void {
+  try { $pdo->query("SELECT $spalte FROM $tabelle LIMIT 0"); }
+  catch (PDOException) { $pdo->exec("ALTER TABLE $tabelle ADD COLUMN $spalte $typ"); }
 }
 
 function jetzt(): string { return gmdate('Y-m-d H:i:s'); }

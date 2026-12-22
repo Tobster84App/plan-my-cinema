@@ -3,8 +3,10 @@
 // Entscheidungen des Inhabers (22.12.2026): Rechnung als PDF per E-Mail und im Konto (K1 a), getrennt vom Konto aufbewahrt (K2),
 // Nummern PMC-JJJJ-NNNN (K3), Absender laut Impressum, IBAN als Secret, Zahlungsziel 14 Tage (K4),
 // Freischaltung über „Zahlung erhalten“ in der Verwaltung (K5), Bestellung zunächst nur aus Deutschland (K6 a).
-// Vertragsform (J1 a): 1 Jahr ohne automatische Verlängerung. Vor dem Go-live Rechtsprüfung (Pflichtangaben § 14 Abs. 4 UStG,
-// Bestellbutton § 312j BGB, Widerruf § 356 BGB) – die Texte hier sind Entwürfe.
+// Vertragsform (J1 a): 1 Jahr ohne automatische Verlängerung. Kleinunternehmer nach § 19 UStG (Inhaber, 22.12.2026): keine USt,
+// Rechnung nach § 34a UStDV mit Hinweis auf die Steuerbefreiung. Widerruf (F1 a, 22.12.2026): Pro ist eine digitale Dienstleistung
+// (§ 327 Abs. 2 BGB); Freischaltung vor Ablauf der Widerrufsfrist nur, wenn der Kunde das ausdrücklich verlangt (Häkchen „sofort“,
+// dann Wertersatz nach § 357a Abs. 2 BGB), sonst erst am Tag nach Ablauf der 14 Tage (§ 355 Abs. 2 BGB, Beginn mit Vertragsschluss).
 declare(strict_types=1);
 require_once __DIR__ . '/konten.php';
 require_once __DIR__ . '/pdf.php';
@@ -16,15 +18,21 @@ function rechnung_konfig(): array {
   $r = (konfig()['rechnung'] ?? []) + [
     'offen' => false,               // Bestellung erst nach Rechtsprüfung und „los“ des Inhabers
     'preis_brutto_cent' => null,    // Preis noch offen
-    'ust_satz' => 19,
+    'kleinunternehmer' => true,     // § 19 UStG: keine Umsatzsteuer
+    'ust_satz' => 19,               // nur ohne Kleinunternehmerregelung
     'steuernummer' => '', 'ustid' => '',
     'iban' => '', 'bic' => '', 'bank' => '',
     'zahlungsziel_tage' => 14,
     'absender' => ['KernDigit', 'Inhaber: Tobias Kern', 'Leharweg 17', '74193 Schwaigern', 'Deutschland'],
     'absender_email' => 'info@plan-my-cinema.com',
   ];
+  if ($r['kleinunternehmer']) $r['ust_satz'] = 0;
   return $r;
 }
+
+const WIDERRUF_TAGE = 14;
+// Erster Tag nach Ablauf der Widerrufsfrist (Frist beginnt mit Vertragsschluss am Bestelltag)
+function nach_widerrufsfrist(string $bestellt): string { return plus($bestellt, '+' . (WIDERRUF_TAGE + 1) . ' days'); }
 
 // Warum gerade nicht bestellt werden kann (leer = möglich)
 function bestellung_fehlt(): array {
@@ -78,7 +86,8 @@ function offene_bestellung(int $kontoId): ?array {
 function bestellung_oeffentlich(array $b): array {
   return ['id' => (int)$b['id'], 'nummer' => $b['nummer'], 'art' => $b['art'], 'datum' => $b['datum'], 'faellig' => $b['faellig'],
           'brutto' => (int)$b['brutto_cent'], 'status' => $b['status'], 'bezahltAm' => $b['bezahlt_am'],
-          'von' => $b['leistung_von'], 'bis' => $b['leistung_bis'], 'stornoZu' => $b['storno_zu'] === null ? null : (int)$b['storno_zu']];
+          'von' => $b['leistung_von'], 'bis' => $b['leistung_bis'], 'stornoZu' => $b['storno_zu'] === null ? null : (int)$b['storno_zu'],
+          'sofort' => (bool)($b['sofort'] ?? false)];
 }
 
 /* ---------- Kunde ---------- */
@@ -90,7 +99,8 @@ function bestell_info(): array {
   $preis = is_int($r['preis_brutto_cent']) ? preis_aufteilen($r['preis_brutto_cent'], (int)$r['ust_satz']) : null;
   $offen = offene_bestellung((int)$k['id']);
   return ['ok' => true, 'fehlt' => bestellung_fehlt(), 'preis' => $preis, 'art' => bestell_art($k, heute()),
-          'offen' => $offen ? bestellung_oeffentlich($offen) : null, 'zahlungszielTage' => (int)$r['zahlungsziel_tage']];
+          'offen' => $offen ? bestellung_oeffentlich($offen) : null, 'zahlungszielTage' => (int)$r['zahlungsziel_tage'],
+          'kleinunternehmer' => (bool)$r['kleinunternehmer'], 'widerrufTage' => WIDERRUF_TAGE];
 }
 
 function bestellen(array $d): array {
@@ -100,7 +110,7 @@ function bestellen(array $d): array {
   bremse('bestellen:' . $k['id'], 5, 86400);   // höchstens 5 Rechnungen je Konto und Tag (gezählt werden nur erzeugte)
   if (offene_bestellung((int)$k['id'])) fehler('offeneBestellung', 409);
   if (empty($d['bedingungen'])) fehler('zustimmung', 400, ['feld' => 'bedingungen']);
-  if (empty($d['beginn'])) fehler('zustimmung', 400, ['feld' => 'beginn']);
+  $sofort = !empty($d['sofort']);
   $adr = [
     'name' => text($d, 'name', 150), 'firma' => text($d, 'firma', 150, false), 'strasse' => text($d, 'strasse', 150),
     'plz' => text($d, 'plz', 10), 'ort' => text($d, 'ort', 100), 'land' => 'Deutschland', 'ustid' => text($d, 'ustid', 20, false),
@@ -114,7 +124,8 @@ function bestellen(array $d): array {
   $heute = heute();
   $preis = preis_aufteilen($r['preis_brutto_cent'], (int)$r['ust_satz']);
   $art = bestell_art($k, $heute);
-  $zustimmung = jetzt() . ' Bedingungen gelesen; Zustimmung zum Beginn vor Ablauf der Widerrufsfrist und Kenntnis vom Erlöschen des Widerrufsrechts';
+  $zustimmung = jetzt() . ' Nutzungsbedingungen und Widerrufsbelehrung zur Kenntnis genommen'
+    . ($sofort ? '; verlangt ausdrücklich Beginn vor Ablauf der Widerrufsfrist (Wertersatz bei Widerruf)' : '; Beginn erst nach Ablauf der Widerrufsfrist');
   $faellig = plus($heute, '+' . (int)$r['zahlungsziel_tage'] . ' days');
 
   $pdo = db();
@@ -125,12 +136,12 @@ function bestellen(array $d): array {
         $k['status'] === 'frei' ? 'wartet' : $k['status'], $k['id']]);
     $nummer = naechste_nummer($heute);
     $b = ['nummer' => $nummer, 'art' => $art['art'], 'datum' => $heute, 'faellig' => $faellig, 'empfaenger' => $adr, 'email' => $k['email'],
-          'kunde_nr' => (int)$k['id'], 'preis' => $preis, 'von' => $art['von'], 'bis' => $art['bis'], 'storno_zu' => null];
+          'kunde_nr' => (int)$k['id'], 'preis' => $preis, 'von' => $art['von'], 'bis' => $art['bis'], 'storno_zu' => null, 'sofort' => $sofort];
     $pdf = rechnung_pdf_erzeugen($b);
     $pdo->prepare('INSERT INTO bestellungen (konto_id, nummer, art, datum, faellig, empfaenger, email, netto_cent, ust_satz, ust_cent, brutto_cent,
-        status, leistung_von, leistung_bis, zustimmung, pdf, erstellt) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+        status, leistung_von, leistung_bis, zustimmung, sofort, pdf, erstellt) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
       ->execute([$k['id'], $nummer, $art['art'], $heute, $faellig, json_encode($adr + ['kunde_nr' => (int)$k['id']], JSON_UNESCAPED_UNICODE), $k['email'],
-        $preis['netto'], $preis['satz'], $preis['ust'], $preis['brutto'], 'offen', $art['von'], $art['bis'], $zustimmung, base64_encode($pdf), jetzt()]);
+        $preis['netto'], $preis['satz'], $preis['ust'], $preis['brutto'], 'offen', $art['von'], $art['bis'], $zustimmung, $sofort ? 1 : 0, base64_encode($pdf), jetzt()]);
     $id = (int)$pdo->lastInsertId();
     versuch('bestellen:' . $k['id']);
     $pdo->commit();
@@ -144,7 +155,8 @@ function bestellen(array $d): array {
     'iban' => $r['iban'], 'bic' => $r['bic'], 'bank' => $r['bank'], 'empfaenger' => $r['absender'][0], 'link' => url_zu(pro_pfad($sp, 'konto/')),
   ], $sp), ['name' => "Rechnung_$nummer.pdf", 'mime' => 'application/pdf', 'daten' => $pdf]);
   mail_senden(konfig()['mail_admin'], t('admin_bestellt_betreff', ['nummer' => $nummer, 'email' => $k['email']]), t('admin_bestellt_text', [
-    'nummer' => $nummer, 'art' => $art['art'] === 'neu' ? 'Neu' : 'Verlängerung', 'name' => $adr['name'], 'firma' => $adr['firma'],
+    'nummer' => $nummer, 'art' => ($art['art'] === 'neu' ? 'Neu' : 'Verlängerung') . ($sofort ? ', sofort freischalten' : ', Freischaltung erst nach der Widerrufsfrist'),
+    'name' => $adr['name'], 'firma' => $adr['firma'],
     'email' => $k['email'], 'betrag' => euro($preis['brutto']), 'faellig' => datum_de($faellig), 'link' => url_zu('/de/pro/verwaltung/'),
   ]));
   return ['ok' => true, 'bestellung' => bestellung_oeffentlich(bestellung_laden($id))];
@@ -193,46 +205,90 @@ function bestellung_bezahlt(array $d): array {
   $k = $b['konto_id'] === null ? null : konto_laden((int)$b['konto_id']);
   if (!$k) fehler('kontoFehlt', 409);
   $heute = heute();
-  // Laufzeit: an eine laufende anschließen, sonst ab heute
-  $von = ($k['status'] === 'aktiv' && $k['lizenz_bis'] && $k['lizenz_bis'] >= $heute) ? plus($k['lizenz_bis'], '+1 days') : $heute;
+  // Laufzeit: an eine laufende anschließen, sonst ab heute; ohne „sofort“ frühestens nach Ablauf der Widerrufsfrist
+  $laeuft = $k['status'] === 'aktiv' && $k['lizenz_bis'] && $k['lizenz_bis'] >= $heute;
+  $von = $laeuft ? plus($k['lizenz_bis'], '+1 days') : $heute;
+  if (empty($b['sofort'])) $von = max($von, nach_widerrufsfrist($b['datum']));
   $bis = laufzeit_ende($von);
   db()->prepare("UPDATE bestellungen SET status = 'bezahlt', bezahlt_am = ?, leistung_von = ?, leistung_bis = ? WHERE id = ?")->execute([$am, $von, $bis, $b['id']]);
-  db()->prepare("UPDATE konten SET status = 'aktiv', lizenz_bis = ?, test = 0, erinnert_kunde = NULL, erinnert_admin = NULL WHERE id = ?")->execute([$bis, $k['id']]);
   $sp = $k['sprache'];
-  mail_senden($k['email'], t('bezahlt_betreff', [], $sp), t('bezahlt_text', ['name' => $k['name'], 'nummer' => $b['nummer'],
-    'von' => $sp === 'en' ? $von : datum_de($von), 'bis' => $sp === 'en' ? $bis : datum_de($bis), 'link' => url_zu(pro_pfad($sp, 'raeume/'))], $sp));
+  $f = fn($x) => $sp === 'en' ? $x : datum_de($x);
+  // Sofort freischalten, wenn die Zeit heute beginnt oder lückenlos an die laufende anschließt; sonst schaltet der tägliche Lauf frei
+  if ($von <= $heute || ($laeuft && $von === plus($k['lizenz_bis'], '+1 days'))) {
+    freischalten($k, $bis);
+    mail_senden($k['email'], t('bezahlt_betreff', [], $sp), t('bezahlt_text', ['name' => $k['name'], 'nummer' => $b['nummer'],
+      'von' => $f($von), 'bis' => $f($bis), 'link' => url_zu(pro_pfad($sp, 'raeume/'))], $sp));
+  } else {
+    mail_senden($k['email'], t('bezahlt_spaeter_betreff', [], $sp), t('bezahlt_spaeter_text', ['name' => $k['name'], 'nummer' => $b['nummer'],
+      'von' => $f($von), 'bis' => $f($bis)], $sp));
+  }
   return ['ok' => true, 'bestellung' => bestellung_oeffentlich(bestellung_laden((int)$b['id']))];
 }
 
-// Offene Bestellung stornieren: Stornorechnung mit eigener Nummer, Betrag negativ
+function freischalten(array $k, string $bis): void {
+  db()->prepare("UPDATE konten SET status = 'aktiv', lizenz_bis = ?, test = 0, erinnert_kunde = NULL, erinnert_admin = NULL WHERE id = ?")->execute([$bis, $k['id']]);
+}
+
+// Täglich: bezahlte Bestellungen freischalten, deren Laufzeit heute beginnt (Freischaltung nach der Widerrufsfrist)
+function faellige_freischaltungen(string $heute): array {
+  $q = db()->prepare("SELECT * FROM bestellungen WHERE status = 'bezahlt' AND art <> 'storno' AND leistung_von <= ? AND leistung_bis >= ? AND konto_id IS NOT NULL");
+  $q->execute([$heute, $heute]);
+  $log = [];
+  foreach ($q->fetchAll() as $b) {
+    $k = konto_laden((int)$b['konto_id']);
+    if (!$k || $k['status'] === 'gesperrt' || ($k['lizenz_bis'] && $k['lizenz_bis'] >= $b['leistung_bis'])) continue;
+    freischalten($k, $b['leistung_bis']);
+    $sp = $k['sprache'];
+    $f = fn($x) => $sp === 'en' ? $x : datum_de($x);
+    mail_senden($k['email'], t('bezahlt_betreff', [], $sp), t('bezahlt_text', ['name' => $k['name'], 'nummer' => $b['nummer'],
+      'von' => $f($b['leistung_von']), 'bis' => $f($b['leistung_bis']), 'link' => url_zu(pro_pfad($sp, 'raeume/'))], $sp));
+    $log[] = "Pro nach der Widerrufsfrist freigeschaltet: {$k['email']} ({$b['nummer']})";
+  }
+  return $log;
+}
+
+// Rechnung stornieren: offene (nicht bezahlt) oder bezahlte (z. B. nach Widerruf). Stornorechnung mit eigener Nummer, Betrag negativ.
+// Bei einer bezahlten Rechnung endet die damit gekaufte Laufzeit; eine Erstattung (ggf. abzüglich Wertersatz) überweist der Inhaber selbst.
 function bestellung_stornieren(array $d): array {
   admin_pflicht();
   $b = bestellung_laden((int)($d['id'] ?? 0));
   if (!$b || $b['art'] === 'storno') fehler('unbekannt', 404);
-  if ($b['status'] !== 'offen') fehler('schonErledigt', 409);
+  if ($b['status'] !== 'offen' && $b['status'] !== 'bezahlt') fehler('schonErledigt', 409);
   $heute = heute();
   $adr = json_decode($b['empfaenger'], true);
+  $k = $b['konto_id'] === null ? null : konto_laden((int)$b['konto_id']);
   $pdo = db();
   $pdo->beginTransaction();
   try {
     $nummer = naechste_nummer($heute);
     $preis = ['brutto' => -(int)$b['brutto_cent'], 'netto' => -(int)$b['netto_cent'], 'ust' => -(int)$b['ust_cent'], 'satz' => (int)$b['ust_satz']];
     $pdf = rechnung_pdf_erzeugen(['nummer' => $nummer, 'art' => 'storno', 'datum' => $heute, 'faellig' => null, 'empfaenger' => $adr, 'email' => $b['email'],
-      'kunde_nr' => (int)($adr['kunde_nr'] ?? 0), 'preis' => $preis, 'von' => null, 'bis' => null, 'storno_zu' => $b['nummer'], 'storno_datum' => $b['datum']]);
+      'kunde_nr' => (int)($adr['kunde_nr'] ?? 0), 'preis' => $preis, 'von' => null, 'bis' => null, 'storno_zu' => $b['nummer'], 'storno_datum' => $b['datum'],
+      'war_bezahlt' => $b['status'] === 'bezahlt']);
     $pdo->prepare('INSERT INTO bestellungen (konto_id, nummer, art, datum, faellig, empfaenger, email, netto_cent, ust_satz, ust_cent, brutto_cent,
         status, storno_zu, pdf, erstellt) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
       ->execute([$b['konto_id'], $nummer, 'storno', $heute, null, $b['empfaenger'], $b['email'], $preis['netto'], $preis['satz'], $preis['ust'], $preis['brutto'],
         'erledigt', $b['id'], base64_encode($pdf), jetzt()]);
     $pdo->prepare("UPDATE bestellungen SET status = 'storniert' WHERE id = ?")->execute([$b['id']]);
-    if ($b['konto_id'] !== null) $pdo->prepare("UPDATE konten SET status = 'frei' WHERE id = ? AND status = 'wartet'")->execute([$b['konto_id']]);
+    if ($k && $b['status'] === 'offen') {
+      $pdo->prepare("UPDATE konten SET status = 'frei' WHERE id = ? AND status = 'wartet'")->execute([$k['id']]);
+    } elseif ($k && $b['status'] === 'bezahlt' && $b['leistung_von']) {
+      // Laufzeit dieser Rechnung zurücknehmen: Ende auf den Tag vor ihrem Beginn. Eine frühere Laufzeit bleibt so erhalten;
+      // ohne frühere Laufzeit gilt danach die normale Exportfrist. Noch nicht freigeschaltet (wartet): zurück auf frei.
+      if ($k['lizenz_bis'] && $k['lizenz_bis'] >= $b['leistung_von']) {
+        $pdo->prepare('UPDATE konten SET lizenz_bis = ? WHERE id = ?')->execute([plus($b['leistung_von'], '-1 days'), $k['id']]);
+      } elseif ($k['status'] === 'wartet') {
+        $pdo->prepare("UPDATE konten SET status = 'frei' WHERE id = ?")->execute([$k['id']]);
+      }
+    }
     $pdo->commit();
   } catch (Throwable $e) {
     $pdo->rollBack();
     throw $e;
   }
-  $k = $b['konto_id'] === null ? null : konto_laden((int)$b['konto_id']);
   $sp = $k['sprache'] ?? 'de';
-  mail_senden($b['email'], t('storno_betreff', ['nummer' => $b['nummer']], $sp), t('storno_text', ['name' => $adr['name'] ?? '', 'nummer' => $b['nummer'], 'storno' => $nummer], $sp),
+  mail_senden($b['email'], t('storno_betreff', ['nummer' => $b['nummer']], $sp),
+    t($b['status'] === 'bezahlt' ? 'storno_bezahlt_text' : 'storno_text', ['name' => $adr['name'] ?? '', 'nummer' => $b['nummer'], 'storno' => $nummer], $sp),
     ['name' => "Stornorechnung_$nummer.pdf", 'mime' => 'application/pdf', 'daten' => $pdf]);
   return ['ok' => true];
 }
@@ -333,22 +389,31 @@ function rechnung_pdf_erzeugen(array $b): string {
   // Summenblock rechts
   $sy = $y + 2;
   $pdf->farbe('#000000');
-  foreach ([['Summe netto', euro($p['netto'])], ["Umsatzsteuer {$p['satz']} %", euro($p['ust'])]] as [$a, $w]) {
-    $pdf->text(128, $sy, $a, 9.5); $pdf->textRechts($R - 2, $sy, $w, 9.5); $sy += 5.5;
+  $klein = (int)$p['satz'] === 0;
+  if (!$klein) {
+    foreach ([['Summe netto', euro($p['netto'])], ["Umsatzsteuer {$p['satz']} %", euro($p['ust'])]] as [$a, $w]) {
+      $pdf->text(128, $sy, $a, 9.5); $pdf->textRechts($R - 2, $sy, $w, 9.5); $sy += 5.5;
+    }
   }
   $pdf->flaeche(124, $sy - 4.2, $R - 124, 8, PDF_DUNKEL);
   $pdf->farbe('#FFFFFF');
   $pdf->text(128, $sy + 0.8, 'Gesamtbetrag', 10.5, 'B');
   $pdf->textRechts($R - 2, $sy + 0.8, euro($p['brutto']), 10.5, true);
   $y = $sy + 16;
+  if ($klein) {
+    $pdf->farbe(PDF_GRAU);
+    $pdf->text($L, $y - 4, 'Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmer).', 9);
+    $y += 6;
+  }
 
   // Zahlung
   $pdf->farbe('#000000');
   if ($storno) {
-    $pdf->text($L, $y, 'Der Betrag der stornierten Rechnung ist nicht mehr zu zahlen.', 10); $y += 12;
+    $pdf->text($L, $y, !empty($b['war_bezahlt']) ? 'Den bezahlten Betrag erstatten wir dir, gegebenenfalls abzüglich Wertersatz für die genutzte Zeit.'
+                                                  : 'Der Betrag der stornierten Rechnung ist nicht mehr zu zahlen.', 10); $y += 12;
   } else {
     $pdf->text($L, $y, 'Bitte überweise den Gesamtbetrag bis ' . datum_de($b['faellig']) . '. Nach Zahlungseingang schalten wir Pro frei', 10); $y += 4.8;
-    $pdf->text($L, $y, 'und schicken dir eine E-Mail.', 10); $y += 7;
+    $pdf->text($L, $y, empty($b['sofort']) ? 'und schicken dir eine E-Mail, frühestens nach Ablauf der Widerrufsfrist von 14 Tagen.' : 'und schicken dir eine E-Mail.', 10); $y += 7;
     $zeilen = array_values(array_filter([['Empfänger', $abs[0]], ['IBAN', $r['iban']], ['BIC', $r['bic']], ['Bank', $r['bank']], ['Verwendungszweck', $b['nummer']]], fn($z) => $z[1] !== ''));
     $pdf->flaeche($L, $y - 4.5, 100, count($zeilen) * 4.8 + 4, PDF_HELL);
     $pdf->flaeche($L, $y - 4.5, 1.2, count($zeilen) * 4.8 + 4, PDF_ORANGE);
