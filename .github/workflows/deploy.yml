@@ -113,6 +113,13 @@ jobs:
           PRO_DB_PASSWORD: ${{ secrets.PRO_DB_PASSWORD }}
           PRO_CRON_KEY: ${{ secrets.PRO_CRON_KEY }}
           PRO_ADMIN_EMAIL: ${{ secrets.PRO_ADMIN_EMAIL }}
+          # Rechnung (freiwillig; fehlt etwas, bleibt die Bestellung geschlossen)
+          PRO_PREIS_CENT: ${{ secrets.PRO_PREIS_CENT }}
+          PRO_STEUERNUMMER: ${{ secrets.PRO_STEUERNUMMER }}
+          PRO_USTID: ${{ secrets.PRO_USTID }}
+          PRO_IBAN: ${{ secrets.PRO_IBAN }}
+          PRO_BIC: ${{ secrets.PRO_BIC }}
+          PRO_BANK: ${{ secrets.PRO_BANK }}
         run: |
           test -f dist/api/_intern/.htaccess || { echo "::error::Schutzdatei dist/api/_intern/.htaccess fehlt."; exit 1; }
           # Solange die Datenbank-Secrets fehlen, bleibt Pro aus (Schnittstelle antwortet „nichtEingerichtet“)
@@ -127,7 +134,12 @@ jobs:
                   "admin_email" => trim(getenv("PRO_ADMIN_EMAIL")), "mail_von" => "noreply@plan-my-cinema.com", "mail_name" => "Plan My Cinema",
                   "mail_admin" => trim(getenv("PRO_ADMIN_EMAIL")), "mail_modus" => "mail", "mail_datei" => null,
                   "cron_schluessel" => trim(getenv("PRO_CRON_KEY")), "sicherung_ordner" => null,
-                  "registrierung" => false];
+                  "registrierung" => false,
+                  // Bestellung bleibt bis zum „los“ des Inhabers geschlossen („offen“ => false)
+                  "rechnung" => ["offen" => false, "preis_brutto_cent" => ctype_digit(trim((string)getenv("PRO_PREIS_CENT"))) ? (int)trim(getenv("PRO_PREIS_CENT")) : null,
+                    "ust_satz" => 19, "steuernummer" => trim((string)getenv("PRO_STEUERNUMMER")), "ustid" => trim((string)getenv("PRO_USTID")),
+                    "iban" => trim((string)getenv("PRO_IBAN")), "bic" => trim((string)getenv("PRO_BIC")), "bank" => trim((string)getenv("PRO_BANK")),
+                    "zahlungsziel_tage" => 14]];
             file_put_contents("dist/api/_intern/config.php", "<?php\n// Automatisch beim Deploy erzeugt. Nicht bearbeiten, nicht weitergeben.\nreturn " . var_export($k, true) . ";\n");'
           php -l dist/api/_intern/config.php
 

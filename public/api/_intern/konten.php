@@ -16,7 +16,7 @@ function t(string $k, array $w = [], string $sprache = 'de'): string {
 function url_zu(string $pfad): string { return rtrim(konfig()['site_url'], '/') . $pfad; }
 // Seiten der Pro-Oberfläche (src/i18n/routes.ts); $seite = deutscher Name
 function pro_pfad(string $sprache, string $seite): string {
-  $en = ['anmelden/' => 'sign-in/', 'bestaetigen/' => 'confirm/', 'passwort/' => 'password/', 'verwaltung/' => 'admin/'];
+  $en = ['anmelden/' => 'sign-in/', 'bestaetigen/' => 'confirm/', 'passwort/' => 'password/', 'verwaltung/' => 'admin/', 'konto/' => 'account/', 'raeume/' => 'rooms/', 'bestellen/' => 'order/'];
   return $sprache === 'en' ? '/en/pro/' . ($en[$seite] ?? $seite) : '/de/pro/' . $seite;
 }
 function sprache(array $d): string { return ($d['sprache'] ?? '') === 'en' ? 'en' : 'de'; }
@@ -65,7 +65,7 @@ function plus(string $datum, string $was): string {
 
 function oeffentlich(array $k): array {
   return ['email' => $k['email'], 'name' => $k['name'], 'firma' => $k['firma'], 'strasse' => $k['strasse'], 'plz' => $k['plz'],
-          'ort' => $k['ort'], 'land' => $k['land'], 'sprache' => $k['sprache'], 'status' => $k['status'], 'rolle' => $k['rolle'],
+          'ort' => $k['ort'], 'land' => $k['land'], 'ustid' => $k['ustid'], 'sprache' => $k['sprache'], 'status' => $k['status'], 'rolle' => $k['rolle'],
           'lizenzBis' => $k['lizenz_bis'], 'test' => (bool)$k['test'], 'zugang' => zugang($k), 'gekuendigt' => (bool)$k['gekuendigt'],
           'berichtFirma' => $k['bericht_firma'], 'hatLogo' => logo_vorhanden((int)$k['id'])];
 }
@@ -249,6 +249,8 @@ function logo_laden(): array {
 
 /* ---------- Konto löschen ---------- */
 function konto_daten_loeschen(int $id): void {
+  // Rechnungen bleiben (Aufbewahrungspflicht), nur die Verbindung zum Konto entfällt
+  db()->prepare('UPDATE bestellungen SET konto_id = NULL WHERE konto_id = ?')->execute([$id]);
   foreach (['DELETE FROM raeume WHERE konto_id = ?', 'DELETE FROM logos WHERE konto_id = ?', 'DELETE FROM tokens WHERE konto_id = ?', 'DELETE FROM konten WHERE id = ?'] as $sql) {
     db()->prepare($sql)->execute([$id]);
   }

@@ -1,9 +1,9 @@
 <?php
 // Tägliche Aufgaben (Cronjob im KAS): unbestätigte und lange unbenutzte Konten ohne Pro löschen, abgelaufene Links entfernen, Datenbank sichern.
-// Erinnerung vor Laufzeitende und Löschung danach kommen mit dem Bestellablauf (Phase 4).
+// Pro-Laufzeit: Erinnerung 30 Tage vor dem Ende, Hinweis nach dem Ende, Räume und Logo 30 Tage danach löschen (Konto bleibt).
 // Vertragsform (Inhaber, J1 a, 21.12.2026): 1 Jahr ohne automatische Verlängerung.
 declare(strict_types=1);
-require_once __DIR__ . '/konten.php';
+require_once __DIR__ . '/bestellung.php';
 
 const UNBESTAETIGT_TAGE = 14;  // unbestätigte Registrierungen löschen
 const SICHERUNG_TAGE = 30;     // Datenbanksicherungen auf dem Server 30 Tage aufbewahren
@@ -20,6 +20,8 @@ function tagesaufgaben(?string $heute = null): array {
   $q = db()->query("SELECT * FROM konten WHERE status = 'frei' AND rolle <> 'admin'");
   foreach ($q->fetchAll() as $k) {
     $zuletzt = substr((string)($k['letzte_anmeldung'] ?? $k['bestaetigt'] ?? $k['erstellt']), 0, 10);
+    // nach einem abgelaufenen Pro zählt die Frist erst ab dem Löschen der Räume
+    if ($k['lizenz_bis']) $zuletzt = max($zuletzt, plus($k['lizenz_bis'], '+' . EXPORT_TAGE . ' days'));
     $loeschen = plus($zuletzt, '+' . FREI_MONATE . ' months');
     if ($heute >= $loeschen) {
       konto_daten_loeschen((int)$k['id']);
@@ -31,6 +33,7 @@ function tagesaufgaben(?string $heute = null): array {
       db()->prepare('UPDATE konten SET erinnert_kunde = ? WHERE id = ?')->execute([$loeschen, $k['id']]);
     }
   }
+  $log = [...$log, ...pro_laufzeiten($heute)];
   db()->prepare('DELETE FROM tokens WHERE ablauf < ?')->execute([plus($heute, '-7 days') . ' 00:00:00']);
   $s = datenbank_sichern($heute);
   if ($s) $log[] = $s;
@@ -41,12 +44,48 @@ function tagesaufgaben(?string $heute = null): array {
   return $log;
 }
 
+function pro_laufzeiten(string $heute): array {
+  $log = [];
+  $q = db()->query("SELECT * FROM konten WHERE status = 'aktiv' AND rolle <> 'admin' AND lizenz_bis IS NOT NULL");
+  foreach ($q->fetchAll() as $k) {
+    $bis = $k['lizenz_bis'];
+    $sp = $k['sprache'];
+    $loeschen = plus($bis, '+' . EXPORT_TAGE . ' days');
+    if ($heute > $loeschen) {
+      foreach (['DELETE FROM raeume WHERE konto_id = ?', 'DELETE FROM logos WHERE konto_id = ?'] as $sql) db()->prepare($sql)->execute([$k['id']]);
+      db()->prepare("UPDATE konten SET status = 'frei', test = 0, erinnert_kunde = NULL WHERE id = ?")->execute([$k['id']]);
+      $log[] = "Pro beendet, Räume und Logo gelöscht: {$k['email']} (Ende {$bis})";
+    } elseif ($heute > $bis) {
+      if ($k['erinnert_kunde'] !== "ende:$bis") {
+        mail_senden($k['email'], t('abgelaufen_betreff', [], $sp), t('abgelaufen_text', ['name' => $k['name'],
+          'bis' => $sp === 'en' ? $bis : datum_de($bis), 'loeschen' => $sp === 'en' ? $loeschen : datum_de($loeschen), 'link' => url_zu(pro_pfad($sp, 'konto/'))], $sp));
+        db()->prepare('UPDATE konten SET erinnert_kunde = ? WHERE id = ?')->execute(["ende:$bis", $k['id']]);
+        $log[] = "Pro abgelaufen (Hinweis verschickt): {$k['email']}";
+      }
+    } elseif ($heute >= plus($bis, '-' . ERINNERUNG_TAGE . ' days') && !(int)$k['test'] && $k['erinnert_kunde'] !== "vorher:$bis") {
+      $offen = db()->prepare("SELECT COUNT(*) FROM bestellungen WHERE konto_id = ? AND status = 'offen' AND art <> 'storno'");
+      $offen->execute([$k['id']]);
+      if (!(int)$offen->fetchColumn()) {
+        mail_senden($k['email'], t('ende_erinnerung_betreff', ['bis' => $sp === 'en' ? $bis : datum_de($bis)], $sp), t('ende_erinnerung_text', ['name' => $k['name'],
+          'bis' => $sp === 'en' ? $bis : datum_de($bis), 'link' => url_zu(pro_pfad($sp, 'bestellen/'))], $sp));
+        $log[] = "Erinnerung vor Laufzeitende: {$k['email']} (Ende {$bis})";
+      }
+      db()->prepare('UPDATE konten SET erinnert_kunde = ? WHERE id = ?')->execute(["vorher:$bis", $k['id']]);
+    }
+  }
+  // überfällige Rechnungen nur melden (kein automatisches Storno)
+  $q = db()->prepare("SELECT nummer, email, faellig FROM bestellungen WHERE status = 'offen' AND art <> 'storno' AND faellig < ?");
+  $q->execute([$heute]);
+  foreach ($q->fetchAll() as $b) $log[] = "Rechnung {$b['nummer']} ({$b['email']}) überfällig seit " . datum_de($b['faellig']);
+  return $log;
+}
+
 // Sicherung im gesperrten Ordner auf dem Server (nicht im Drive: enthält Kundendaten)
 function datenbank_sichern(string $heute): ?string {
   $ordner = konfig()['sicherung_ordner'] ?? (__DIR__ . '/sicherungen');
   if (!is_dir($ordner) && !@mkdir($ordner, 0700, true)) return 'Sicherung fehlgeschlagen: Ordner nicht anlegbar';
   $daten = ['erstellt' => jetzt()];
-  foreach (['konten', 'raeume', 'logos'] as $tab) $daten[$tab] = db()->query("SELECT * FROM $tab")->fetchAll();
+  foreach (['konten', 'raeume', 'logos', 'bestellungen', 'nummern'] as $tab) $daten[$tab] = db()->query("SELECT * FROM $tab")->fetchAll();
   $datei = "$ordner/pro-db_$heute.json.gz";
   if (file_put_contents($datei, gzencode(json_encode($daten, JSON_UNESCAPED_UNICODE), 9)) === false) return 'Sicherung fehlgeschlagen: Datei nicht schreibbar';
   @chmod($datei, 0600);

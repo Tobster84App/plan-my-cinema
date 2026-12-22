@@ -56,6 +56,16 @@ function schema(PDO $pdo): void {
     version INT NOT NULL DEFAULT 1
   )$engine");
   $pdo->exec("CREATE TABLE IF NOT EXISTS logos (konto_id INT NOT NULL PRIMARY KEY, mime $txt NOT NULL, daten $lang NOT NULL, geaendert $txt NOT NULL)$engine");
+  // Bestellungen und Rechnungen. Bleiben nach dem Löschen eines Kontos erhalten (konto_id = NULL), weil Rechnungen
+  // aufbewahrt werden müssen. art: neu | verlaengerung | storno (storno_zu = id der stornierten Rechnung)
+  $pdo->exec("CREATE TABLE IF NOT EXISTS bestellungen (
+    id $id, konto_id INT NULL, nummer $txt NOT NULL UNIQUE, art $txt NOT NULL, datum $txt NOT NULL, faellig $txt NULL,
+    empfaenger $lang NOT NULL, email $txt NOT NULL, netto_cent INT NOT NULL, ust_satz INT NOT NULL, ust_cent INT NOT NULL, brutto_cent INT NOT NULL,
+    status $txt NOT NULL, bezahlt_am $txt NULL, leistung_von $txt NULL, leistung_bis $txt NULL, storno_zu INT NULL,
+    zustimmung $txt NOT NULL DEFAULT '', pdf $lang NOT NULL, erstellt $txt NOT NULL
+  )$engine");
+  // fortlaufende Rechnungsnummern je Jahr
+  $pdo->exec("CREATE TABLE IF NOT EXISTS nummern (jahr INT NOT NULL PRIMARY KEY, letzte INT NOT NULL)$engine");
 }
 
 function jetzt(): string { return gmdate('Y-m-d H:i:s'); }
@@ -151,15 +161,25 @@ function token_einloesen(string $roh, string $art): ?int {
 }
 
 /* ---------- E-Mail ---------- */
-function mail_senden(string $an, string $betreff, string $text): bool {
+// $anhang: ['name' => 'Rechnung.pdf', 'mime' => 'application/pdf', 'daten' => Binärdaten]
+function mail_senden(string $an, string $betreff, string $text, ?array $anhang = null): bool {
   $k = konfig();
   if (($k['mail_modus'] ?? 'mail') === 'datei') {
-    file_put_contents($k['mail_datei'], json_encode(['an' => $an, 'betreff' => $betreff, 'text' => $text], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND);
+    $z = ['an' => $an, 'betreff' => $betreff, 'text' => $text];
+    if ($anhang) $z['anhang'] = ['name' => $anhang['name'], 'mime' => $anhang['mime'], 'bytes' => strlen($anhang['daten'])];
+    file_put_contents($k['mail_datei'], json_encode($z, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND);
     return true;
   }
-  $kopf = implode("\r\n", [
-    'From: ' . mb_encode_mimeheader($k['mail_name']) . ' <' . $k['mail_von'] . '>',
-    'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: 8bit',
-  ]);
-  return mail($an, mb_encode_mimeheader($betreff), $text, $kopf, '-f' . $k['mail_von']);
+  $von = 'From: ' . mb_encode_mimeheader($k['mail_name']) . ' <' . $k['mail_von'] . '>';
+  if (!$anhang) {
+    $kopf = implode("\r\n", [$von, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: 8bit']);
+    return mail($an, mb_encode_mimeheader($betreff), $text, $kopf, '-f' . $k['mail_von']);
+  }
+  $grenze = 'pmc-' . bin2hex(random_bytes(12));
+  $kopf = implode("\r\n", [$von, 'MIME-Version: 1.0', "Content-Type: multipart/mixed; boundary=\"$grenze\""]);
+  $name = preg_replace('/[^A-Za-z0-9._-]/', '_', $anhang['name']);
+  $koerper = "--$grenze\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n$text\r\n"
+    . "--$grenze\r\nContent-Type: {$anhang['mime']}; name=\"$name\"\r\nContent-Transfer-Encoding: base64\r\n"
+    . "Content-Disposition: attachment; filename=\"$name\"\r\n\r\n" . chunk_split(base64_encode($anhang['daten'])) . "--$grenze--\r\n";
+  return mail($an, mb_encode_mimeheader($betreff), $koerper, $kopf, '-f' . $k['mail_von']);
 }

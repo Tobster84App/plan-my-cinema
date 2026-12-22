@@ -14,4 +14,13 @@ return [
   'cron_schluessel' => 'MINDESTENS-32-ZUFAELLIGE-ZEICHEN', // für /api/cron.php?k=…
   'registrierung' => false,                   // true erst nach Rechtsprüfung und „los“ des Inhabers
   'sicherung_ordner' => null,                 // Standard: api/_intern/sicherungen (von außen gesperrt)
+  // Bestellung und Rechnung (beim Deploy aus den Secrets PRO_PREIS_CENT, PRO_STEUERNUMMER, PRO_USTID, PRO_IBAN, PRO_BIC, PRO_BANK)
+  'rechnung' => [
+    'offen' => false,                         // true erst nach Rechtsprüfung und „los“ des Inhabers
+    'preis_brutto_cent' => null,              // z. B. 11900 = 119,00 € inkl. 19 % USt
+    'ust_satz' => 19,
+    'steuernummer' => '', 'ustid' => '',      // mindestens eins davon
+    'iban' => '', 'bic' => '', 'bank' => '',
+    'zahlungsziel_tage' => 14,
+  ],
 ];
