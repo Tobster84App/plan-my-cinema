@@ -9,6 +9,7 @@ const UNBESTAETIGT_TAGE = 14;  // unbestätigte Registrierungen löschen
 const SICHERUNG_TAGE = 30;     // Datenbanksicherungen auf dem Server 30 Tage aufbewahren
 const FREI_MONATE = 12;        // Konten ohne Pro nach 12 Monaten ohne Anmeldung löschen (Inhaber, J4, 21.12.2026)
 const FREI_WARNUNG_TAGE = 30;  // vorher eine Erinnerung per E-Mail
+const RECHNUNG_JAHRE = 8;      // § 14b Abs. 1 UStG, § 147 Abs. 3 AO: 8 Jahre ab Ende des Rechnungsjahres
 
 function tagesaufgaben(?string $heute = null): array {
   $heute ??= heute();
@@ -34,6 +35,11 @@ function tagesaufgaben(?string $heute = null): array {
     }
   }
   $log = [...$log, ...pro_laufzeiten($heute)];
+  // Rechnungen nach Ablauf der Aufbewahrungsfrist löschen: Rechnung aus Jahr J bis 31.12. J+8 aufbewahren
+  $grenze = ((int)substr($heute, 0, 4) - RECHNUNG_JAHRE - 1) . '-12-31';
+  $q = db()->prepare('DELETE FROM bestellungen WHERE datum <= ?');
+  $q->execute([$grenze]);
+  if ($q->rowCount() > 0) $log[] = "{$q->rowCount()} Rechnung(en) nach Ablauf der Aufbewahrungsfrist gelöscht (bis Rechnungsjahr " . substr($grenze, 0, 4) . ')';
   db()->prepare('DELETE FROM tokens WHERE ablauf < ?')->execute([plus($heute, '-7 days') . ' 00:00:00']);
   $s = datenbank_sichern($heute);
   if ($s) $log[] = $s;

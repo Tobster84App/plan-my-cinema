@@ -8,6 +8,11 @@ import ProRooms from '../../../components/pro/ProRooms.tsx';
 import ProReport from '../../../components/pro/ProReport.tsx';
 import ProCompare from '../../../components/pro/ProCompare.tsx';
 import ProOrder from '../../../components/pro/ProOrder.tsx';
+import ProDeclaration from '../../../components/pro/ProDeclaration.tsx';
+import ProTermsDe from '../../../components/legal/ProTermsDe.astro';
+import ProTermsEn from '../../../components/legal/ProTermsEn.astro';
+import ProWithdrawalDe from '../../../components/legal/ProWithdrawalDe.astro';
+import ProWithdrawalEn from '../../../components/legal/ProWithdrawalEn.astro';
 import { PRO_UI } from '../../../i18n/pro-ui';
 import { PRO_PAGES, ROUTES, type PageId } from '../../../i18n/routes';
 import type { Lang } from '../../../lib/format';
@@ -24,12 +29,19 @@ const { id, lang } = Astro.props as { id: PageId; lang: Lang };
 const t = PRO_UI[lang];
 const title = `${t.pageTitles[id]} – Plan My Cinema Pro`;
 const wide = id === 'proReport' || id === 'proCompare';
+const legal = id === 'proTerms' || id === 'proWithdrawal';
 const auth = { proLogin: 'login', proRegister: 'register', proConfirm: 'confirm', proPassword: 'password' } as const;
 ---
 <Base lang={lang} page={id} title={title} description="Plan My Cinema Pro">
   <div class:list={['page-head pro-head', { 'no-print': id === 'proReport' }]}>
     <h1>{t.pageTitles[id]}</h1>
   </div>
+  {legal && (
+    <article class="prose">
+      {id === 'proTerms' && (lang === 'de' ? <ProTermsDe /> : <ProTermsEn />)}
+      {id === 'proWithdrawal' && (lang === 'de' ? <ProWithdrawalDe /> : <ProWithdrawalEn />)}
+    </article>
+  )}
   <div class:list={['pro', { 'pro-wide': wide }]}>
     {id in auth && <ProAuth client:load lang={lang} modus={auth[id as keyof typeof auth]} />}
     {id === 'proAccount' && <ProAccount client:load lang={lang} />}
@@ -38,5 +50,7 @@ const auth = { proLogin: 'login', proRegister: 'register', proConfirm: 'confirm'
     {id === 'proReport' && <ProReport client:load lang={lang} />}
     {id === 'proCompare' && <ProCompare client:load lang={lang} />}
     {id === 'proOrder' && <ProOrder client:load lang={lang} />}
+    {id === 'proCancel' && <ProDeclaration client:load lang={lang} modus="kuendigen" />}
+    {id === 'proRevoke' && <ProDeclaration client:load lang={lang} modus="widerrufen" />}
   </div>
 </Base>

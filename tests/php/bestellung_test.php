@@ -180,4 +180,11 @@ pruefe(str_contains(letzte()['text'], 'zurück'), 'Mail kündigt Erstattung an')
 $sp = db()->query("SELECT pdf FROM bestellungen WHERE art = 'storno' ORDER BY id DESC LIMIT 1")->fetchColumn();
 pruefe(im_pdf(base64_decode($sp), 'Den bezahlten Betrag erstatten wir dir'), 'Storno-PDF nennt Erstattung');
 
+// Aufbewahrung: Rechnung aus 2027 bleibt bis 31.12.2035, wird 2036 gelöscht (von Hand: 2027 + 8 = 2035)
+db()->prepare("UPDATE bestellungen SET datum = '2027-06-30' WHERE id = ?")->execute([$o['id']]);
+tagesaufgaben('2035-12-31');
+pruefe(bestellung_laden($o['id']) !== null, 'Rechnung 2027 am 31.12.2035 noch da');
+tagesaufgaben('2036-01-01');
+pruefe(bestellung_laden($o['id']) === null, 'Rechnung 2027 am 01.01.2036 gelöscht');
+
 ende('bestellung');

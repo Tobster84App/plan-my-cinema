@@ -34,7 +34,7 @@ function Status({ lang, k }: { lang: Lang; k: Konto }) {
   if (k.rolle === 'admin') titel = t.statusAdmin;
   else if (k.zugang === 'voll') titel = `${t.statusActive} ${datumAnzeige(k.lizenzBis, lang)}`;
   else if (k.zugang === 'export') { titel = `${t.statusExport} ${datumAnzeige(k.lizenzBis, lang)}`; notiz = t.statusExportNote; }
-  else if (k.status === 'wartet') titel = t.statusWaiting;
+  else if (k.status === 'wartet') titel = k.startetAm ? t.statusPaidLater(datumAnzeige(k.startetAm, lang)) : t.statusWaiting;
   else titel = t.statusNone;
   const link = k.rolle === 'admin' || k.status === 'wartet' ? null : k.zugang === 'voll' ? t.renewLink : t.orderLink;
   return (

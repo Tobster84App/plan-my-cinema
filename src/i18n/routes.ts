@@ -28,6 +28,10 @@ export const ROUTES = {
   proCompare: { de: '/de/pro/vergleich/', en: '/en/pro/compare/' },
   proReport: { de: '/de/pro/bericht/', en: '/en/pro/report/' },
   proOrder: { de: '/de/pro/bestellen/', en: '/en/pro/order/' },
+  proTerms: { de: '/de/pro/nutzungsbedingungen/', en: '/en/pro/terms/' },
+  proWithdrawal: { de: '/de/pro/widerrufsbelehrung/', en: '/en/pro/withdrawal-policy/' },
+  proCancel: { de: '/de/pro/kuendigen/', en: '/en/pro/cancel/' },
+  proRevoke: { de: '/de/pro/widerrufen/', en: '/en/pro/withdraw/' },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type PageId = keyof typeof ROUTES;
@@ -35,4 +39,8 @@ export type PageId = keyof typeof ROUTES;
 export const path = (id: PageId, lang: Lang): string => ROUTES[id][lang];
 
 /** Seiten von Plan My Cinema Pro (noindex, nicht in der Sitemap). */
-export const PRO_PAGES = new Set<PageId>(['proLogin', 'proRegister', 'proConfirm', 'proPassword', 'proRooms', 'proAccount', 'proAdmin', 'proCompare', 'proReport', 'proOrder']);
+export const PRO_PAGES = new Set<PageId>(['proLogin', 'proRegister', 'proConfirm', 'proPassword', 'proRooms', 'proAccount', 'proAdmin', 'proCompare', 'proReport', 'proOrder',
+  'proTerms', 'proWithdrawal', 'proCancel', 'proRevoke']);
+
+/** Links „Verträge hier kündigen“ (§ 312k BGB) und „Vertrag widerrufen“ im Seitenfuß. Beim Go-live von Pro auf true setzen. */
+export const PRO_VERTRAEGE_IM_FUSS = false;

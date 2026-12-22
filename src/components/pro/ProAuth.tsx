@@ -114,7 +114,7 @@ function Register({ lang }: { lang: Lang }) {
       <label class="check">
         <input type="checkbox" checked={zustimmung} onChange={(e) => setZustimmung((e.target as HTMLInputElement).checked)} required />
         <span>
-          {t.consentA} {t.terms} {t.termsSoon} {t.consentB} <a href={path('privacy', lang)}>{t.privacy}</a>{lang === 'de' ? ' ' : ''}{t.consentC}
+          {t.consentA} <a href={path('proTerms', lang)}>{t.terms}</a> {t.consentB} <a href={path('privacy', lang)}>{t.privacy}</a>{lang === 'de' ? ' ' : ''}{t.consentC}
         </span>
       </label>
       <Meldung t={t} fehler={r.fehler} />

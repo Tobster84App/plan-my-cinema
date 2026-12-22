@@ -72,7 +72,7 @@ export function Bestellungen({ lang, geaendert }: { lang: Lang; geaendert: () =>
   });
   useEffect(() => { laden(); }, []);
   const aktion = async (aktion: 'bezahlt' | 'stornieren', b: AdminBestellung) => {
-    if (aktion === 'stornieren' && !confirm(t.cancelConfirm)) return;
+    if (aktion === 'stornieren' && !confirm(b.status === 'bezahlt' ? t.cancelPaidConfirm : t.cancelConfirm)) return;
     const a = await api('bestellung', aktion, { id: b.id, am: am[b.id] ?? heute() });
     if (!a.ok) return setFehler(a.fehler);
     setFehler(null);
@@ -101,6 +101,12 @@ export function Bestellungen({ lang, geaendert }: { lang: Lang; geaendert: () =>
                     <button type="button" class="btn small danger" onClick={() => aktion('stornieren', b)}>{t.cancelBtn}</button>
                   </div>
                 )}
+                {b.status === 'bezahlt' && (
+                  <div class="tools">
+                    <button type="button" class="btn small danger" onClick={() => aktion('stornieren', b)}>{t.cancelBtn}</button>
+                  </div>
+                )}
+                {b.art !== 'storno' && b.status !== 'storniert' && <p class="hint">{b.sofort ? t.startNow : t.startLater}</p>}
               </>
             } />
           ))}

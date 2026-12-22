@@ -67,7 +67,16 @@ function oeffentlich(array $k): array {
   return ['email' => $k['email'], 'name' => $k['name'], 'firma' => $k['firma'], 'strasse' => $k['strasse'], 'plz' => $k['plz'],
           'ort' => $k['ort'], 'land' => $k['land'], 'ustid' => $k['ustid'], 'sprache' => $k['sprache'], 'status' => $k['status'], 'rolle' => $k['rolle'],
           'lizenzBis' => $k['lizenz_bis'], 'test' => (bool)$k['test'], 'zugang' => zugang($k), 'gekuendigt' => (bool)$k['gekuendigt'],
-          'berichtFirma' => $k['bericht_firma'], 'hatLogo' => logo_vorhanden((int)$k['id'])];
+          'berichtFirma' => $k['bericht_firma'], 'hatLogo' => logo_vorhanden((int)$k['id']), 'startetAm' => spaeterer_start($k)];
+}
+
+// Bezahlt, aber Freischaltung erst nach Ablauf der Widerrufsfrist: Beginn der nächsten Laufzeit, sonst null
+function spaeterer_start(array $k): ?string {
+  if ($k['status'] !== 'wartet') return null;
+  $q = db()->prepare("SELECT MIN(leistung_von) FROM bestellungen WHERE konto_id = ? AND status = 'bezahlt' AND art <> 'storno' AND leistung_von > ?");
+  $q->execute([$k['id'], heute()]);
+  $v = $q->fetchColumn();
+  return $v ? (string)$v : null;
 }
 
 function aktuelles_konto(): ?array {

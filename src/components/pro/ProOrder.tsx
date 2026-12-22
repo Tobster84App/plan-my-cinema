@@ -72,7 +72,7 @@ function Formular({ lang, k, info, fertig }: { lang: Lang; k: Konto; info: Beste
   const p = info.preis!;
   const [f, setF] = useState({ name: k.name, firma: k.firma, strasse: k.strasse, plz: k.plz, ort: k.ort, ustid: k.ustid ?? '' });
   const [bedingungen, setBedingungen] = useState(false);
-  const [beginn, setBeginn] = useState(false);
+  const [sofort, setSofort] = useState(false);
   const [fehler, setFehler] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const set = (key: keyof typeof f) => (v: string) => { setF({ ...f, [key]: v }); setFehler(null); };
@@ -80,7 +80,7 @@ function Formular({ lang, k, info, fertig }: { lang: Lang; k: Konto; info: Beste
   const senden = async (e: Event) => {
     e.preventDefault();
     setBusy(true);
-    const a = await api<{ bestellung: Bestellung }>('bestellung', 'bestellen', { ...f, land: 'Deutschland', bedingungen, beginn });
+    const a = await api<{ bestellung: Bestellung }>('bestellung', 'bestellen', { ...f, land: 'Deutschland', bedingungen, sofort });
     setBusy(false);
     if (!a.ok) return setFehler(a.fehler);
     fertig(a.daten.bestellung);
@@ -106,12 +106,16 @@ function Formular({ lang, k, info, fertig }: { lang: Lang; k: Konto; info: Beste
       <Feld id="o-ustid" label={t.vatId} value={f.ustid} onInput={set('ustid')} maxLength={20} />
       <label class="check">
         <input type="checkbox" checked={bedingungen} onChange={(e) => setBedingungen((e.target as HTMLInputElement).checked)} required />
-        <span>{t.orderTerms} {t.termsSoon}</span>
+        <span>
+          {t.orderTerms[0]} <a href={path('proTerms', lang)} target="_blank">{t.orderTerms[1]}</a> {t.orderTerms[2]}{' '}
+          <a href={path('proWithdrawal', lang)} target="_blank">{t.orderTerms[3]}</a>{lang === 'de' ? ' ' : ''}{t.orderTerms[4]}
+        </span>
       </label>
       <label class="check">
-        <input type="checkbox" checked={beginn} onChange={(e) => setBeginn((e.target as HTMLInputElement).checked)} required />
+        <input type="checkbox" checked={sofort} onChange={(e) => setSofort((e.target as HTMLInputElement).checked)} />
         <span>{t.orderStart}</span>
       </label>
+      {!sofort && <p class="hint">{t.orderStartHint(info.widerrufTage)}</p>}
       <Meldung t={t} fehler={fehler} />
       <p class="pro-price-sum">{t.orderPrice(euroAnzeige(p.brutto, lang), p.satz)}</p>
       <div><button class="btn primary" type="submit" disabled={busy}>{t.orderBtn}</button></div>

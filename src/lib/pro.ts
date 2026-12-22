@@ -24,6 +24,8 @@ export interface Konto {
   gekuendigt: boolean;
   berichtFirma: string;
   hatLogo: boolean;
+  /** bezahlt, Pro startet erst nach der Widerrufsfrist */
+  startetAm?: string | null;
 }
 
 export interface RaumKopf {
@@ -37,7 +39,7 @@ export interface RaumKopf {
   version: number;
 }
 
-export type Endpunkt = 'konto' | 'raeume' | 'verwaltung' | 'bestellung';
+export type Endpunkt = 'konto' | 'raeume' | 'verwaltung' | 'bestellung' | 'erklaerung';
 export type ApiErgebnis<T> = { ok: true; daten: T } | { ok: false; fehler: string; http: number; mehr: Record<string, unknown> };
 
 type FetchFn = (url: string, init: RequestInit) => Promise<{ status: number; json(): Promise<unknown> }>;
@@ -150,6 +152,8 @@ export interface Bestellung {
   von: string | null;
   bis: string | null;
   stornoZu: number | null;
+  /** Kunde hat sofortigen Beginn vor Ablauf der Widerrufsfrist verlangt */
+  sofort: boolean;
 }
 export interface BestellInfo {
   fehlt: string[];
@@ -157,6 +161,8 @@ export interface BestellInfo {
   art: { art: 'neu' | 'verlaengerung'; von: string | null; bis: string | null };
   offen: Bestellung | null;
   zahlungszielTage: number;
+  kleinunternehmer: boolean;
+  widerrufTage: number;
 }
 
 /** Cent als Eurobetrag: 11900 → „119,00 €“ (de) bzw. „€119.00“ (en). */

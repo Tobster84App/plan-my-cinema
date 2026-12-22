@@ -3,7 +3,7 @@ import '../styles/global.css';
 import UnitSwitch from '../components/UnitSwitch.tsx';
 import ProBar from '../components/pro/ProBar.tsx';
 import { UI } from '../i18n/ui';
-import { LANGS, PRO_PAGES, ROUTES, path, type PageId } from '../i18n/routes';
+import { LANGS, PRO_PAGES, PRO_VERTRAEGE_IM_FUSS, ROUTES, path, type PageId } from '../i18n/routes';
 import type { Lang } from '../lib/format';
 
 interface Props {
@@ -107,6 +107,9 @@ const nav: { id: PageId | null; label: string }[] = [
           <a href={path('imprint', lang)}>{t.footerImprint}</a>
           <a href={path('privacy', lang)}>{t.footerPrivacy}</a>
           <a href={path('licenses', lang)}>{t.footerLicenses}</a>
+          {PRO_VERTRAEGE_IM_FUSS && <a href={path('proTerms', lang)}>{t.footerTerms}</a>}
+          {PRO_VERTRAEGE_IM_FUSS && <a href={path('proCancel', lang)}>{t.footerCancel}</a>}
+          {PRO_VERTRAEGE_IM_FUSS && <a href={path('proRevoke', lang)}>{t.footerRevoke}</a>}
         </nav>
       </footer>
     </div>

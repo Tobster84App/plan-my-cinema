@@ -388,3 +388,9 @@ ul.pro-invoices { list-style: none; margin: 0; padding: 0; display: flex; flex-d
 .pro-pill.st-bezahlt { color: var(--ok); }
 .pro-pill.st-storniert, .pro-pill.st-erledigt { color: var(--muted); }
 .pro-paid { display: flex; align-items: center; gap: 6px; font-size: 14px; flex-wrap: wrap; }
+
+/* Kündigung / Widerruf: Erklärung zum Speichern */
+.pro-decl-text { white-space: pre-wrap; font: inherit; margin: 0; }
+pre.pro-decl-text { background: var(--panel, rgba(255,255,255,.04)); padding: 12px; border-radius: 8px; overflow-wrap: anywhere; }
+.prose ul.formular { list-style: none; padding-left: 0; }
+.prose ul.formular li::before { content: '– '; }
