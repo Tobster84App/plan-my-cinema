@@ -27,6 +27,7 @@ export const ROUTES = {
   proAdmin: { de: '/de/pro/verwaltung/', en: '/en/pro/admin/' },
   proCompare: { de: '/de/pro/vergleich/', en: '/en/pro/compare/' },
   proReport: { de: '/de/pro/bericht/', en: '/en/pro/report/' },
+  proOrder: { de: '/de/pro/bestellen/', en: '/en/pro/order/' },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type PageId = keyof typeof ROUTES;
@@ -34,4 +35,4 @@ export type PageId = keyof typeof ROUTES;
 export const path = (id: PageId, lang: Lang): string => ROUTES[id][lang];
 
 /** Seiten von Plan My Cinema Pro (noindex, nicht in der Sitemap). */
-export const PRO_PAGES = new Set<PageId>(['proLogin', 'proRegister', 'proConfirm', 'proPassword', 'proRooms', 'proAccount', 'proAdmin', 'proCompare', 'proReport']);
+export const PRO_PAGES = new Set<PageId>(['proLogin', 'proRegister', 'proConfirm', 'proPassword', 'proRooms', 'proAccount', 'proAdmin', 'proCompare', 'proReport', 'proOrder']);

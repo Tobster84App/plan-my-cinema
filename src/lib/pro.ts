@@ -14,6 +14,7 @@ export interface Konto {
   plz: string;
   ort: string;
   land: string;
+  ustid: string;
   sprache: 'de' | 'en';
   status: KontoStatus;
   rolle: 'kunde' | 'admin';
@@ -36,7 +37,7 @@ export interface RaumKopf {
   version: number;
 }
 
-export type Endpunkt = 'konto' | 'raeume' | 'verwaltung';
+export type Endpunkt = 'konto' | 'raeume' | 'verwaltung' | 'bestellung';
 export type ApiErgebnis<T> = { ok: true; daten: T } | { ok: false; fehler: string; http: number; mehr: Record<string, unknown> };
 
 type FetchFn = (url: string, init: RequestInit) => Promise<{ status: number; json(): Promise<unknown> }>;
@@ -134,4 +135,43 @@ export function idsAusHash(hash: string, max: number): number[] {
     if (ids.length >= max) break;
   }
   return ids;
+}
+
+/** Bestellung bzw. Rechnung, wie der Server sie meldet (Beträge in Cent, Storno negativ). */
+export interface Bestellung {
+  id: number;
+  nummer: string;
+  art: 'neu' | 'verlaengerung' | 'storno';
+  datum: string;
+  faellig: string | null;
+  brutto: number;
+  status: 'offen' | 'bezahlt' | 'storniert' | 'erledigt';
+  bezahltAm: string | null;
+  von: string | null;
+  bis: string | null;
+  stornoZu: number | null;
+}
+export interface BestellInfo {
+  fehlt: string[];
+  preis: { brutto: number; netto: number; ust: number; satz: number } | null;
+  art: { art: 'neu' | 'verlaengerung'; von: string | null; bis: string | null };
+  offen: Bestellung | null;
+  zahlungszielTage: number;
+}
+
+/** Cent als Eurobetrag: 11900 → „119,00 €“ (de) bzw. „€119.00“ (en). */
+export function euroAnzeige(cent: number, lang: 'de' | 'en'): string {
+  return new Intl.NumberFormat(lang === 'de' ? 'de-DE' : 'en-IE', { style: 'currency', currency: 'EUR' }).format(cent / 100);
+}
+
+/** Base64-PDF vom Server als Datei speichern (im Browser). */
+export function pdfSpeichern(base64: string, name: string): void {
+  const bin = atob(base64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }

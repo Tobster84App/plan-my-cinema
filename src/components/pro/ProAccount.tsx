@@ -5,6 +5,7 @@ import { path } from '../../i18n/routes';
 import type { Lang } from '../../lib/format';
 import { api, datumAnzeige, logoPruefen, type Konto } from '../../lib/pro';
 import { savePro } from '../../lib/storage';
+import { MeineRechnungen } from './ProInvoices';
 import { Feld, Meldung, MitKonto, ProNav } from './shared';
 
 export default function ProAccount({ lang }: { lang: Lang }) {
@@ -14,6 +15,7 @@ export default function ProAccount({ lang }: { lang: Lang }) {
         <>
           <ProNav lang={lang} konto={k} aktiv="account" />
           <Status lang={lang} k={k} />
+          {k.rolle !== 'admin' && <MeineRechnungen lang={lang} />}
           <Angaben lang={lang} k={k} setK={setK} />
           <Logo lang={lang} k={k} setK={setK} />
           <Daten lang={lang} />
@@ -32,11 +34,14 @@ function Status({ lang, k }: { lang: Lang; k: Konto }) {
   if (k.rolle === 'admin') titel = t.statusAdmin;
   else if (k.zugang === 'voll') titel = `${t.statusActive} ${datumAnzeige(k.lizenzBis, lang)}`;
   else if (k.zugang === 'export') { titel = `${t.statusExport} ${datumAnzeige(k.lizenzBis, lang)}`; notiz = t.statusExportNote; }
-  else { titel = t.statusNone; notiz = t.statusNoneNote; }
+  else if (k.status === 'wartet') titel = t.statusWaiting;
+  else titel = t.statusNone;
+  const link = k.rolle === 'admin' || k.status === 'wartet' ? null : k.zugang === 'voll' ? t.renewLink : t.orderLink;
   return (
     <section class="card pro-status">
       <strong>{titel}</strong>
       {notiz && <p class="hint">{notiz}</p>}
+      {link && <p><a class={k.zugang === 'voll' ? 'btn' : 'btn primary'} href={path('proOrder', lang)}>{link}</a></p>}
     </section>
   );
 }

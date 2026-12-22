@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { api, datumAnzeige, idsAusHash, logoPruefen, ordneRaeume, type RaumKopf } from '../src/lib/pro';
+import { api, datumAnzeige, euroAnzeige, idsAusHash, logoPruefen, ordneRaeume, type RaumKopf } from '../src/lib/pro';
 import { loadPro, savePro, type KeyValueStore } from '../src/lib/storage';
 
 const kopf = (id: number, gruppe: number, kunde: string, name: string, variante: 'A' | 'B' | 'C', geaendert = '2026-12-01 10:00:00'): RaumKopf =>
@@ -90,5 +90,13 @@ describe('idsAusHash', () => {
   });
   it('leer ohne Anker', () => {
     expect(idsAusHash('', 3)).toEqual([]);
+  });
+});
+
+describe('euroAnzeige', () => {
+  it('formatiert Cent als Euro', () => {
+    expect(euroAnzeige(11900, 'de').replace(/\s/g, ' ')).toBe('119,00 €');
+    expect(euroAnzeige(-11900, 'de').replace(/\s/g, ' ')).toBe('-119,00 €');
+    expect(euroAnzeige(11900, 'en')).toBe('€119.00');
   });
 });

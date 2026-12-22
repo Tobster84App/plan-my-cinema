@@ -374,3 +374,17 @@ table.cmp td.cmp-notiz { white-space: pre-line; }
 table.cmp tbody th[scope='row'], table.cmp thead th:first-child { position: sticky; left: 0; background: var(--bg); z-index: 1; }
 @media (max-width: 600px) { table.cmp { font-size: 13px; } table.cmp tbody th[scope='row'] { width: auto; min-width: 104px; max-width: 120px; } }
 table.cmp tr.grp th span { position: sticky; left: 8px; }
+
+/* Pro: Bestellung und Rechnungen */
+.pro-order-box { display: flex; flex-direction: column; gap: 6px; }
+.pro-order-box h2 { margin: 0; }
+.pro-order-box p { margin: 0; }
+.pro-price { font: 800 26px/1.1 var(--display); color: var(--beam); }
+.pro-price-sum { margin: 4px 0 0; font-weight: 600; }
+ul.pro-invoices { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.pro-invoice { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.pro-invoice p { margin: 0; }
+.pro-invoice-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.pro-pill.st-bezahlt { color: var(--ok); }
+.pro-pill.st-storniert, .pro-pill.st-erledigt { color: var(--muted); }
+.pro-paid { display: flex; align-items: center; gap: 6px; font-size: 14px; flex-wrap: wrap; }

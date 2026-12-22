@@ -3,6 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { PRO_UI } from '../../i18n/pro-ui';
 import type { Lang } from '../../lib/format';
 import { api, datumAnzeige } from '../../lib/pro';
+import { Bestellungen } from './ProInvoices';
 import { Meldung, MitKonto, ProNav } from './shared';
 
 interface Zeile {
@@ -25,10 +26,20 @@ export default function ProAdmin({ lang }: { lang: Lang }) {
       {(k) => (
         <>
           <ProNav lang={lang} konto={k} aktiv="admin" />
-          {k.rolle === 'admin' ? <Liste lang={lang} /> : <Meldung t={t} fehler="keinRecht" />}
+          {k.rolle === 'admin' ? <Verwaltung lang={lang} /> : <Meldung t={t} fehler="keinRecht" />}
         </>
       )}
     </MitKonto>
+  );
+}
+
+function Verwaltung({ lang }: { lang: Lang }) {
+  const [stand, setStand] = useState(0);
+  return (
+    <>
+      <Bestellungen lang={lang} geaendert={() => setStand(stand + 1)} />
+      <Liste key={stand} lang={lang} />
+    </>
   );
 }
 

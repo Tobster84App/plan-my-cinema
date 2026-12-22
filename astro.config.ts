@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import { ROUTES } from './src/i18n/routes';
 
 const SITE = 'https://plan-my-cinema.com';
-const NOINDEX = new Set(['imprint', 'privacy', 'proLogin', 'proRegister', 'proConfirm', 'proPassword', 'proRooms', 'proAccount', 'proAdmin', 'proCompare', 'proReport']);
+const NOINDEX = new Set(['imprint', 'privacy', 'proLogin', 'proRegister', 'proConfirm', 'proPassword', 'proRooms', 'proAccount', 'proAdmin', 'proCompare', 'proReport', 'proOrder']);
 
 /** URL → Sprachvarianten (übersetzte Slugs), für hreflang in der Sitemap. */
 const alternates = new Map<string, { lang: string; url: string }[]>();
